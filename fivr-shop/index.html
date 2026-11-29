@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FIVR. — Seductive Success · Drop 01</title>
+  <meta name="description" content="FIVR. Five Leaf Clover. Drop 01: heavyweight 380 gsm tracksuit in Black, Navy, Burgundy and Grey. Launch Price 89 €. Beanie free with every set.">
+  <meta name="theme-color" content="#0e0e10">
+
+  <!-- Open Graph / Twitter. Bei eigener Domain (Strato) hier die neue Adresse eintragen -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="FIVR.">
+  <meta property="og:title" content="FIVR. — Seductive Success">
+  <meta property="og:description" content="Drop 01. Heavyweight tracksuit, four colorways. Beanie free with every set.">
+  <meta property="og:image" content="https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-shop/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="FIVR. — Seductive Success">
+  <meta name="twitter:description" content="Drop 01. Heavyweight tracksuit, four colorways.">
+  <meta name="twitter:image" content="https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-shop/img/og.jpg">
+
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+  <!-- Schriften lokal (fonts/), siehe styles.css -->
+  <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="is-intro">
+
+<a class="skip" href="#view">Skip to content</a>
+
+<!-- SVG-Sprite -->
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <path id="leaf" d="M0 0C-4-6-21-20-21-36C-21-47-14-54-6.5-54C-3-54-.5-51.5 0-48C.5-51.5 3-54 6.5-54C14-54 21-47 21-36C21-20 4-6 0 0Z"/>
+    <symbol id="clover" viewBox="-60 -60 120 120">
+      <use href="#leaf"/><use href="#leaf" transform="rotate(72)"/><use href="#leaf" transform="rotate(144)"/><use href="#leaf" transform="rotate(216)"/><use href="#leaf" transform="rotate(288)"/>
+    </symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="3.9" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.2" cy="6.8" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-tt" viewBox="0 0 24 24"><path d="M14.2 3.5v11a3.6 3.6 0 1 1-3.6-3.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M14.2 3.5c.4 2.7 2.4 4.6 5.3 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5.5 8.5h13l-1 11.5h-11z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Intro (nur beim ersten Aufruf pro Sitzung) -->
+<div class="intro" aria-hidden="true">
+  <div class="intro__inner">
+    <svg class="intro__clover" viewBox="-60 -60 120 120" data-clover-draw></svg>
+    <span class="intro__word">FIVR.</span>
+  </div>
+</div>
+
+<!-- Header -->
+<header class="hdr" data-hdr>
+  <div class="promo" data-promo>
+    <div class="promo__track">
+      <span class="promo__set"><span>Free beanie with every set</span><i></i><span data-free-ship-text>Free shipping from 150 €</span><i></i></span>
+      <span class="promo__set" aria-hidden="true"><span>Free beanie with every set</span><i></i><span data-free-ship-text>Free shipping from 150 €</span><i></i></span>
+    </div>
+  </div>
+  <div class="hdr__bar">
+    <button class="menu-btn" type="button" aria-label="Open menu" aria-controls="menu" data-open-menu><span></span><span></span></button>
+    <a class="logo" href="#/" aria-label="FIVR. home">
+      <svg class="logo__clover" aria-hidden="true"><use href="#clover"/></svg>
+      <span class="logo__word">FIVR.</span>
+    </a>
+    <nav class="hdr__nav" aria-label="Main">
+      <a href="#/shop" data-nav="shop">Shop</a>
+      <a href="#/lookbook" data-nav="lookbook">Lookbook</a>
+      <a href="#/story" data-nav="story">Story</a>
+      <a href="#/drop" data-nav="drop">Drop 01</a>
+    </nav>
+    <div class="hdr__right">
+      <a class="hdr__social" href="#" data-social="instagram" aria-label="FIVR. on Instagram" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg></a>
+      <a class="hdr__social" href="#" data-social="tiktok" aria-label="FIVR. on TikTok" target="_blank" rel="noopener"><svg><use href="#i-tt"/></svg></a>
+      <button class="cart-btn" type="button" data-open-cart aria-label="Open cart, 0 items">
+        <svg aria-hidden="true"><use href="#i-bag"/></svg>
+        <span class="cart-btn__count" data-cart-count>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobiles Menü -->
+<dialog class="menu" id="menu" aria-label="Menu">
+  <div class="menu__top">
+    <span class="logo"><svg class="logo__clover" aria-hidden="true"><use href="#clover"/></svg><span class="logo__word">FIVR.</span></span>
+    <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <nav class="menu__nav" aria-label="Mobile">
+    <a href="#/shop"><span class="menu__n">01</span>Shop</a>
+    <a href="#/lookbook"><span class="menu__n">02</span>Lookbook</a>
+    <a href="#/story"><span class="menu__n">03</span>Story</a>
+    <a href="#/drop"><span class="menu__n">04</span>Drop 01</a>
+    <a href="#/cart"><span class="menu__n">05</span>Cart</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="#" data-social="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+    <a href="#" data-social="tiktok" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
+  </div>
+</dialog>
+
+<!-- Inhalt: wird vom Router (app.js) gerendert -->
+<main id="view" class="view" tabindex="-1"></main>
+
+<!-- Footer -->
+<footer class="foot">
+  <div class="bg-accent" aria-hidden="true">
+    <img data-bild="hintergrund.footer" src="img/bg-asphalt-800.webp" srcset="img/bg-asphalt-800.webp 800w, img/bg-asphalt-1600.webp 1600w" sizes="100vw" loading="lazy" alt="">
+  </div>
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <p class="foot__claim">Concrete, night lights<br>&amp; FIVR.</p>
+        <div class="foot__socials">
+          <a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok"><svg><use href="#i-tt"/></svg></a>
+        </div>
+      </div>
+      <nav class="foot__col" aria-label="Shop">
+        <p class="label">Shop</p>
+        <a href="#/shop?cat=sets">Tracksuit Sets</a>
+        <a href="#/shop?cat=hoodies">Zip Hoodies</a>
+        <a href="#/shop?cat=pants">Pants</a>
+        <a href="#/shop?cat=beanies">Beanies</a>
+      </nav>
+      <nav class="foot__col" aria-label="Brand">
+        <p class="label">FIVR.</p>
+        <a href="#/story">Story</a>
+        <a href="#/lookbook">Lookbook</a>
+        <button type="button" data-size-guide>Size guide</button>
+        <a href="#/legal/versand">Shipping &amp; Returns</a>
+      </nav>
+      <nav class="foot__col" aria-label="Rechtliches" lang="de">
+        <p class="label">Rechtliches</p>
+        <a href="#/legal/impressum">Impressum</a>
+        <a href="#/legal/datenschutz">Datenschutz</a>
+        <a href="#/legal/agb">AGB</a>
+        <a href="#/legal/widerruf">Widerrufsbelehrung</a>
+        <a href="#/legal/versand">Versand &amp; Zahlung</a>
+      </nav>
+    </div>
+    <p class="foot__word" aria-hidden="true">FIVR.</p>
+    <div class="foot__bar">
+      <ul class="pay" aria-label="Payment methods">
+        <li>PayPal</li><li>Visa</li><li>Mastercard</li><li>Apple Pay</li><li>Klarna</li>
+      </ul>
+      <p class="foot__copy">© FIVR. 2026 · Seductive Success</p>
+    </div>
+  </div>
+</footer>
+
+<!-- Warenkorb (Slide-in rechts / Bottom-Sheet mobil) -->
+<dialog class="drawer" id="cart" aria-labelledby="cart-title">
+  <div class="drawer__head">
+    <h2 id="cart-title" class="drawer__title">Cart <span data-cart-count-title></span></h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close cart"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer__body" data-cart-root></div>
+</dialog>
+
+<!-- Size Guide -->
+<dialog class="sheet" id="size-guide" aria-labelledby="sg-title">
+  <div class="sheet__head">
+    <h2 id="sg-title" class="sheet__title">Size guide</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet__body" data-size-guide-root></div>
+</dialog>
+
+<!-- Checkout-Hinweis (Demo) -->
+<dialog class="sheet sheet--small" id="checkout" aria-labelledby="co-title">
+  <div class="sheet__head">
+    <h2 id="co-title" class="sheet__title">Checkout</h2>
+    <button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sheet__body">
+    <svg class="co-clover" aria-hidden="true"><use href="#clover"/></svg>
+    <p class="co-lead">Checkout opens with Drop 01 on <span data-drop-date>05.01.2027</span>.</p>
+    <p class="co-sub">Your cart is saved on this device. Come back when the drop is live.</p>
+    <button class="btn btn--ghost btn--block" type="button" data-close>Keep browsing</button>
+  </div>
+</dialog>
+
+<!-- Lightbox (Lookbook) -->
+<dialog class="lightbox" id="lightbox" aria-label="Lookbook image viewer">
+  <button class="icon-btn lightbox__close" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
+  <figure class="lightbox__stage" data-lb-stage>
+    <img data-lb-img alt="">
+  </figure>
+  <button class="icon-btn lightbox__nav lightbox__nav--prev" type="button" data-lb-prev aria-label="Previous image"><svg style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
+  <button class="icon-btn lightbox__nav lightbox__nav--next" type="button" data-lb-next aria-label="Next image"><svg><use href="#i-chev"/></svg></button>
+  <p class="lightbox__count" data-lb-count aria-live="polite"></p>
+</dialog>
+
+<div class="toast" role="status" aria-live="polite" data-toast></div>
+
+<script src="bilder.js" defer></script>
+<script src="app.js" defer></script>
+</body>
+</html>

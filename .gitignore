@@ -1,0 +1,7 @@
+# Rohfotos zum Konvertieren (werden nicht hochgeladen, nur die fertigen WebP-Dateien in img/)
+neue-bilder/
+
+# System
+.DS_Store
+Thumbs.db
+desktop.ini
