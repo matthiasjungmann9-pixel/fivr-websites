@@ -5,7 +5,29 @@ Zwei getrennte, statische Seiten (reines HTML/CSS/JS, keine Build-Tools):
 - `fivr-prelaunch/` – Warteliste mit Countdown (live ab 12.12.2026)
 - `fivr-shop/` – Shop mit Hash-Routing, Warenkorb, Story, Lookbook (live ab 05.01.2027)
 
-Lokal ansehen: Ordner `FIVR-Websites` in einem Terminal öffnen, `python -m http.server 5177` starten, dann
+## Links (für Handy, iPad, zum Teilen)
+
+- Pre-Launch: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-prelaunch/
+- Shop: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-shop/
+- Übersicht: https://matthiasjungmann9-pixel.github.io/fivr-websites/
+- Repository (Code): https://github.com/matthiasjungmann9-pixel/fivr-websites
+
+Die Links kommen von GitHub Pages. Jede Änderung im Repository ist nach ca. 1–2 Minuten automatisch live.
+
+## Vom iPad aus bearbeiten
+
+1. Im Browser (Safari) `github.com/matthiasjungmann9-pixel/fivr-websites` öffnen und anmelden.
+2. Datei antippen, z. B. `fivr-shop/bilder.js`, dann oben rechts den **Stift** („Edit this file“).
+3. Ändern, dann **„Commit changes…“** → **„Commit changes“**. Nach 1–2 Minuten ist es auf den Links oben live.
+4. Neues Foto hochladen: in den Ordner `fivr-shop/img/` gehen, **„Add file“ → „Upload files“**, Foto wählen, committen. Dann in `bilder.js` mit Endung eintragen, z. B. `'img/mein-foto.jpg'`.
+5. Mehrere Dateien bequem bearbeiten: im Repository auf der Tastatur **Punkt (.)** drücken bzw. `github.dev/matthiasjungmann9-pixel/fivr-websites` öffnen, das ist ein Editor im Browser.
+
+Am PC: Änderungen im Ordner machen, dann im Terminal im Ordner `FIVR-Websites`:
+`git add -A`, `git commit -m "Was geändert wurde"`, `git push`. Änderungen vom iPad holst du am PC vorher mit `git pull`.
+
+## Lokal ansehen
+
+Ordner `FIVR-Websites` in einem Terminal öffnen, `python -m http.server 5177` starten, dann
 `http://127.0.0.1:5177/fivr-prelaunch/` bzw. `http://127.0.0.1:5177/fivr-shop/` aufrufen.
 
 ## Aufbau des Shops
