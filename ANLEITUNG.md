@@ -43,7 +43,10 @@ Intro → **Startmenü** (Shop, Lookbook, Story, Drop 01) → je nach Auswahl:
 - **Shop:** oben Model im Tracksuit mit Farbwahl, Größe und „Add to cart“, darunter alle Produkte einzeln mit Filtern
 - **Lookbook**, **Story** (aufblühendes Kleeblatt), **Drop 01** (Editorial-Seite mit Farb-Szenen, Details, Voting, Newsletter)
 
-## Bearbeitungsmodus (Bilder im Browser austauschen)
+## Bearbeitungsmodus (Bilder, Texte und Preise im Browser ändern)
+
+Oben zwischen **„Bilder“** und **„Texte & Preise“** umschalten. Texte und Preise stehen in `texte.js` jeder Seite. Leeres Feld = ursprünglicher Text. Rechtstexte sind dort bewusst nicht änderbar.
+
 
 Adresse: https://matthiasjungmann9-pixel.github.io/fivr-websites/bearbeiten/ – Passwort steht oben in `bearbeiten/editor.js` (`PASSWORT`).
 

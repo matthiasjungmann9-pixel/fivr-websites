@@ -78,14 +78,14 @@
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__content">
-      <p class="kicker reveal"><span class="dot"></span>Five Leaf Clover — Drop 01 is here</p>
+      <p class="kicker reveal"><span class="dot"></span><span data-t="oben.zeile">Five Leaf Clover — Drop 01 is here</span></p>
       <h1 id="hero-title" class="hero__title">
-        <span class="line"><span>Seductive</span></span>
-        <span class="line"><span>Success</span></span>
+        <span class="line"><span data-t="oben.titel1">Seductive</span></span>
+        <span class="line"><span data-t="oben.titel2">Success</span></span>
       </h1>
       <div class="hero__foot reveal">
-        <p class="hero__date">Pre-order open <span aria-hidden="true">·</span> <span class="hero__nopay">No payment now</span></p>
-        <a class="btn btn--gold" href="#preorder">Pre-order <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="hero__date"><span data-t="oben.hinweis">Pre-order open</span> <span aria-hidden="true">·</span> <span class="hero__nopay" data-t="oben.hinweisGold">No payment now</span></p>
+        <a class="btn btn--gold" href="#preorder"><span data-t="oben.knopf">Pre-order</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <a class="scroll-hint" href="#countdown" aria-label="Scroll to countdown"><span></span></a>
@@ -97,7 +97,7 @@
       <img data-bild="hintergrund.countdown" src="img/bg-wall-800.webp" srcset="img/bg-wall-800.webp 800w, img/bg-wall-1600.webp 1600w" sizes="100vw" loading="lazy" alt="">
     </div>
     <div class="wrap">
-      <p class="label reveal" id="cd-title">The shop opens in</p>
+      <p class="label reveal" id="cd-title" data-t="countdown.titel">The shop opens in</p>
       <div class="cd" data-countdown role="timer" aria-live="off">
         <div class="cd__tile"><div class="cd__num" data-unit="d"><span>00</span></div><span class="cd__lbl">Days</span></div>
         <div class="cd__tile"><div class="cd__num" data-unit="h"><span>00</span></div><span class="cd__lbl">Hours</span></div>
@@ -123,19 +123,19 @@
           <img data-bild="vorschau.grey" src="img/grey-plain-800.webp" srcset="img/grey-plain-800.webp 714w, img/grey-plain-1600.webp 1428w" sizes="(min-width: 960px) 44vw, 100vw" width="1428" height="1600" loading="lazy" alt="FIVR. tracksuit in Grey, hoodie and pants, front and back" data-color="grey">
           <figcaption class="preview__cap">
             <span class="preview__name" data-preview-name>Black</span>
-            <span class="preview__price" data-preis>Launch Price <b>89 €</b></span>
+            <span class="preview__price" data-preis>Launch Price <b data-preis-set>89 €</b></span>
             <span class="preview__price" data-ohne-preis>Pre-order</span>
           </figcaption>
         </figure>
       </div>
 
       <div class="join__form-wrap">
-        <p class="label reveal">Pre-order · No payment</p>
+        <p class="label reveal" data-t="vorbestellung.zeile">Pre-order · No payment</p>
         <h2 id="join-title" class="display-m">
-          <span class="line"><span>Reserve</span></span>
-          <span class="line"><span>yours</span></span>
+          <span class="line"><span data-t="vorbestellung.titel1">Reserve</span></span>
+          <span class="line"><span data-t="vorbestellung.titel2">yours</span></span>
         </h2>
-        <p class="lede reveal">Pick your piece, colorway and size. You pay nothing now. When the shop opens, we email you first so you can complete your order.</p>
+        <p class="lede reveal" data-t="vorbestellung.text">Pick your piece, colorway and size. You pay nothing now. When the shop opens, we email you first so you can complete your order.</p>
 
         <form class="form" data-preorder novalidate>
           <!-- Honeypot gegen Spam: bleibt für Menschen unsichtbar -->
@@ -210,7 +210,7 @@
           </div>
 
           <button class="btn btn--gold btn--block" type="submit" data-submit>
-            <span class="btn__txt">Reserve mine</span>
+            <span class="btn__txt" data-t="vorbestellung.knopf">Reserve mine</span>
             <span class="btn__spin" aria-hidden="true"></span>
           </button>
           <p class="form__note" data-form-note aria-live="polite"></p>
@@ -221,7 +221,7 @@
           <svg class="success__clover" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-pop></svg>
           <h3 class="display-m">Reserved.</h3>
           <p class="success__sub" data-summary>Set · Black · M</p>
-          <p class="success__share">No payment now. We'll email you before anyone else when the shop opens, so you can complete your order.</p>
+          <p class="success__share" data-t="vorbestellung.fertigText">No payment now. We'll email you before anyone else when the shop opens, so you can complete your order.</p>
           <p class="success__share">Tell your people. Story the drop and tag <a href="#" data-social="instagram" target="_blank" rel="noopener">@fivr.clothing</a> on Instagram.</p>
           <a class="btn btn--ghost" href="#" data-social="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg> Share on Instagram</a>
         </div>
@@ -235,8 +235,8 @@
       <div class="teaser__head">
         <p class="label reveal">Drop 01</p>
         <h2 id="teaser-title" class="display-l">
-          <span class="line"><span>Heavyweight</span></span>
-          <span class="line"><span>Tracksuit</span></span>
+          <span class="line"><span data-t="produkt.titel1">Heavyweight</span></span>
+          <span class="line"><span data-t="produkt.titel2">Tracksuit</span></span>
         </h2>
       </div>
       <div class="teaser__grid">
@@ -248,13 +248,13 @@
         </figure>
         <div class="teaser__facts">
           <ul class="facts">
-            <li><span>Weight</span><b>380 gsm</b></li>
-            <li><span>Fabric</span><b>French terry cotton</b></li>
-            <li><span>Colorways</span><b>Black · Navy · Burgundy · Grey</b></li>
-            <li data-preis><span>Launch Price</span><b class="gold">89 €</b></li>
+            <li><span>Weight</span><b data-t="produkt.gewicht">380 gsm</b></li>
+            <li><span>Fabric</span><b data-t="produkt.stoff">French terry cotton</b></li>
+            <li><span>Colorways</span><b data-t="produkt.farben">Black · Navy · Burgundy · Grey</b></li>
+            <li data-preis><span>Launch Price</span><b class="gold" data-preis-set>89 €</b></li>
             <li data-ohne-preis><span>Status</span><b class="gold">Pre-order open</b></li>
           </ul>
-          <p class="teaser__beanie"><svg aria-hidden="true"><use href="#clover"/></svg> Beanie free with every set</p>
+          <p class="teaser__beanie"><svg aria-hidden="true"><use href="#clover"/></svg> <span data-t="produkt.beanie">Beanie free with every set</span></p>
         </div>
         <figure class="tile tile--c media">
           <img data-bild="teaser.2" src="img/street-kiosk-trio-800.webp" srcset="img/street-kiosk-trio-800.webp 600w, img/street-kiosk-trio-1600.webp 1086w" sizes="(min-width: 960px) 34vw, 50vw" width="1086" height="1448" loading="lazy" alt="Three people in black and grey FIVR. tracksuits inside a late night kiosk" data-parallax="0.04">
@@ -278,8 +278,8 @@
         <li>Leaf 1: Faith</li><li>Leaf 2: Hope</li><li>Leaf 3: Love</li><li>Leaf 4: Luck</li><li>Leaf 5, the forbidden one: Seductive Success</li>
       </ul>
       <div class="bloom__lines">
-        <p class="bloom__line" style="--t:1.05s">Three leaves is nature.</p>
-        <p class="bloom__line" style="--t:1.45s">Four is luck.</p>
+        <p class="bloom__line" style="--t:1.05s" data-t="story.zeile1">Three leaves is nature.</p>
+        <p class="bloom__line" style="--t:1.45s" data-t="story.zeile2">Four is luck.</p>
         <p class="bloom__line" style="--t:2.35s">Five is <span class="gold">FIVR.</span></p>
       </div>
       <button type="button" class="link bloom__replay" data-bloom-replay>Play again</button>
@@ -302,7 +302,7 @@
   </div>
   <div class="wrap">
     <div class="foot__top">
-      <p class="foot__claim">Start that clothing brand.<br>Life is short.</p>
+      <p class="foot__claim" data-t="footer.spruch">Start that clothing brand.<br>Life is short.</p>
       <a class="btn btn--ghost" href="#preorder">Pre-order</a>
     </div>
     <p class="foot__word" aria-hidden="true">FIVR.</p>
@@ -375,6 +375,7 @@
 </dialog>
 
 <script src="bilder.js" defer></script>
+<script src="texte.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

@@ -80,7 +80,7 @@
       <h1 id="title" class="word"><span class="word__in">FIVR.</span></h1>
 
       <div data-soon>
-        <p class="soon" aria-label="Coming soon"><span>Coming soon</span></p>
+        <p class="soon"><span data-t="oben.comingSoon">Coming soon</span></p>
         <div class="cd" data-countdown role="timer" aria-live="off">
           <span class="cd__u"><b data-unit="d">00</b><i>d</i></span>
           <span class="cd__u"><b data-unit="h">00</b><i>h</i></span>
@@ -96,9 +96,9 @@
           </div>
           <div class="mail">
             <label for="email" class="sr">Email</label>
-            <input class="mail__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+            <input class="mail__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" data-t-placeholder="oben.emailFeld" required>
             <button class="mail__btn" type="submit" data-submit>
-              <span class="btn__txt">Notify me</span>
+              <span class="btn__txt" data-t="oben.knopf">Notify me</span>
               <svg aria-hidden="true"><use href="#i-arrow"/></svg>
               <span class="btn__spin" aria-hidden="true"></span>
             </button>
@@ -120,15 +120,15 @@
 
         <div class="done" data-success hidden tabindex="-1">
           <svg class="done__mark" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-done></svg>
-          <p class="done__title">You're in.</p>
-          <p class="done__txt">We'll email you when Drop 01 opens on <span data-date-short>12.12.2026</span>.</p>
+          <p class="done__title" data-t="oben.fertigTitel">You're in.</p>
+          <p class="done__txt" data-t="oben.fertigText">We'll email you when Drop 01 opens on <span data-date-short>12.12.2026</span>.</p>
         </div>
       </div>
 
       <!-- Erscheint automatisch, wenn der Countdown abgelaufen ist -->
       <div class="open" data-open-now hidden>
-        <p class="soon"><span>Drop 01 is open</span></p>
-        <a class="btn btn--gold" href="#" data-enter>Enter <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="soon"><span data-t="oben.offen">Drop 01 is open</span></p>
+        <a class="btn btn--gold" href="#" data-enter><span data-t="oben.offenKnopf">Enter</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
@@ -138,7 +138,7 @@
   <!-- 2. Sneak peek: nach links/rechts wischen, Bilder fliegen beim ersten Anzeigen ein -->
   <section class="peek" id="peek" aria-labelledby="peek-title" data-peek>
     <div class="peek__head">
-      <h2 id="peek-title" class="label">Sneak peek</h2>
+      <h2 id="peek-title" class="label" data-t="sneakPeek.titel">Sneak peek</h2>
       <div class="peek__nav">
         <span class="peek__count"><b data-peek-i>01</b> / <span data-peek-n>06</span></span>
         <button type="button" class="peek__btn" data-peek-prev aria-label="Previous picture"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
@@ -146,17 +146,17 @@
       </div>
     </div>
     <div class="peek__grid" data-track tabindex="0" aria-label="Sneak peek pictures, swipe left or right"></div>
-    <p class="peek__swipe" aria-hidden="true">Swipe <span>←</span> <span>→</span></p>
+    <p class="peek__swipe" aria-hidden="true"><b data-t="sneakPeek.wischen">Swipe</b> <span>←</span> <span>→</span></p>
   </section>
 
   <!-- 4. Socials -->
   <section class="follow" aria-label="Follow FIVR.">
-    <p class="label reveal">Follow the drop</p>
+    <p class="label reveal" data-t="socials.titel">Follow the drop</p>
     <a class="follow__link reveal" href="#" data-social="instagram" target="_blank" rel="noopener">
-      <span class="follow__name">Instagram</span><span class="follow__handle">@fivr.clothing <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="follow__name">Instagram</span><span class="follow__handle"><span data-t="socials.instagramName">@fivr.clothing</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
     <a class="follow__link reveal" href="#" data-social="tiktok" target="_blank" rel="noopener">
-      <span class="follow__name">TikTok</span><span class="follow__handle">@fivr.clothing <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      <span class="follow__name">TikTok</span><span class="follow__handle"><span data-t="socials.tiktokName">@fivr.clothing</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
     </a>
   </section>
 </main>
@@ -236,6 +236,7 @@
 <nav class="design-switch" aria-label="Design" data-design-switch><a href="./" aria-current="page">New</a><a href="alt/">Old</a></nav>
 
 <script src="bilder.js" defer></script>
+<script src="texte.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>

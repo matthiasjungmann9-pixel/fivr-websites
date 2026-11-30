@@ -87,13 +87,28 @@ function makeImg(ref, sizes, alt = '', eager = false) {
 }
 const BILDER = window.FIVR_BILDER || {};
 
+/* ---------- Texte aus texte.js (Bearbeitungsmodus) ---------- */
+const TEXTE = window.FIVR_TEXTE || {};
+/** Text aus texte.js, z. B. txt('oben.knopf'). Leer/fehlt = null. */
+function txt(path) {
+  const v = path.split('.').reduce((o, k) => (o == null ? o : o[k]), TEXTE);
+  return typeof v === 'string' && v.trim() ? v.trim() : null;
+}
+function applyTexte(datum) {
+  $$('[data-t]').forEach(el => { const v = txt(el.dataset.t); if (v) el.textContent = datum ? v.replace(/\{datum\}/g, datum) : v; });
+  $$('[data-t-placeholder]').forEach(el => { const v = txt(el.dataset.tPlaceholder); if (v) el.placeholder = v; });
+}
+
 /* ---------- Links & Datum ---------- */
+if (txt('socials.instagramLink')) SOCIAL.instagram = txt('socials.instagramLink');
+if (txt('socials.tiktokLink')) SOCIAL.tiktok = txt('socials.tiktokLink');
 $$('[data-social]').forEach(a => { a.href = SOCIAL[a.dataset.social] || '#'; });
 $$('[data-enter]').forEach(a => { a.href = PREORDER_URL; });
 const berlin = (opts) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', ...opts }).format(drop);
 const dateShort = berlin({ day: '2-digit', month: '2-digit', year: 'numeric' });
 $$('[data-date-short]').forEach(el => { el.textContent = dateShort; });
 $$('[data-date-long]').forEach(el => { el.textContent = `${dateShort} — ${berlin({ hour: '2-digit', minute: '2-digit' })}`; });
+applyTexte(dateShort);
 
 // Muster oben: bei reduzierter Bewegung stillhalten
 if (reduceMotion) $$('[data-drift]').forEach(el => el.parentNode.removeChild(el));

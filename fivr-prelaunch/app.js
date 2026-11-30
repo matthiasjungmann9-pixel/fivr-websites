@@ -47,6 +47,29 @@ const WAITLIST_COUNT = null;
   if (!zugang && Date.now() < new Date(OPEN_DATE).getTime()) location.replace(TEASER_URL);
 })();
 
+
+/* ---------- Texte aus texte.js (Bearbeitungsmodus) ---------- */
+const TEXTE = window.FIVR_TEXTE || {};
+/** Text aus texte.js, z. B. txt('oben.knopf'). Leer/fehlt = null. */
+function txt(path) {
+  const v = path.split('.').reduce((o, k) => (o == null ? o : o[k]), TEXTE);
+  return typeof v === 'string' && v.trim() ? v.trim() : null;
+}
+function applyTexte(datum) {
+  document.querySelectorAll('[data-t]').forEach(el => { const v = txt(el.dataset.t); if (v) el.textContent = datum ? v.replace(/\{datum\}/g, datum) : v; });
+  document.querySelectorAll('[data-t-placeholder]').forEach(el => { const v = txt(el.dataset.tPlaceholder); if (v) el.placeholder = v; });
+}
+applyTexte();
+// Preis aus texte.js (z. B. '89' -> '89 €')
+(function preis() {
+  const p = txt('preise.set');
+  if (!p) return;
+  const n = parseFloat(p.replace(',', '.'));
+  if (!isFinite(n)) return;
+  const f = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
+  document.querySelectorAll('[data-preis-set]').forEach(el => { el.textContent = f; });
+})();
+
 // Preise ein- oder ausblenden
 document.querySelectorAll(PREISE_ZEIGEN ? '[data-ohne-preis]' : '[data-preis]').forEach(el => el.remove());
 
@@ -108,12 +131,11 @@ $$('[data-drop-date-long]').forEach(el => { el.textContent = `${dateShort} — $
 /* ---------- Intro ---------- */
 $$('[data-clover-draw]').forEach(buildClover);
 (function intro() {
-  let seen = false;
-  try { seen = sessionStorage.getItem('fivr_intro') === '1'; } catch (e) { /* privater Modus */ }
+  // Kein Speichern im Browser (TDDDG): Das Intro läuft bei jedem Aufruf kurz ab.
+  const seen = false;
   const done = () => {
     document.body.classList.remove('is-intro');
     setTimeout(() => document.body.classList.add('is-ready'), 30);
-    try { sessionStorage.setItem('fivr_intro', '1'); } catch (e) { /* egal */ }
   };
   if (reduceMotion || seen) { done(); return; }
   setTimeout(done, 1100);

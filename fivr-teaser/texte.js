@@ -1,0 +1,36 @@
+/* =========================================================================
+   FIVR. Coming soon — TEXTE & PREISE
+   =========================================================================
+   Hier stehen die Texte (und Preise) der Seite. Am einfachsten im
+   Bearbeitungsmodus ändern: /bearbeiten/ → „Texte & Preise“.
+   Leer ('') = der ursprüngliche Text bleibt stehen.
+   {datum} wird automatisch durch das Drop-Datum ersetzt.
+   Rechtstexte und Einwilligungs-Häkchen stehen NICHT hier (rechtlich geprüft halten).
+   Wichtig: Anführungszeichen und Kommas stehen lassen.
+   ========================================================================= */
+
+window.FIVR_TEXTE = {
+
+  oben: {
+    comingSoon: 'Coming soon',
+    emailFeld:  'Your email',
+    knopf:      'Notify me',
+    fertigTitel: "You're in.",
+    fertigText:  "We'll email you when Drop 01 opens on {datum}.",
+    offen:       'Drop 01 is open',
+    offenKnopf:  'Enter',
+  },
+
+  sneakPeek: {
+    titel:   'Sneak peek',
+    wischen: 'Swipe',
+  },
+
+  socials: {
+    titel:     'Follow the drop',
+    instagramName: '@fivr.clothing',
+    instagramLink: 'https://instagram.com/fivr.clothing',
+    tiktokName:    '@fivr.clothing',
+    tiktokLink:    'https://www.tiktok.com/@fivr.clothing',
+  },
+};

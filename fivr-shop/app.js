@@ -8,14 +8,19 @@
 const DROP_DATE = '2027-01-05T18:00:00+01:00';
 
 // Preise in CENT (8900 = 89,00 €). Keine Streichpreise, kein Fake-Sale.
-const PRICES = { set: 8900, hoodie: 5900, pants: 3900, beanie: 1999 };
-const SET_SAVING = 2900;              // "Save 29 €" beim Set (Hoodie 59 + Hose 39 + Beanie 19,99 = 117,99 → 89)
+// Preise stehen in texte.js (im Bearbeitungsmodus änderbar). Hier nur Ersatzwerte in CENT, falls texte.js fehlt.
+const T_ = window.FIVR_TEXTE || {};
+const euroToCent = (v, fb) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) && n >= 0 ? Math.round(n * 100) : fb; };
+const tP = T_.preise || {};
+const PRICES = { set: euroToCent(tP.set, 8900), hoodie: euroToCent(tP.hoodie, 5900), pants: euroToCent(tP.pants, 3900), beanie: euroToCent(tP.beanie, 1999) };
+// "Save …" beim Set: exakt Einzelpreise minus Set-Preis (keine gerundeten oder erfundenen Werte)
+const SET_SAVING = Math.max(0, PRICES.hoodie + PRICES.pants + PRICES.beanie - PRICES.set);
 
 // Versand & Retoure
-const SHIPPING_COST = 499;            // 4,99 € innerhalb Deutschlands
-const FREE_SHIPPING_FROM = 15000;     // gratis ab 150 €
+const SHIPPING_COST = euroToCent((T_.versand || {}).kosten, 499);          // 4,99 € innerhalb Deutschlands
+const FREE_SHIPPING_FROM = euroToCent((T_.versand || {}).gratisAb, 15000); // gratis ab 150 €
 const RETURN_DAYS = 14;
-const DELIVERY_TIME = '2–4 working days'; // TODO: echte Lieferzeit eintragen (auch in Rechtstexten)
+const DELIVERY_TIME = ((T_.versand || {}).lieferzeit || '').trim() || '2–4 working days'; // TODO: echte Lieferzeit (auch in Rechtstexten)
 
 // Social-Links
 const SOCIAL = {
@@ -54,6 +59,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
+/** Text aus texte.js mit Ersatztext; {preis} = Set-Preis. */
+const tx = (path, fb) => { const v = path.split('.').reduce((o, k) => (o == null ? o : o[k]), T_); const t = typeof v === 'string' && v.trim() ? v.trim() : fb; return t.replace(/\{preis\}/g, money(PRICES.set)); };
 const LEAF = 'M0.8 -1.9C1.3 -2.2 1.8 -3.3 2.4 -4C2.9 -4.8 3.4 -5.5 3.9 -6.2C4.3 -6.9 4.8 -7.6 5.1 -8.4C5.3 -9.2 5.1 -10.2 5.3 -11.1C5.5 -11.9 6 -12.7 6.3 -13.4C6.7 -14.2 7 -15 7.4 -15.8C7.8 -16.6 8.1 -17.4 8.5 -18.1C8.9 -18.9 9.4 -19.6 9.9 -20.3C10.4 -21 10.9 -21.8 11.5 -22.4C12.1 -23.1 12.8 -23.8 13.4 -24.5C14 -25.1 14.6 -25.8 15.2 -26.5C15.8 -27.2 16.4 -27.9 17 -28.5C17.6 -29.2 18.1 -29.9 18.6 -30.6C19.2 -31.4 19.6 -32.1 20.1 -32.9C20.5 -33.6 20.9 -34.4 21.3 -35.1C21.6 -35.9 21.9 -36.7 22.2 -37.5C22.5 -38.4 22.7 -39.2 22.9 -40.1C23 -40.9 23.1 -41.9 23.1 -42.7C23.1 -43.6 23 -44.6 22.8 -45.4C22.6 -46.3 22.3 -47.1 21.9 -47.8C21.5 -48.6 21 -49.3 20.4 -50C19.8 -50.7 19.2 -51.4 18.5 -52C17.8 -52.6 17.1 -53 16.3 -53.4C15.5 -53.7 14.6 -53.8 13.7 -53.9C12.8 -54 11.9 -54 11 -53.9C10.1 -53.9 9.2 -53.8 8.4 -53.5C7.5 -53.3 6.8 -52.9 6 -52.5C5.2 -52.2 4.4 -51.8 3.6 -51.5C2.9 -51.1 2.2 -50.4 1.4 -50.2C0.6 -50 -0.4 -49.9 -1.2 -50.1C-2 -50.3 -2.7 -50.9 -3.5 -51.3C-4.3 -51.7 -5 -52.1 -5.8 -52.5C-6.6 -52.8 -7.4 -53.2 -8.2 -53.5C-9 -53.7 -9.9 -53.8 -10.8 -53.9C-11.7 -54 -12.7 -54.1 -13.6 -54C-14.4 -53.9 -15.3 -53.7 -16.1 -53.4C-16.9 -53.1 -17.7 -52.7 -18.4 -52.2C-19.1 -51.6 -19.7 -50.9 -20.3 -50.2C-20.9 -49.5 -21.5 -48.8 -21.9 -48.1C-22.3 -47.3 -22.7 -46.5 -22.9 -45.7C-23.1 -44.8 -23.2 -43.9 -23.2 -43C-23.2 -42.1 -23.1 -41.2 -23 -40.3C-22.8 -39.4 -22.7 -38.6 -22.4 -37.8C-22.2 -36.9 -21.8 -36.2 -21.4 -35.4C-21.1 -34.6 -20.7 -33.8 -20.3 -33.1C-19.8 -32.3 -19.4 -31.6 -18.9 -30.8C-18.4 -30.1 -17.8 -29.4 -17.3 -28.7C-16.7 -28 -16 -27.4 -15.4 -26.7C-14.8 -26 -14.3 -25.3 -13.6 -24.7C-13 -24 -12.3 -23.3 -11.7 -22.7C-11.1 -22 -10.6 -21.3 -10.1 -20.5C-9.6 -19.8 -9.1 -19.1 -8.7 -18.3C-8.3 -17.6 -8 -16.8 -7.6 -16C-7.2 -15.2 -6.8 -14.5 -6.5 -13.7C-6.1 -12.9 -5.7 -12.1 -5.5 -11.3C-5.2 -10.5 -5.3 -9.5 -5.1 -8.7C-4.9 -7.9 -4.5 -7.2 -4 -6.4C-3.6 -5.7 -3 -5 -2.5 -4.3C-2 -3.6 -1.5 -2.5 -0.9 -2.1C-0.4 -1.8 0.2 -1.6 0.8 -1.9Z';
 
 /** Geldbetrag in Cent -> "89 €" / "19,99 €" */
@@ -890,9 +897,9 @@ function mountParallax(imgs) {
 
 /* ---------- STARTMENÜ (erste Seite nach dem Intro) ---------- */
 const MENU_ITEMS = [
-  { key: 'shop', href: '#/shop', title: 'Shop', sub: 'Tracksuit Set · 89 €' },
-  { key: 'lookbook', href: '#/lookbook', title: 'Lookbook', sub: 'Drop 01 in pictures' },
-  { key: 'story', href: '#/story', title: 'Story', sub: 'Five leaves' },
+  { key: 'shop', href: '#/shop', title: 'Shop', sub: tx('menue.shop', 'Tracksuit Set · {preis}') },
+  { key: 'lookbook', href: '#/lookbook', title: 'Lookbook', sub: tx('menue.lookbook', 'Drop 01 in pictures') },
+  { key: 'story', href: '#/story', title: 'Story', sub: tx('menue.story', 'Five leaves') },
 ];
 // Kleine Rechtstext-Links unten im Startmenü
 const LANDING_LEGAL = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB'], ['widerruf', 'Widerruf'], ['versand', 'Versand']];
@@ -965,10 +972,10 @@ function viewShop(_, params) {
     <section class="shop-intro" aria-labelledby="shop-intro-t">
       <div class="shop-intro__bg" aria-hidden="true">${pic(B.shopIntro || (B.farben.black || {}).street, { sizes: '100vw', lazy: false, high: true, alt: '' })}</div>
       <div class="shop-intro__inner">
-        <p class="kicker reveal"><span class="dot"></span>Drop 01 · Five Leaf Clover</p>
-        <h1 id="shop-intro-t" class="shop-intro__t lines">${lines(['Heavyweight', 'Tracksuit'])}</h1>
-        <p class="shop-intro__s reveal">380 gsm French terry, four colorways. ${money(PRICES.set)} per set, beanie in your color included.</p>
-        <button type="button" class="shop-intro__go reveal" data-scroll-to="#shop-products">Scroll to shop <i aria-hidden="true"></i></button>
+        <p class="kicker reveal"><span class="dot"></span>${esc(tx('shopIntro.zeile', 'Drop 01 · Five Leaf Clover'))}</p>
+        <h1 id="shop-intro-t" class="shop-intro__t lines">${lines([esc(tx('shopIntro.titel1', 'Heavyweight')), esc(tx('shopIntro.titel2', 'Tracksuit'))])}</h1>
+        <p class="shop-intro__s reveal">${esc(tx('shopIntro.text', '380 gsm French terry, four colorways. {preis} per set, beanie in your color included.'))}</p>
+        <button type="button" class="shop-intro__go reveal" data-scroll-to="#shop-products">${esc(tx('shopIntro.knopf', 'Scroll to shop'))} <i aria-hidden="true"></i></button>
       </div>
     </section>
     <section class="cfg wrap" id="shop-products" aria-labelledby="cfg-title" data-cfg>

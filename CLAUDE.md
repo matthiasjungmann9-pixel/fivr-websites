@@ -28,6 +28,9 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 
 - Reines HTML/CSS/JS, **keine Build-Tools, keine Frameworks, keine externen CDNs**. Schriften lokal in `fonts/`.
 - Einstellungen stehen als Konstanten **ganz oben in der jeweiligen `app.js`** (Datum, Links, Formular-Endpoints, Preise).
+- **Texte und Preise über `texte.js`** der jeweiligen Seite (`window.FIVR_TEXTE`, im Editor unter „Texte & Preise“). Im HTML mit
+  `data-t="gruppe.feld"` verknüpft, Preise in Euro als Text ('89', '19,99'). „Save …“ im Shop wird exakt berechnet.
+  Rechtstexte und Einwilligungs-Häkchen bewusst **nicht** in texte.js.
 - **Alle Bilder nur über `bilder.js`** der jeweiligen Seite. Pfad ohne Endung = WebP-Paar `name-800.webp` + `name-1600.webp`,
   mit Endung = Datei so verwenden. Neue Bildstellen auch in `bearbeiten/editor.js` (SITES) eintragen.
 - Jede Seite ist eigenständig (eigene `img/`, `fonts/`), weil sie einzeln auf Strato hochgeladen wird.

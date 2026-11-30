@@ -60,6 +60,25 @@ const FESTE_LISTEN = { 'fivr-prelaunch': ['teaser'], 'fivr-shop': ['lookbookVors
 
 const OBJEKT_LISTEN = { 'fivr-teaser': ['vorschau'], 'fivr-shop': ['heroSlider', 'lookbook'] };
 
+// Texte & Preise: Beschriftungen der Felder (Datei texte.js je Seite)
+const TEXT_GRUPPEN = {
+  oben: 'Oben auf der Seite', sneakPeek: 'Sneak peek', socials: 'Instagram & TikTok', preise: 'Preise (in Euro)',
+  versand: 'Versand', countdown: 'Countdown', vorbestellung: 'Vorbestellung', produkt: 'Produkt', story: 'Story',
+  footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü',
+};
+const TEXT_LABELS = {
+  comingSoon: '„Coming soon“', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift',
+  fertigText: 'Nach dem Absenden: Text ({datum} = Drop-Datum)', offen: 'Wenn der Countdown abgelaufen ist', offenKnopf: 'Knopf nach Ablauf',
+  titel: 'Überschrift', wischen: 'Hinweis zum Wischen (Handy)', instagramName: 'Instagram: angezeigter Name', instagramLink: 'Instagram: Link',
+  tiktokName: 'TikTok: angezeigter Name', tiktokLink: 'TikTok: Link', set: 'Tracksuit Set', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
+  beanie: 'Beanie', kosten: 'Versandkosten (Euro)', gratisAb: 'Gratis Versand ab (Euro)', lieferzeit: 'Lieferzeit',
+  zeile: 'Kleine Zeile über der Überschrift', titel1: 'Überschrift, 1. Zeile', titel2: 'Überschrift, 2. Zeile', hinweis: 'Hinweis',
+  hinweisGold: 'Hinweis (gold)', text: 'Text', gewicht: 'Gewicht', stoff: 'Stoff', farben: 'Farben', zeile1: 'Zeile 1', zeile2: 'Zeile 2',
+  spruch: 'Spruch', shop: 'Unter „Shop“ ({preis} = Set-Preis)', lookbook: 'Unter „Lookbook“', story: 'Unter „Story“',
+};
+const isPreis = (path) => path[0] === 'preise' || (path[0] === 'versand' && path[1] !== 'lieferzeit');
+const preisOk = (v) => /^\s*\d{1,5}([.,]\d{1,2})?\s*$/.test(v);
+
 const WORTE = {
   hintergrund: 'Hintergrund', vorschau: 'Vorschau', shop: 'Shop', lookbook: 'Lookbook', story: 'Story', drop: 'Drop 01',
   black: 'Black', navy: 'Navy', burgundy: 'Burgundy', grey: 'Grey',
@@ -84,9 +103,9 @@ const store = {
 };
 
 /* ---------- bilder.js lesen und schreiben (Kommentare bleiben erhalten) ---------- */
-function parseBilder(src) {
-  let i = src.indexOf('window.FIVR_BILDER');
-  if (i < 0) throw new Error('window.FIVR_BILDER nicht gefunden');
+function parseBilder(src, name = 'FIVR_BILDER') {
+  let i = src.indexOf('window.' + name);
+  if (i < 0) throw new Error('window.' + name + ' nicht gefunden');
   i = src.indexOf('{', i);
   const ws = () => {
     for (;;) {
@@ -178,7 +197,7 @@ function buildSrc(site) {
   let out = src;
   reps.forEach(([s, e, t]) => { out = out.slice(0, s) + t + out.slice(e); });
   // Sicherheitsprüfung: neue Datei muss genau die gewünschten Daten ergeben
-  if (JSON.stringify(plain(parseBilder(out))) !== JSON.stringify(site.data)) throw new Error('Prüfung der neuen bilder.js fehlgeschlagen');
+  if (JSON.stringify(plain(parseBilder(out, site.global))) !== JSON.stringify(site.data)) throw new Error('Prüfung der neuen ' + site.file + ' fehlgeschlagen');
   return out;
 }
 
@@ -213,21 +232,33 @@ const blobToB64 = (blob) => new Promise((ok, fail) => {
   r.readAsDataURL(blob);
 });
 const repo = `/repos/${OWNER}/${REPO}`;
-async function getBilderJs(site) {
-  const f = await gh(`${repo}/contents/${site}/bilder.js?ref=${BRANCH}&t=${Date.now()}`);
+async function getBilderJs(site, file = 'bilder.js') {
+  const f = await gh(`${repo}/contents/${site}/${file}?ref=${BRANCH}&t=${Date.now()}`);
   return { src: b64ToText(f.content), sha: f.sha };
 }
 
 /* ---------- Zustand ---------- */
 const S = {
   current: 'fivr-teaser',
+  mode: 'bilder',        // 'bilder' oder 'texte'
   sites: {},
+  texte: {},
   previews: new Map(),   // "site|ref" -> Vorschau-URL (neue Fotos oder Bilder aus anderen Seiten)
 };
 Object.keys(SITES).forEach(id => {
-  S.sites[id] = { loaded: false, src: '', sha: '', ast: null, orig: null, data: null, pending: new Map(), copies: new Map(), images: null };
+  S.sites[id] = { file: 'bilder.js', global: 'FIVR_BILDER', loaded: false, src: '', sha: '', ast: null, orig: null, data: null, pending: new Map(), copies: new Map(), images: null };
+  S.texte[id] = { file: 'texte.js', global: 'FIVR_TEXTE', loaded: false, src: '', sha: '', ast: null, orig: null, data: null };
 });
-const changed = (id) => { const s = S.sites[id]; return s.loaded && JSON.stringify(s.data) !== JSON.stringify(s.orig); };
+const docChanged = (d) => d.loaded && JSON.stringify(d.data) !== JSON.stringify(d.orig);
+const changed = (id) => docChanged(S.sites[id]) || docChanged(S.texte[id]);
+const texteFehler = () => Object.keys(SITES).some(id => {
+  const d = S.texte[id];
+  if (!d.loaded) return false;
+  let bad = false;
+  const walk = (v, path) => { if (typeof v === 'string') { if (isPreis(path) && v.trim() && !preisOk(v)) bad = true; } else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, [...path, k])); };
+  walk(d.data, []);
+  return bad;
+});
 const anyChanged = () => Object.keys(SITES).some(changed);
 
 function getAt(obj, path) { return path.reduce((o, k) => (o == null ? o : o[k]), obj); }
@@ -371,25 +402,30 @@ function renderTabs() {
     `<button type="button" role="tab" data-tab="${id}" aria-selected="${id === S.current}">${esc(s.name)}${changed(id) ? '<span class="dot" title="Geändert"></span>' : ''}</button>`).join('');
   const n = Object.keys(SITES).filter(changed).length;
   const btn = $('[data-publish]');
-  btn.disabled = !n;
+  btn.disabled = !n || texteFehler();
   btn.textContent = n ? `Veröffentlichen (${n} ${n === 1 ? 'Seite' : 'Seiten'})` : 'Veröffentlichen';
+  $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.mode)));
 }
+$('[data-modes]').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-mode]');
+  if (b && b.dataset.mode !== S.mode) { S.mode = b.dataset.mode; renderTabs(); openSite(S.current); }
+});
 $('[data-tabs]').addEventListener('click', (e) => {
   const b = e.target.closest('[data-tab]');
   if (b) { S.current = b.dataset.tab; renderTabs(); openSite(S.current); }
 });
 
 async function openSite(id) {
-  const s = S.sites[id];
+  const s = S.mode === 'texte' ? S.texte[id] : S.sites[id];
   const main = $('[data-main]');
   if (!s.loaded) {
     main.innerHTML = '<p class="loading">Lädt …</p>';
     try {
-      const f = await getBilderJs(id);
-      s.src = f.src; s.sha = f.sha; s.ast = parseBilder(f.src); s.orig = plain(s.ast); s.data = clone(s.orig); s.loaded = true;
+      const f = await getBilderJs(id, s.file);
+      s.src = f.src; s.sha = f.sha; s.ast = parseBilder(f.src, s.global); s.orig = plain(s.ast); s.data = clone(s.orig); s.loaded = true;
     } catch (er) {
       if (er.status === 401) { store.del('fivr_gh_token'); TOKEN = null; show('setup'); $('[data-token-err]').textContent = 'Der Schlüssel ist abgelaufen. Bitte einen neuen eintragen.'; return; }
-      main.innerHTML = `<p class="loading">Konnte ${esc(id)}/bilder.js nicht laden (${esc(er.message)}).</p>`;
+      main.innerHTML = `<p class="loading">Konnte ${esc(id)}/${esc(s.file)} nicht laden (${esc(er.message)}).</p>`;
       return;
     }
   }
@@ -414,7 +450,35 @@ function slotHtml(site, path, label, opts = {}) {
   </div>`;
 }
 
+function renderTexte() {
+  const id = S.current, site = SITES[id], d = S.texte[id];
+  const parts = [`<div class="intro"><span>${esc(site.name)}: Texte und Preise ändern. Leeres Feld = ursprünglicher Text. Rechtstexte und Einwilligungs-Häkchen sind hier bewusst nicht änderbar. Erst „Veröffentlichen“ macht es live.</span><a href="${esc(site.url)}" target="_blank" rel="noopener">Seite ansehen ↗</a></div>`];
+  Object.entries(d.data).forEach(([grp, obj]) => {
+    if (!obj || typeof obj !== 'object') return;
+    let html = `<section class="section"><h2>${esc(TEXT_GRUPPEN[grp] || grp)}</h2>`;
+    if (grp === 'preise') html += '<p class="hint">Nur Zahlen, z. B. 89 oder 19,99. Keine erfundenen Streichpreise. Beim Shop wird „Save …“ automatisch aus den Einzelpreisen berechnet.</p>';
+    html += '<div class="tfields">';
+    Object.entries(obj).forEach(([k, v]) => {
+      if (typeof v !== 'string') return;
+      const path = [grp, k], key = esc(JSON.stringify(path));
+      const orig = getAt(d.orig, path);
+      const cls = 'tfield' + (v !== orig ? ' is-changed' : '') + (isPreis(path) && v.trim() && !preisOk(v) ? ' is-bad' : '');
+      const label = `${esc(TEXT_LABELS[k] || k)}${v !== orig ? '<small>geändert</small>' : ''}`;
+      const field = isPreis(path)
+        ? `<div class="tfield__euro"><input class="input" inputmode="decimal" data-tpath='${key}' value="${esc(v)}"><span>€</span></div>`
+        : (v.length > 60 || grp === 'vorbestellung' && k.includes('ext'))
+          ? `<textarea data-tpath='${key}' rows="3">${esc(v)}</textarea>`
+          : `<input class="input" data-tpath='${key}' value="${esc(v)}">`;
+      html += `<div class="${cls}"><label>${label}</label>${field}<p class="tfield__err">${isPreis(path) && v.trim() && !preisOk(v) ? 'Bitte nur eine Zahl eingeben, z. B. 89 oder 19,99.' : ''}</p></div>`;
+    });
+    parts.push(html + '</div></section>');
+  });
+  $('[data-main]').innerHTML = parts.join('');
+  renderTabs();
+}
+
 function render() {
+  if (S.mode === 'texte') { renderTexte(); return; }
   const id = S.current, site = SITES[id], s = S.sites[id];
   const parts = [`<div class="intro"><span>${esc(site.name)}: Auf ein Bild klicken (oder ein Foto darauf ziehen), um es auszutauschen. Erst „Veröffentlichen“ macht es live.</span><a href="${esc(site.url)}" target="_blank" rel="noopener">Seite ansehen ↗</a></div>`];
 
@@ -480,6 +544,17 @@ $('[data-main]').addEventListener('click', (e) => {
   if (del) { getAt(s.data, JSON.parse(del.dataset.list)).splice(+del.dataset.i, 1); render(); }
 });
 $('[data-main]').addEventListener('input', (e) => {
+  const tf = e.target.closest('[data-tpath]');
+  if (tf) {
+    const path = JSON.parse(tf.dataset.tpath), d = S.texte[S.current];
+    setAt(d.data, path, tf.value);
+    const box = tf.closest('.tfield'), bad = isPreis(path) && tf.value.trim() && !preisOk(tf.value);
+    box.classList.toggle('is-changed', tf.value !== getAt(d.orig, path));
+    box.classList.toggle('is-bad', !!bad);
+    $('.tfield__err', box).textContent = bad ? 'Bitte nur eine Zahl eingeben, z. B. 89 oder 19,99.' : '';
+    renderTabs();
+    return;
+  }
   const t = e.target.closest('[data-text]');
   if (t) { setAt(S.sites[S.current].data, JSON.parse(t.dataset.text), t.value); renderTabs(); }
 });
@@ -605,10 +680,13 @@ $('[data-publish]').addEventListener('click', async () => {
   btn.disabled = true;
   try {
     status('Prüfe, ob sich inzwischen etwas geändert hat …');
-    for (const id of ids) {
-      const cur = await getBilderJs(id);
-      if (cur.sha !== S.sites[id].sha) {
-        throw new Error(`„${SITES[id].name}“ wurde inzwischen woanders geändert. Bitte die Seite neu laden (deine Änderungen hier gehen dabei verloren) und noch einmal machen.`);
+    if (texteFehler()) throw new Error('Bei einem Preis steht keine gültige Zahl.');
+    const docs = [];   // alle geänderten Dateien (bilder.js / texte.js)
+    ids.forEach(id => { if (docChanged(S.sites[id])) docs.push([id, S.sites[id]]); if (docChanged(S.texte[id])) docs.push([id, S.texte[id]]); });
+    for (const [id, d] of docs) {
+      const cur = await getBilderJs(id, d.file);
+      if (cur.sha !== d.sha) {
+        throw new Error(`„${SITES[id].name}“ (${d.file}) wurde inzwischen woanders geändert. Bitte die Seite neu laden (deine Änderungen hier gehen dabei verloren) und noch einmal machen.`);
       }
     }
     const ref = await gh(`${repo}/git/ref/heads/${BRANCH}`);
@@ -616,7 +694,7 @@ $('[data-publish]').addEventListener('click', async () => {
     const tree = [], built = {};
     const uploads = [];
     ids.forEach(id => {
-      const s = S.sites[id], used = usedRefs(s.data);
+      const s = S.sites[id], used = usedRefs(s.data || {});
       s.pending.forEach((files, r) => { if (used.has(r)) files.forEach(([rel, blob]) => uploads.push([`${id}/${rel}`, blob])); });
       s.copies.forEach((files, r) => { if (used.has(r)) files.forEach(f => tree.push({ path: `${id}/${f.rel}`, mode: '100644', type: 'blob', sha: f.sha })); });
     });
@@ -626,22 +704,24 @@ $('[data-publish]').addEventListener('click', async () => {
       tree.push({ path: uploads[k][0], mode: '100644', type: 'blob', sha: blob.sha });
     }
     status('Speichere …');
-    for (const id of ids) {
-      built[id] = buildSrc(S.sites[id]);
-      const blob = await gh(`${repo}/git/blobs`, { method: 'POST', body: { content: built[id], encoding: 'utf-8' } });
-      tree.push({ path: `${id}/bilder.js`, mode: '100644', type: 'blob', sha: blob.sha });
-      built[id + '|sha'] = blob.sha;
+    for (const [id, d] of docs) {
+      const k = id + '|' + d.file;
+      built[k] = buildSrc(d);
+      const blob = await gh(`${repo}/git/blobs`, { method: 'POST', body: { content: built[k], encoding: 'utf-8' } });
+      tree.push({ path: `${id}/${d.file}`, mode: '100644', type: 'blob', sha: blob.sha });
+      built[k + '|sha'] = blob.sha;
     }
     const newTree = await gh(`${repo}/git/trees`, { method: 'POST', body: { base_tree: baseCommit.tree.sha, tree } });
-    const message = `Bilder geändert im Bearbeitungsmodus (${ids.map(id => SITES[id].name).join(', ')})`;
+    const was = [docs.some(([, d]) => d.file === 'bilder.js') && 'Bilder', docs.some(([, d]) => d.file === 'texte.js') && 'Texte/Preise'].filter(Boolean).join(' und ');
+    const message = `${was} geändert im Bearbeitungsmodus (${ids.map(id => SITES[id].name).join(', ')})`;
     const commit = await gh(`${repo}/git/commits`, { method: 'POST', body: { message, tree: newTree.sha, parents: [ref.object.sha] } });
     await gh(`${repo}/git/refs/heads/${BRANCH}`, { method: 'PATCH', body: { sha: commit.sha } });
 
-    ids.forEach(id => {
-      const s = S.sites[id];
-      s.src = built[id]; s.sha = built[id + '|sha']; s.ast = parseBilder(s.src); s.orig = clone(s.data);
-      s.pending.clear(); s.copies.clear(); s.images = null;
+    docs.forEach(([id, d]) => {
+      const k = id + '|' + d.file;
+      d.src = built[k]; d.sha = built[k + '|sha']; d.ast = parseBilder(d.src, d.global); d.orig = clone(d.data);
     });
+    ids.forEach(id => { const s = S.sites[id]; s.pending.clear(); s.copies.clear(); s.images = null; });
     // Die Vorschau-URLs bleiben, bis GitHub Pages die neuen Fotos ausliefert
     status(`Gespeichert. In 1–2 Minuten ist es live: ${ids.map(id => `<a href="${esc(SITES[id].url)}" target="_blank" rel="noopener">${esc(SITES[id].name)} ↗</a>`).join(' · ')} (dort einmal neu laden).`, 'ok');
     render();

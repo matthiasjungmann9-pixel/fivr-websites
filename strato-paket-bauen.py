@@ -28,7 +28,7 @@ def bilder_refs(bilder_js):
 
 def copy_site(src_dir, dst_dir, replace):
     os.makedirs(dst_dir, exist_ok=True)
-    for name in ['index.html', 'styles.css', 'app.js', 'bilder.js', 'favicon.svg']:
+    for name in ['index.html', 'styles.css', 'app.js', 'bilder.js', 'texte.js', 'favicon.svg']:
         text = open(os.path.join(src_dir, name), encoding='utf-8').read()
         for a, b in replace.get(name, []):
             if a not in text:

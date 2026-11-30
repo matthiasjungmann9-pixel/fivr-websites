@@ -146,6 +146,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .peek__grid::-webkit-scrollbar { display: none; }
 .peek__grid .card { flex: 0 0 min(72vw, 360px); scroll-snap-align: start; }
 .peek__swipe { margin-top: 10px; text-align: center; font: 500 10.5px/1 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.peek__swipe b { font-weight: 500; }
 .peek__swipe span { display: inline-block; animation: nudge 1.8s var(--ease-io) infinite; }
 .peek__swipe span:first-child { animation-direction: reverse; }
 @keyframes nudge { 50% { transform: translateX(4px); } }
