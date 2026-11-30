@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FIVR. — Coming soon · Drop 01 · 12.12.2026</title>
-  <meta name="description" content="FIVR. Five Leaf Clover. Drop 01 is coming 12.12.2026. Get a reminder.">
+  <meta name="description" content="FIVR. Five Leaf Clover. Drop 01 is coming 12.12.2026. Get notified.">
   <meta name="theme-color" content="#0e0e10">
 
   <!-- Open Graph / Twitter. Bei eigener Domain (Strato) hier die neue Adresse eintragen -->
@@ -71,6 +71,41 @@
           <span class="cd__u"><b data-unit="s">00</b><i>s</i></span>
         </div>
         <p class="when"><span data-date-long>12.12.2026 — 18:00</span> · Berlin</p>
+
+        <!-- E-Mail-Anmeldung -->
+        <form class="notify" data-remind novalidate>
+          <div class="hp" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+          <div class="mail">
+            <label for="email" class="sr">Email</label>
+            <input class="mail__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+            <button class="mail__btn" type="submit" data-submit>
+              <span class="btn__txt">Notify me</span>
+              <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+              <span class="btn__spin" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div class="checks">
+            <label class="check">
+              <input type="checkbox" name="consent" required>
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__txt" lang="de">Ich möchte zum Start von Drop 01 per E-Mail erinnert werden. <button type="button" class="link" data-open="datenschutz">Datenschutz</button></span>
+            </label>
+            <label class="check">
+              <input type="checkbox" name="marketing">
+              <span class="check__box" aria-hidden="true"></span>
+              <span class="check__txt" lang="de">Optional: auch E-Mails zu neuen Drops und weiteren Angeboten. Abmeldung jederzeit.</span>
+            </label>
+          </div>
+          <p class="err" id="remind-err" aria-live="polite"></p>
+        </form>
+
+        <div class="done" data-success hidden tabindex="-1">
+          <svg class="done__mark" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-done></svg>
+          <p class="done__title">You're in.</p>
+          <p class="done__txt">We'll email you when Drop 01 opens on <span data-date-short>12.12.2026</span>.</p>
+        </div>
       </div>
 
       <!-- Erscheint automatisch, wenn der Countdown abgelaufen ist -->
@@ -95,74 +130,6 @@
     </div>
   </section>
 
-  <!-- 3. Auf dem Laufenden bleiben: Farbe, Größe, E-Mail -->
-  <section class="loop" id="loop" aria-labelledby="loop-title">
-    <div class="loop__inner">
-      <p class="label reveal">Stay in the loop</p>
-      <h2 id="loop-title" class="loop__title reveal">Be first.</h2>
-      <p class="loop__lede reveal">Pick your colorway and size. No payment, just one email when Drop 01 opens.</p>
-      <p class="loop__offer reveal"><b data-price>89 €</b> Tracksuit Set <span class="dotsep">·</span> <svg aria-hidden="true"><use href="#clover"/></svg> free beanie in <span data-gift-color>Black</span></p>
-
-      <form class="pick reveal" data-remind novalidate>
-        <div class="hp" aria-hidden="true">
-          <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
-        </div>
-
-        <fieldset class="field">
-          <legend class="field__lbl">Colorway <b data-color-label>Black</b></legend>
-          <div class="swatches" data-swatches></div>
-        </fieldset>
-
-        <fieldset class="field" data-size-field>
-          <legend class="field__lbl">Size <button type="button" class="link" data-open="size-guide">Size guide</button></legend>
-          <div class="chips">
-            <label class="chip"><input type="radio" name="size" value="XS"><span>XS</span></label>
-            <label class="chip"><input type="radio" name="size" value="S"><span>S</span></label>
-            <label class="chip"><input type="radio" name="size" value="M"><span>M</span></label>
-            <label class="chip"><input type="radio" name="size" value="L"><span>L</span></label>
-            <label class="chip"><input type="radio" name="size" value="XL"><span>XL</span></label>
-          </div>
-        </fieldset>
-
-        <div class="mail">
-          <label for="email" class="sr">Email</label>
-          <input class="mail__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
-          <button class="mail__btn" type="submit" data-submit>
-            <span class="btn__txt">Notify me</span>
-            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
-            <span class="btn__spin" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="checks">
-          <label class="check">
-            <input type="checkbox" name="consent" required>
-            <span class="check__box" aria-hidden="true"></span>
-            <span class="check__txt" lang="de">Ich möchte zum Start von Drop 01 per E-Mail erinnert werden. <button type="button" class="link" data-open="datenschutz">Datenschutz</button></span>
-          </label>
-          <label class="check">
-            <input type="checkbox" name="marketing">
-            <span class="check__box" aria-hidden="true"></span>
-            <span class="check__txt" lang="de">Optional: auch E-Mails zu neuen Drops und weiteren Angeboten. Abmeldung jederzeit.</span>
-          </label>
-          <label class="check">
-            <input type="checkbox" name="account">
-            <span class="check__box" aria-hidden="true"></span>
-            <span class="check__txt">Optional: create my FIVR. account. When the shop opens, we email you a link to set your password.</span>
-          </label>
-        </div>
-        <p class="err" id="remind-err" aria-live="polite"></p>
-      </form>
-
-      <div class="done" data-success hidden tabindex="-1">
-        <svg class="done__mark" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-done></svg>
-        <p class="done__title">You're in.</p>
-        <p class="done__sub" data-summary>Tracksuit Set · Black · M</p>
-        <p class="done__txt">No payment. We'll email you on <span data-date-short>12.12.2026</span>.</p>
-      </div>
-    </div>
-  </section>
-
   <!-- 4. Socials -->
   <section class="follow" aria-label="Follow FIVR.">
     <p class="label reveal">Follow the drop</p>
@@ -184,15 +151,6 @@
   </nav>
   <p class="foot__copy">© FIVR. 2026</p>
 </footer>
-
-<!-- Größentabelle Tracksuit Set -->
-<dialog class="sheet" id="size-guide" aria-labelledby="sg-title">
-  <div class="sheet__head">
-    <h2 id="sg-title" class="sheet__title">Size guide · Tracksuit Set</h2>
-    <button class="icon-btn" type="button" data-close aria-label="Close"><svg><use href="#i-close"/></svg></button>
-  </div>
-  <div class="sheet__body" data-size-guide></div>
-</dialog>
 
 <!-- Passwort: führt vorab auf die Vorbestell-Seite -->
 <dialog class="sheet sheet--pw" id="passwort" aria-labelledby="pw-title">
@@ -245,8 +203,8 @@
     <p>[Vorname Nachname], FIVR. Clothing, [Straße Hausnummer], [PLZ Ort], E-Mail: [E-Mail]</p>
     <h3>2. Hosting und Server-Logfiles</h3>
     <p>Diese Website wird bei [Hosting-Anbieter, z. B. STRATO AG, Berlin] gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser, Betriebssystem, Referrer). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Die Logfiles werden nach [Anzahl] Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.</p>
-    <h3>3. E-Mail-Erinnerung, Farb- und Größenwahl</h3>
-    <p>Wenn du dich einträgst, verarbeiten wir deine E-Mail-Adresse, die gewählte Farbe und Größe, ob du ein Kundenkonto möchtest, deine Einwilligungen und deren Zeitpunkt. Damit erinnern wir dich an den Start von Drop 01 und planen, welche Farben und Größen wir produzieren. Es entsteht kein Kauf. Wenn du zusätzlich E-Mails zu neuen Drops und Angeboten erlaubst, schicken wir dir auch diese. Wenn du ein Kundenkonto möchtest, schicken wir dir zum Shop-Start einen Link, mit dem du selbst ein Passwort festlegst; ein Passwort wird hier nicht abgefragt. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen, z. B. über den Abmeldelink in jeder E-Mail oder per Nachricht an [E-Mail]. Deine Daten werden gelöscht, sobald du dich abmeldest oder der Zweck entfällt.</p>
+    <h3>3. E-Mail-Erinnerung zum Drop</h3>
+    <p>Wenn du dich einträgst, verarbeiten wir deine E-Mail-Adresse, deine Einwilligungen und deren Zeitpunkt, um dich über den Start von Drop 01 zu informieren. Wenn du zusätzlich E-Mails zu neuen Drops und Angeboten erlaubst, schicken wir dir auch diese. Rechtsgrundlage ist deine Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Du kannst sie jederzeit mit Wirkung für die Zukunft widerrufen, z. B. über den Abmeldelink in jeder E-Mail oder per Nachricht an [E-Mail]. Deine Daten werden gelöscht, sobald du dich abmeldest oder der Zweck entfällt.</p>
     <p>Für den Formularversand und E-Mail-Versand nutzen wir [Dienstleister, z. B. Formspree Inc., USA / Brevo (Sendinblue SAS), Paris]. Mit dem Dienstleister besteht ein Vertrag zur Auftragsverarbeitung. [Bei Anbietern in den USA: Die Übermittlung erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln.] Wir empfehlen ein Double-Opt-in-Verfahren.</p>
     <h3>4. Schriftarten</h3>
     <p>Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert. Beim Laden der Seite wird keine Verbindung zu Servern Dritter (z. B. Google) aufgebaut.</p>

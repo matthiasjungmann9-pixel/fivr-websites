@@ -18,30 +18,12 @@ const AUTO_WEITERLEITEN = true;
 // Groß-/Kleinschreibung egal. Hinweis: Das ist ein einfacher Schutz, kein echter (steht im Code).
 const PASSWORT = 'fivrtest';
 
-// Formular-Endpoint für die E-Mail-Erinnerung (z. B. Formspree: 'https://formspree.io/f/DEINE_ID').
+// Formular-Endpoint für die E-Mail-Anmeldung (z. B. Formspree: 'https://formspree.io/f/DEINE_ID').
 // Leer lassen = Demo-Modus (zeigt Erfolg, sendet nichts).
 const FORM_ENDPOINT = '';
 
 // 'json' = Formspree & die meisten APIs | 'form' = klassischer Formular-POST
 const FORM_MODE = 'json';
-
-// Preis des Tracksuit Sets in Cent (8900 = 89 €). Wird bei der Farb- und Größenwahl angezeigt.
-const PREIS_SET = 8900;
-
-// Farben (Name + Farbpunkt) für die Auswahl unter "Stay in the loop".
-const FARBEN = {
-  black: { name: 'Black', hex: '#111111' },
-  navy: { name: 'Navy', hex: '#1d2740' },
-  burgundy: { name: 'Burgundy', hex: '#6b1d2a' },
-  grey: { name: 'Grey', hex: '#bdbdbd' },
-};
-
-// Größentabellen Tracksuit Set (flach gemessen, in cm)
-const GROESSEN = ['XS', 'S', 'M', 'L', 'XL'];
-const SIZE_CHART = {
-  hoodie: { name: 'Zip Hoodie', rows: [['Chest width', 51, 55, 58, 61, 64], ['Length', 61, 65, 67, 69, 71], ['Sleeve', 53, 56, 58, 60, 62], ['Shoulder', 57, 61, 63, 65, 67], ['Hem', 40, 44, 46, 48, 50]] },
-  pants: { name: 'Wide-Leg Pants', rows: [['Waist (half)', 33, 37, 39.5, 42, 44.5], ['Outseam', 99, 104, 106, 108, 110], ['Inseam', 70, 74, 75.5, 77, 78.5], ['Thigh', 32, 35, 36.5, 38, 39.5], ['Leg opening', 22, 24, 25, 26, 27]] },
-};
 
 // Umschalter unten rechts zwischen neuem und altem Design. false = ausblenden (z. B. zum echten Start).
 const DESIGN_UMSCHALTER = true;
@@ -291,45 +273,16 @@ document.addEventListener('click', (e) => {
   });
 })();
 
-/* ---------- Größentabelle ---------- */
-(function sizeGuide() {
-  const root = $('[data-size-guide]');
-  if (!root) return;
-  const fmt = v => String(v).replace('.', ',');
-  const keys = Object.keys(SIZE_CHART);
-  root.innerHTML = `
-    <div class="sg-tabs" role="tablist" aria-label="Garment">${keys.map((k, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="sg-${k}">${SIZE_CHART[k].name}</button>`).join('')}</div>
-    ${keys.map((k, i) => `<div id="sg-${k}" role="tabpanel"${i ? ' hidden' : ''}><div class="sg-table-wrap"><table class="sg-table">
-      <thead><tr><th scope="col">cm</th>${GROESSEN.map(g => `<th scope="col">${g}</th>`).join('')}</tr></thead>
-      <tbody>${SIZE_CHART[k].rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td>${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div></div>`).join('')}
-    <p class="sg-note">Measured flat, in cm. Boxy, cropped hoodie and baggy wide-leg pants: true to size gives the intended fit.</p>
-    <p class="sg-note">Model (m) is 183 cm / 74 kg and wears M. Model (f) is 168 cm / 56 kg and wears S.</p>`;
-  const tabs = $$('[role="tab"]', root);
-  tabs.forEach(t => t.addEventListener('click', () => {
-    tabs.forEach(x => { x.setAttribute('aria-selected', String(x === t)); $('#' + x.getAttribute('aria-controls'), root).hidden = x !== t; });
-  }));
-})();
-
-/* ---------- 3. Stay in the loop: Farbe, Größe, E-Mail ---------- */
+/* ---------- E-Mail-Anmeldung ---------- */
 (function remind() {
   const form = $('[data-remind]');
   if (!form) return;
   const err = $('#remind-err');
-  const money = (c) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
-  $$('[data-price]').forEach(el => { el.textContent = money(PREIS_SET); });
-
-  const keys = Object.keys(FARBEN);
-  $('[data-swatches]').innerHTML = keys.map((k, i) =>
-    `<label class="swatch" style="--sw:${FARBEN[k].hex}" title="${FARBEN[k].name}"><input type="radio" name="colorway" value="${k}" aria-label="${FARBEN[k].name}"${i === 0 ? ' checked' : ''}><span class="swatch__dot"></span></label>`).join('');
-  const setColor = (k) => { $$('[data-color-label], [data-gift-color]').forEach(el => { el.textContent = FARBEN[k].name; }); };
-  const sizeField = $('[data-size-field]');
-  const clear = () => { form.classList.remove('has-error', 'has-consent-error'); sizeField.classList.remove('has-error'); err.textContent = ''; };
-  form.addEventListener('change', (e) => { if (e.target.name === 'colorway') setColor(e.target.value); clear(); });
+  const clear = () => { form.classList.remove('has-error', 'has-consent-error'); err.textContent = ''; };
+  form.addEventListener('change', clear);
   form.email.addEventListener('input', clear);
 
-  const showSuccess = (data) => {
-    if (data) $('[data-summary]').textContent = `Tracksuit Set · ${FARBEN[data.colorway].name} · ${data.size}`;
+  const showSuccess = () => {
     buildClover($('[data-clover-done]'));
     form.hidden = true;
     const s = $('[data-success]');
@@ -341,19 +294,13 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     clear();
     const email = form.email.value.trim();
-    const size = (form.querySelector('input[name="size"]:checked') || {}).value || '';
-    if (!size) { sizeField.classList.add('has-error'); err.textContent = 'Pick your size.'; sizeField.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { form.classList.add('has-error'); err.textContent = 'Enter a valid email address.'; form.email.focus(); return; }
     if (!form.consent.checked) { form.classList.add('has-consent-error'); err.textContent = 'Bitte bestätige die Erinnerung per E-Mail (Häkchen setzen).'; return; }
     if (form._gotcha.value) { showSuccess(); return; } // Bot
 
     const data = {
       email,
-      product: 'Tracksuit Set',
-      colorway: form.colorway.value,
-      size,
       marketing: form.marketing.checked,   // E-Mails zu neuen Drops und Angeboten erlaubt
-      account: form.account.checked,       // möchte ein Kundenkonto (Einladung zum Shop-Start)
       consent: true,
       source: 'teaser',
       timestamp: new Date().toISOString(),
@@ -377,7 +324,7 @@ document.addEventListener('click', (e) => {
         const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers, body });
         if (!res.ok) throw new Error('HTTP ' + res.status);
       }
-      showSuccess(data);
+      showSuccess();
     } catch (er) {
       console.warn('[FIVR.] Senden fehlgeschlagen:', er);
       err.textContent = 'Something went wrong. Check your connection and try again.';

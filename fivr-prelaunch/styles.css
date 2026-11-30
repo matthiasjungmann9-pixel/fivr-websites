@@ -677,3 +677,5 @@ body.has-sheet { overflow: hidden; }
   .sg-table th, .sg-table td { padding: 10px 6px; }
   .sg-table th { letter-spacing: .06em; }
 }
+
+.field--opt { display: grid; gap: 14px; }

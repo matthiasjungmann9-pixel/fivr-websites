@@ -440,6 +440,8 @@ if (sgRoot) {
       piece: form.piece.value,
       colorway: form.colorway.value,
       size,
+      marketing: form.marketing.checked,   // E-Mails zu neuen Drops und Angeboten erlaubt
+      account: form.account.checked,       // möchte ein Kundenkonto (Einladung zum Shop-Start)
       consent: true,
       timestamp: new Date().toISOString(),
     };

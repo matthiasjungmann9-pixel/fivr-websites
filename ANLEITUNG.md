@@ -2,8 +2,8 @@
 
 Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00. Beim Runterscrollen gleiten die Sneak-Peek-Bilder seitlich durch, dann „Stay in the loop“ (Farbe, Größe, E-Mail, optional Konto und Angebote, kein Kauf) und Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
-2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Countdown bis zur Shop-Eröffnung.
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00 und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen gleiten die Sneak-Peek-Bilder seitlich durch, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
+2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Optional: E-Mails zu Drops/Angeboten und Kundenkonto (Einladung zum Shop-Start). Countdown bis zur Shop-Eröffnung.
 3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
 
 Die Seiten schalten sich nach Datum selbst um:
@@ -84,8 +84,7 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 | `PREORDER_URL` | Wohin es nach Ablauf geht. GitHub Pages: `'../fivr-prelaunch/'`, auf Strato die Domain. |
 | `PASSWORT` | Passwort für „Enter with password“ (führt vorab zur Vorbestellung). Einfacher Schutz, steht lesbar im Code. |
 | `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
-| `FORM_ENDPOINT` | Formspree-URL für die Anmeldungen (E-Mail, Farbe, Größe, Konto ja/nein, Angebote ja/nein). Leer = Demo-Modus. |
-| `PREIS_SET` | Preis, der bei der Auswahl steht (in Cent, 8900 = 89 €). |
+| `FORM_ENDPOINT` | Formspree-URL für die Anmeldungen (E-Mail, Angebote ja/nein). Leer = Demo-Modus. |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 
 Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „geheime“ Bild).
