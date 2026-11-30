@@ -2,7 +2,7 @@
 
 Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): Countdown bis 12.12.2026 18:00, ein paar Bilder, Kleeblatt-Animation. Unter „Pick your fit“ wählt man Farbe und Größe des Tracksuit Sets (mit Preis und Gratis-Beanie-Hinweis), gibt die E-Mail an und kann optional ein Kundenkonto und E-Mails zu Drops/Angeboten wählen. Kein Kauf, kein Passwort.
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00. Beim Runterscrollen gleiten die Sneak-Peek-Bilder seitlich durch, dann „Stay in the loop“ (Farbe, Größe, E-Mail, optional Konto und Angebote, kein Kauf) und Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
 2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Countdown bis zur Shop-Eröffnung.
 3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
 
@@ -87,7 +87,7 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 | `PREIS_SET` | Preis, der bei der Auswahl steht (in Cent, 8900 = 89 €). |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 
-Bilder: `fivr-teaser/bilder.js` (Hintergrund, Sneak-Peek-Bilder, das verschwommene „geheime“ Bild).
+Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „geheime“ Bild).
 
 ### Vorbestellung – ganz oben in `fivr-prelaunch/app.js`
 | Konstante | Wofür |

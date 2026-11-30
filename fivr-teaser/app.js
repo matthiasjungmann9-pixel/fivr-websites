@@ -28,7 +28,7 @@ const FORM_MODE = 'json';
 // Preis des Tracksuit Sets in Cent (8900 = 89 €). Wird bei der Farb- und Größenwahl angezeigt.
 const PREIS_SET = 8900;
 
-// Farben (Name + Farbpunkt). Die Fotos je Farbe stehen in bilder.js unter "farben".
+// Farben (Name + Farbpunkt) für die Auswahl unter "Stay in the loop".
 const FARBEN = {
   black: { name: 'Black', hex: '#111111' },
   navy: { name: 'Navy', hex: '#1d2740' },
@@ -56,26 +56,30 @@ const SVGNS = 'http://www.w3.org/2000/svg';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
 const drop = new Date(DROP_DATE);
 const isOpen = () => Date.now() >= drop.getTime();
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Schon offen beim Laden? Direkt weiter zur Vorbestell-Seite.
 if (AUTO_WEITERLEITEN && isOpen() && !/[?&]vorschau/.test(location.search)) {
   location.replace(PREORDER_URL);
 }
 
-/** Fünfblättriges Kleeblatt aus 5 Herz-Blättern (je 72° gedreht). */
-function buildClover(svg) {
+/** Fünfblättriges Kleeblatt (Original-Logo) in ein <svg> bauen. */
+function buildClover(svg, wrap = false) {
+  if (!svg) return null;
   svg.innerHTML = '';
+  const root = wrap ? svg.appendChild(document.createElementNS(SVGNS, 'g')) : svg;
   for (let i = 0; i < 5; i++) {
     const g = document.createElementNS(SVGNS, 'g');
     g.setAttribute('transform', `rotate(${i * 72})`);
     const p = document.createElementNS(SVGNS, 'path');
     p.setAttribute('d', LEAF);
-    p.setAttribute('pathLength', '100');
     g.appendChild(p);
-    svg.appendChild(g);
+    root.appendChild(g);
   }
+  return root;
 }
 
 /* ---------- Bilder aus bilder.js ---------- */
@@ -98,7 +102,7 @@ function makeImg(ref, sizes, alt = '', eager = false) {
 }
 const BILDER = window.FIVR_BILDER || {};
 
-/* ---------- Social-Links & Datum ---------- */
+/* ---------- Links & Datum ---------- */
 $$('[data-social]').forEach(a => { a.href = SOCIAL[a.dataset.social] || '#'; });
 $$('[data-enter]').forEach(a => { a.href = PREORDER_URL; });
 const berlin = (opts) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', ...opts }).format(drop);
@@ -106,86 +110,105 @@ const dateShort = berlin({ day: '2-digit', month: '2-digit', year: 'numeric' });
 $$('[data-date-short]').forEach(el => { el.textContent = dateShort; });
 $$('[data-date-long]').forEach(el => { el.textContent = `${dateShort} — ${berlin({ hour: '2-digit', minute: '2-digit' })}`; });
 
-/* ---------- Intro ---------- */
-$$('[data-clover-draw]').forEach(buildClover);
-buildClover($('[data-clover-big]'));
-buildClover($('[data-clover-five]'));
-(function intro() {
-  let seen = false;
-  try { seen = sessionStorage.getItem('fivr_teaser_intro') === '1'; } catch (e) { /* privater Modus */ }
-  const done = () => {
-    document.body.classList.remove('is-intro');
-    setTimeout(() => document.body.classList.add('is-ready'), 40);
-    try { sessionStorage.setItem('fivr_teaser_intro', '1'); } catch (e) { /* egal */ }
+/* ---------- 1. Logo-Animation ---------- */
+const mark = $('[data-mark]');
+const spin = buildClover($('[data-clover]'), true);   // innere Gruppe: dreht sich beim Antippen und Scrollen
+spin.style.transition = 'transform .9s cubic-bezier(.34, 1.4, .5, 1)';
+let turns = 0, scrollTurn = 0;
+const applySpin = () => { spin.style.transform = `rotate(${turns * 72 + scrollTurn}deg)`; };
+
+requestAnimationFrame(() => requestAnimationFrame(() => {
+  document.body.classList.remove('is-loading');
+  document.body.classList.add('is-ready');
+  setTimeout(() => mark.classList.add('is-idle'), reduceMotion ? 0 : 2200);
+}));
+mark.addEventListener('click', () => { turns += 1; applySpin(); });
+
+// Beim Runterscrollen: Logo dreht sich weiter, Inhalt wird leiser
+(function heroScroll() {
+  const inner = $('[data-hero-inner]');
+  if (reduceMotion) return;
+  let ticking = false;
+  const update = () => {
+    const y = window.scrollY, vh = window.innerHeight;
+    const p = clamp(y / (vh * 0.85), 0, 1);
+    inner.style.transform = `translate3d(0, ${(-p * 60).toFixed(1)}px, 0) scale(${(1 - p * 0.1).toFixed(3)})`;
+    inner.style.opacity = (1 - p * 1.1).toFixed(3);
+    scrollTurn = Math.round(y * 0.12);
+    applySpin();
+    ticking = false;
   };
-  if (reduceMotion || seen) { done(); return; }
-  setTimeout(done, 1150);
+  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 })();
 
-/* ---------- Hintergrund: Bilder wechseln langsam ---------- */
-(function slides() {
-  const box = $('[data-slides]');
-  const list = (BILDER.hintergrund || []).filter(Boolean);
-  if (!box || !list.length) return;
-  const imgs = list.map((ref, i) => makeImg(ref, '100vw', '', i === 0)).filter(Boolean);
-  imgs.forEach(img => box.appendChild(img));
-  let i = 0;
-  const show = () => {
-    imgs.forEach((img, k) => {
-      if (k === i) { img.classList.remove('is-on'); void img.offsetWidth; img.classList.add('is-on'); }
-      else img.classList.remove('is-on');
-    });
-  };
-  show();
-  if (imgs.length < 2 || reduceMotion) return;
-  setInterval(() => { i = (i + 1) % imgs.length; show(); }, 7000);
-})();
-
-/* ---------- Sneak peek ---------- */
+/* ---------- 2. Sneak peek ---------- */
 (function peek() {
-  const row = $('[data-peek]');
-  if (!row) return;
+  const sec = $('[data-peek]'), track = $('[data-track]');
+  if (!sec || !track) return;
   const items = (BILDER.vorschau || []).filter(x => x && x.bild);
-  const tile = (inner, cap, locked) => {
-    const f = document.createElement('figure');
-    f.className = 'tile' + (locked ? ' tile--locked' : '');
-    f.innerHTML = `<div class="tile__img"></div><figcaption class="tile__cap">${cap}</figcaption>`;
-    const box = $('.tile__img', f);
-    if (inner) box.appendChild(inner);
-    return f;
-  };
   const pad = n => String(n).padStart(2, '0');
+  const cards = [];
   items.forEach((it, i) => {
-    const img = makeImg(it.bild, '(min-width: 960px) 25vw, 72vw', `FIVR. Drop 01 preview, ${it.text || ''}`);
-    row.appendChild(tile(img, `<span>${pad(i + 1)}</span><b>${it.text || ''}</b>`));
+    const f = document.createElement('figure');
+    f.className = 'card';
+    f.innerHTML = `<div class="card__img"></div><figcaption class="card__cap"><span>${pad(i + 1)}</span><b>${it.text || ''}</b></figcaption>`;
+    const img = makeImg(it.bild, '(min-width: 960px) 40vw, 80vw', `FIVR. Drop 01 sneak peek${it.text ? ', ' + it.text : ''}`, i < 2);
+    if (img) $('.card__img', f).appendChild(img);
+    track.appendChild(f); cards.push(f);
   });
   if (BILDER.geheim) {
-    const img = makeImg(BILDER.geheim, '(min-width: 960px) 25vw, 72vw', '');
-    const t = tile(img, `<span>${pad(items.length + 1)}</span><b>???</b>`, true);
-    const lock = document.createElement('div');
-    lock.className = 'tile__lock';
-    lock.innerHTML = `<svg viewBox="-60 -60 120 120" aria-hidden="true"><use href="#leaf"/><use href="#leaf" transform="rotate(72)"/><use href="#leaf" transform="rotate(144)"/><use href="#leaf" transform="rotate(216)"/><use href="#leaf" transform="rotate(288)"/></svg><b>Locked</b><span>Revealed ${dateShort}</span>`;
-    $('.tile__img', t).appendChild(lock);
-    row.appendChild(t);
+    const f = document.createElement('figure');
+    f.className = 'card card--locked';
+    f.innerHTML = `<div class="card__img"><div class="card__lock"><svg aria-hidden="true"><use href="#clover"/></svg><b>Locked</b><span>Revealed ${dateShort}</span></div></div><figcaption class="card__cap"><span>${pad(cards.length + 1)}</span><b>???</b></figcaption>`;
+    const img = makeImg(BILDER.geheim, '(min-width: 960px) 40vw, 80vw', '');
+    if (img) $('.card__img', f).prepend(img);
+    track.appendChild(f); cards.push(f);
   }
-})();
+  const n = cards.length;
+  sec.style.setProperty('--n', Math.max(n - 1, 1));
+  $('[data-peek-n]').textContent = pad(n);
+  const counter = $('[data-peek-i]'), bar = $('[data-peek-bar]');
 
-/* ---------- Footer-Bild ---------- */
-$$('[data-bild]').forEach(img => {
-  const q = bildQuelle(BILDER[img.dataset.bild]);
-  if (!q) { img.remove(); return; }
-  if (q.srcset) { img.srcset = q.srcset; img.sizes = '100vw'; }
-  img.src = q.src;
-});
+  if (reduceMotion || !n) { document.body.classList.add('no-pin'); return; }
+
+  let ticking = false, last = -1;
+  const update = () => {
+    const vw = window.innerWidth;
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - window.innerHeight;
+    const p = clamp(-r.top / total, 0, 1);
+    const max = Math.max(0, track.scrollWidth - vw);
+    track.style.transform = `translate3d(${(-p * max).toFixed(1)}px, 0, 0)`;
+    bar.style.transform = `scaleX(${p.toFixed(4)})`;
+    let best = 0, bestD = Infinity;
+    cards.forEach((c, i) => {
+      const cr = c.getBoundingClientRect();
+      const d = (cr.left + cr.width / 2 - vw / 2) / vw;   // -1 … 1: Abstand zur Bildschirmmitte
+      const a = Math.min(Math.abs(d), 1);
+      const box = c.firstElementChild;
+      box.style.transform = `scale(${(1 - a * 0.1).toFixed(3)}) rotate(${(d * 3).toFixed(2)}deg)`;
+      box.style.setProperty('--zoom', (1.04 + a * 0.12).toFixed(3));
+      c.style.opacity = (1 - a * 0.55).toFixed(3);
+      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+    });
+    if (best !== last) { counter.textContent = pad(best + 1); last = best; }
+    ticking = false;
+  };
+  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', req, { passive: true });
+  window.addEventListener('resize', req);
+  window.addEventListener('load', req);
+  update();
+})();
 
 /* ---------- Einblenden beim Scrollen ---------- */
 (function reveals() {
-  const els = $$('.tile, .five');
+  const els = $$('.reveal');
   if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach(el => el.classList.add('is-in')); return; }
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.2 });
-  els.forEach(el => io.observe(el));
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.15 });
+  els.forEach((el, i) => { el.style.transitionDelay = `${(i % 5) * 0.07}s`; io.observe(el); });
 })();
 
 /* ---------- Countdown ---------- */
@@ -207,7 +230,6 @@ $$('[data-bild]').forEach(img => {
     clearInterval(timer);
     $('[data-soon]').hidden = true;
     $('[data-open-now]').hidden = false;
-    $$('.marquee span').forEach(s => { if (s.textContent === 'Coming soon') s.textContent = 'Now open'; });
     if (AUTO_WEITERLEITEN && !/[?&]vorschau/.test(location.search)) setTimeout(() => location.assign(PREORDER_URL), 2500);
   };
   const tick = () => {
@@ -224,7 +246,7 @@ $$('[data-bild]').forEach(img => {
   tick();
 })();
 
-/* ---------- Dialoge (Rechtliches) ---------- */
+/* ---------- Dialoge ---------- */
 function openSheet(id) {
   const d = document.getElementById(id);
   if (!d || d.open) return;
@@ -254,7 +276,6 @@ document.addEventListener('click', (e) => {
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (input.value.trim().toLowerCase() === PASSWORT.toLowerCase()) {
-      // Zugang merken, damit die Vorbestell-Seite nicht zurück zum Teaser schickt
       try { localStorage.setItem('fivr_zugang', '1'); } catch (er) { /* privat */ }
       try { sessionStorage.setItem('fivr_zugang', '1'); } catch (er) { /* privat */ }
       location.assign(PREORDER_URL);
@@ -287,7 +308,7 @@ document.addEventListener('click', (e) => {
   }));
 })();
 
-/* ---------- Farbe + Größe wählen, E-Mail-Erinnerung ---------- */
+/* ---------- 3. Stay in the loop: Farbe, Größe, E-Mail ---------- */
 (function remind() {
   const form = $('[data-remind]');
   if (!form) return;
@@ -295,33 +316,18 @@ document.addEventListener('click', (e) => {
   const money = (c) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
   $$('[data-price]').forEach(el => { el.textContent = money(PREIS_SET); });
 
-  // Farbpunkte + Fotos je Farbe
-  const fotos = BILDER.farben || {};
   const keys = Object.keys(FARBEN);
   $('[data-swatches]').innerHTML = keys.map((k, i) =>
-    `<label class="swatch" style="--sw:${FARBEN[k].hex}"><input type="radio" name="colorway" value="${k}"${i === 0 ? ' checked' : ''}><span class="swatch__dot"></span><span class="swatch__name">${FARBEN[k].name}</span></label>`).join('');
-  const media = $('[data-preview]');
-  keys.forEach((k, i) => {
-    const img = makeImg(fotos[k], '(min-width: 960px) 44vw, 100vw', `FIVR. tracksuit set in ${FARBEN[k].name}, hoodie and pants`, i === 0);
-    if (!img) return;
-    img.dataset.color = k;
-    if (i === 0) img.classList.add('is-active');
-    media.insertBefore(img, media.firstChild);
-  });
-  const setColor = (k) => {
-    $$('img', media).forEach(img => img.classList.toggle('is-active', img.dataset.color === k));
-    $$('[data-color-name], [data-color-label], [data-gift-color]').forEach(el => { el.textContent = FARBEN[k].name; });
-  };
+    `<label class="swatch" style="--sw:${FARBEN[k].hex}" title="${FARBEN[k].name}"><input type="radio" name="colorway" value="${k}" aria-label="${FARBEN[k].name}"${i === 0 ? ' checked' : ''}><span class="swatch__dot"></span></label>`).join('');
+  const setColor = (k) => { $$('[data-color-label], [data-gift-color]').forEach(el => { el.textContent = FARBEN[k].name; }); };
   const sizeField = $('[data-size-field]');
   const clear = () => { form.classList.remove('has-error', 'has-consent-error'); sizeField.classList.remove('has-error'); err.textContent = ''; };
-  form.addEventListener('change', (e) => {
-    if (e.target.name === 'colorway') setColor(e.target.value);
-    clear();
-  });
+  form.addEventListener('change', (e) => { if (e.target.name === 'colorway') setColor(e.target.value); clear(); });
   form.email.addEventListener('input', clear);
 
   const showSuccess = (data) => {
     if (data) $('[data-summary]').textContent = `Tracksuit Set · ${FARBEN[data.colorway].name} · ${data.size}`;
+    buildClover($('[data-clover-done]'));
     form.hidden = true;
     const s = $('[data-success]');
     s.hidden = false;
@@ -343,8 +349,8 @@ document.addEventListener('click', (e) => {
       product: 'Tracksuit Set',
       colorway: form.colorway.value,
       size,
-      account: form.account.checked,       // möchte ein Kundenkonto (Einladung zum Shop-Start)
       marketing: form.marketing.checked,   // E-Mails zu neuen Drops und Angeboten erlaubt
+      account: form.account.checked,       // möchte ein Kundenkonto (Einladung zum Shop-Start)
       consent: true,
       source: 'teaser',
       timestamp: new Date().toISOString(),

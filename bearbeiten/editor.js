@@ -24,11 +24,8 @@ const SITES = {
   'fivr-teaser': {
     name: 'Coming soon', url: '../fivr-teaser/', leer: true,
     sections: {
-      hintergrund: ['Hintergrund oben', 'Diese Fotos wechseln sich hinter „Coming soon“ langsam ab und werden stark abgedunkelt.'],
-      farben: ['Pick your fit: Foto je Farbe', 'Wechselt mit der gewählten Farbe bei der Farb- und Größenwahl. Am besten helle Produktfotos.'],
-      vorschau: ['Sneak peek', 'Die Vorschau-Bilder unter dem Countdown. Das Textfeld ist die Beschriftung (z. B. die Farbe).'],
-      geheim: ['Geheimes Bild', 'Wird stark verschwommen gezeigt, mit „Locked – Revealed 12.12.“'],
-      footer: ['Footer', 'Ganz unten hinter „FIVR.“, stark abgedunkelt.'],
+      vorschau: ['Sneak peek', 'Diese Bilder gleiten beim Runterscrollen seitlich durch. Das Textfeld ist die Beschriftung (z. B. die Farbe).'],
+      geheim: ['Geheimes Bild', 'Das letzte Bild im Sneak peek: stark verschwommen, mit „Locked – Revealed 12.12.“'],
     },
   },
   'fivr-prelaunch': {

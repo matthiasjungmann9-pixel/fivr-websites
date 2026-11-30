@@ -22,9 +22,10 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/anton-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/jetbrains-mono-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-tight-var.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
-<body class="is-intro">
+<body class="is-loading">
 
 <svg class="sprite" aria-hidden="true" focusable="false">
   <defs>
@@ -40,197 +41,148 @@
   </defs>
 </svg>
 
-<div class="grain" aria-hidden="true"></div>
-
-<!-- Intro: Kleeblatt zeichnet sich -->
-<div class="intro" aria-hidden="true">
-  <div class="intro__inner">
-    <svg class="intro__clover" viewBox="-60 -60 120 120" data-clover-draw></svg>
-    <span class="intro__word">FIVR.</span>
-  </div>
-</div>
-
+<!-- Kopfzeile -->
 <header class="top">
-  <span class="logo" aria-label="FIVR.">
-    <svg class="logo__clover" aria-hidden="true"><use href="#clover"/></svg>
-    <span class="logo__word">FIVR.</span>
-  </span>
   <span class="top__tag">Drop 01 <span class="gold" data-date-short>12.12.2026</span></span>
+  <nav class="top__social" aria-label="Social media">
+    <a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="FIVR. on Instagram"><svg><use href="#i-ig"/></svg></a>
+    <a href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="FIVR. on TikTok"><svg><use href="#i-tt"/></svg></a>
+    <button type="button" data-open="passwort" aria-label="Enter with password"><svg><use href="#i-lock"/></svg></button>
+  </nav>
 </header>
 
 <main>
 
-  <!-- 1. Coming soon -->
-  <section class="stage" aria-labelledby="title">
-    <div class="stage__bg" aria-hidden="true" data-slides></div>
-    <div class="stage__shade" aria-hidden="true"></div>
-    <svg class="stage__clover" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-big></svg>
+  <!-- 1. Logo + Coming soon -->
+  <section class="hero" aria-labelledby="title" data-hero>
+    <div class="hero__inner" data-hero-inner>
+      <button type="button" class="mark" data-mark aria-label="FIVR. Five Leaf Clover">
+        <svg class="mark__svg" viewBox="-60 -60 120 120" aria-hidden="true" data-clover></svg>
+      </button>
 
-    <div class="stage__content">
-      <p class="kicker step" style="--i:0"><span class="dot"></span>Five Leaf Clover — Drop 01</p>
+      <h1 id="title" class="word"><span class="word__in">FIVR.</span></h1>
 
       <div data-soon>
-        <h1 id="title" class="title">
-          <span class="line"><span>Coming</span></span>
-          <span class="line"><span>soon</span></span>
-        </h1>
-
-        <div class="cd step" style="--i:2" data-countdown role="timer" aria-live="off">
-          <span class="cd__u"><b data-unit="d">00</b><i>Days</i></span>
-          <span class="cd__sep" aria-hidden="true"></span>
-          <span class="cd__u"><b data-unit="h">00</b><i>Hrs</i></span>
-          <span class="cd__sep" aria-hidden="true"></span>
-          <span class="cd__u"><b data-unit="m">00</b><i>Min</i></span>
-          <span class="cd__sep" aria-hidden="true"></span>
-          <span class="cd__u"><b data-unit="s">00</b><i>Sec</i></span>
+        <p class="soon" aria-label="Coming soon"><span>Coming soon</span></p>
+        <div class="cd" data-countdown role="timer" aria-live="off">
+          <span class="cd__u"><b data-unit="d">00</b><i>d</i></span>
+          <span class="cd__u"><b data-unit="h">00</b><i>h</i></span>
+          <span class="cd__u"><b data-unit="m">00</b><i>m</i></span>
+          <span class="cd__u"><b data-unit="s">00</b><i>s</i></span>
         </div>
-        <p class="when step" style="--i:3"><span data-date-long>12.12.2026 — 18:00</span> · Berlin</p>
-
-        <div class="hero-cta step" style="--i:4">
-          <a class="btn btn--gold" href="#reserve">Pick your fit <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <p class="hero-cta__txt">Choose colorway &amp; size. Get reminded. No payment.</p>
-        </div>
-
-        <button type="button" class="pw-link step" style="--i:5" data-open="passwort">
-          <svg aria-hidden="true"><use href="#i-lock"/></svg>Enter with password
-        </button>
+        <p class="when"><span data-date-long>12.12.2026 — 18:00</span> · Berlin</p>
       </div>
 
       <!-- Erscheint automatisch, wenn der Countdown abgelaufen ist -->
       <div class="open" data-open-now hidden>
-        <h2 class="title">
-          <span class="line"><span>Drop 01</span></span>
-          <span class="line"><span>is open</span></span>
-        </h2>
+        <p class="soon"><span>Drop 01 is open</span></p>
         <a class="btn btn--gold" href="#" data-enter>Enter <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
 
-    <a class="peek-hint" href="#peek"><span>Sneak peek</span><i aria-hidden="true"></i></a>
+    <a class="hint" href="#peek" data-hint><span>Scroll</span><i aria-hidden="true"></i></a>
   </section>
 
-  <!-- 2. Farbe + Größe wählen (ohne Kauf) -->
-  <section class="reserve" id="reserve" aria-labelledby="reserve-title">
-    <div class="wrap reserve__grid">
-      <figure class="reserve__media" data-preview>
-        <figcaption class="reserve__cap"><b data-color-name>Black</b><span>Tracksuit Set</span></figcaption>
-      </figure>
+  <!-- 2. Sneak peek: beim Scrollen gleiten die Bilder seitlich durch -->
+  <section class="peek" id="peek" aria-labelledby="peek-title" data-peek>
+    <div class="peek__sticky">
+      <div class="peek__head">
+        <h2 id="peek-title" class="label">Sneak peek</h2>
+        <span class="peek__count"><b data-peek-i>01</b> / <span data-peek-n>06</span></span>
+      </div>
+      <div class="peek__track" data-track></div>
+      <div class="peek__bar" aria-hidden="true"><i data-peek-bar></i></div>
+    </div>
+  </section>
 
-      <div class="reserve__panel">
-        <p class="label">Drop 01 · No payment</p>
-        <h2 id="reserve-title" class="reserve__title">Pick your fit</h2>
-        <p class="reserve__lede">Choose your colorway and size. You buy nothing now. It tells us what to produce, and we remind you when Drop 01 opens.</p>
+  <!-- 3. Auf dem Laufenden bleiben: Farbe, Größe, E-Mail -->
+  <section class="loop" id="loop" aria-labelledby="loop-title">
+    <div class="loop__inner">
+      <p class="label reveal">Stay in the loop</p>
+      <h2 id="loop-title" class="loop__title reveal">Be first.</h2>
+      <p class="loop__lede reveal">Pick your colorway and size. No payment, just one email when Drop 01 opens.</p>
+      <p class="loop__offer reveal"><b data-price>89 €</b> Tracksuit Set <span class="dotsep">·</span> <svg aria-hidden="true"><use href="#clover"/></svg> free beanie in <span data-gift-color>Black</span></p>
 
-        <div class="offer">
-          <p class="offer__price"><b data-price>89 €</b><span>Tracksuit Set · zip hoodie + pants</span></p>
-          <p class="offer__gift"><svg aria-hidden="true"><use href="#clover"/></svg><span>Free beanie in <span data-gift-color>Black</span> with every set</span></p>
+      <form class="pick reveal" data-remind novalidate>
+        <div class="hp" aria-hidden="true">
+          <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
         </div>
 
-        <form class="pick" data-remind novalidate>
-          <div class="hp" aria-hidden="true">
-            <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+        <fieldset class="field">
+          <legend class="field__lbl">Colorway <b data-color-label>Black</b></legend>
+          <div class="swatches" data-swatches></div>
+        </fieldset>
+
+        <fieldset class="field" data-size-field>
+          <legend class="field__lbl">Size <button type="button" class="link" data-open="size-guide">Size guide</button></legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="size" value="XS"><span>XS</span></label>
+            <label class="chip"><input type="radio" name="size" value="S"><span>S</span></label>
+            <label class="chip"><input type="radio" name="size" value="M"><span>M</span></label>
+            <label class="chip"><input type="radio" name="size" value="L"><span>L</span></label>
+            <label class="chip"><input type="radio" name="size" value="XL"><span>XL</span></label>
           </div>
+        </fieldset>
 
-          <fieldset class="field">
-            <legend class="field__lbl">Colorway <b data-color-label>Black</b></legend>
-            <div class="swatches" data-swatches></div>
-          </fieldset>
-
-          <fieldset class="field" data-size-field>
-            <legend class="field__lbl">Size <button type="button" class="link" data-open="size-guide">Size guide</button></legend>
-            <div class="chips">
-              <label class="chip"><input type="radio" name="size" value="XS"><span>XS</span></label>
-              <label class="chip"><input type="radio" name="size" value="S"><span>S</span></label>
-              <label class="chip"><input type="radio" name="size" value="M"><span>M</span></label>
-              <label class="chip"><input type="radio" name="size" value="L"><span>L</span></label>
-              <label class="chip"><input type="radio" name="size" value="XL"><span>XL</span></label>
-            </div>
-          </fieldset>
-
-          <div class="field">
-            <label for="email" class="field__lbl">Email</label>
-            <input class="input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
-          </div>
-
-          <div class="checks">
-            <label class="check">
-              <input type="checkbox" name="account">
-              <span class="check__box" aria-hidden="true"></span>
-              <span class="check__txt"><b>Create my FIVR. account</b> (optional). When the shop opens, we email you a link to set your password.</span>
-            </label>
-            <label class="check">
-              <input type="checkbox" name="consent" required>
-              <span class="check__box" aria-hidden="true"></span>
-              <span class="check__txt" lang="de">Ich möchte zum Start von Drop 01 per E-Mail erinnert werden. <button type="button" class="link" data-open="datenschutz">Datenschutz</button></span>
-            </label>
-            <label class="check">
-              <input type="checkbox" name="marketing">
-              <span class="check__box" aria-hidden="true"></span>
-              <span class="check__txt" lang="de">Optional: Ihr dürft mir auch E-Mails zu neuen Drops und weiteren Angeboten schicken. Abmeldung jederzeit.</span>
-            </label>
-          </div>
-
-          <p class="remind__err" id="remind-err" aria-live="polite"></p>
-          <button class="btn btn--gold btn--block" type="submit" data-submit>
-            <span class="btn__txt">Remind me</span>
+        <div class="mail">
+          <label for="email" class="sr">Email</label>
+          <input class="mail__input" id="email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email" required>
+          <button class="mail__btn" type="submit" data-submit>
+            <span class="btn__txt">Notify me</span>
+            <svg aria-hidden="true"><use href="#i-arrow"/></svg>
             <span class="btn__spin" aria-hidden="true"></span>
           </button>
-        </form>
-
-        <div class="done" data-success hidden tabindex="-1">
-          <p class="done__title">You're on the list.</p>
-          <p class="done__sub" data-summary>Black · M</p>
-          <p class="done__txt">No payment. We'll remind you on <span data-date-short>12.12.2026</span>.</p>
         </div>
+
+        <div class="checks">
+          <label class="check">
+            <input type="checkbox" name="consent" required>
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__txt" lang="de">Ich möchte zum Start von Drop 01 per E-Mail erinnert werden. <button type="button" class="link" data-open="datenschutz">Datenschutz</button></span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="marketing">
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__txt" lang="de">Optional: auch E-Mails zu neuen Drops und weiteren Angeboten. Abmeldung jederzeit.</span>
+          </label>
+          <label class="check">
+            <input type="checkbox" name="account">
+            <span class="check__box" aria-hidden="true"></span>
+            <span class="check__txt">Optional: create my FIVR. account. When the shop opens, we email you a link to set your password.</span>
+          </label>
+        </div>
+        <p class="err" id="remind-err" aria-live="polite"></p>
+      </form>
+
+      <div class="done" data-success hidden tabindex="-1">
+        <svg class="done__mark" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-done></svg>
+        <p class="done__title">You're in.</p>
+        <p class="done__sub" data-summary>Tracksuit Set · Black · M</p>
+        <p class="done__txt">No payment. We'll email you on <span data-date-short>12.12.2026</span>.</p>
       </div>
     </div>
   </section>
 
-  <!-- 3. Sneak peek -->
-  <section class="peek" id="peek" aria-labelledby="peek-title">
-    <div class="wrap">
-      <div class="peek__head">
-        <p class="label">Sneak peek</p>
-        <h2 id="peek-title" class="peek__title">Heavyweight.<br><span class="muted">Night-ready.</span></h2>
-      </div>
-    </div>
-    <div class="peek__row" data-peek></div>
+  <!-- 4. Socials -->
+  <section class="follow" aria-label="Follow FIVR.">
+    <p class="label reveal">Follow the drop</p>
+    <a class="follow__link reveal" href="#" data-social="instagram" target="_blank" rel="noopener">
+      <span class="follow__name">Instagram</span><span class="follow__handle">@fivr.clothing <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
+    <a class="follow__link reveal" href="#" data-social="tiktok" target="_blank" rel="noopener">
+      <span class="follow__name">TikTok</span><span class="follow__handle">@fivr.clothing <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+    </a>
   </section>
-
-  <!-- 3. Fünf Blätter -->
-  <section class="five" aria-label="Five Leaf Clover">
-    <div class="wrap">
-      <svg class="five__clover" viewBox="-60 -60 120 120" aria-hidden="true" data-clover-five></svg>
-      <p class="five__line" style="--t:.2s">Three leaves is nature.</p>
-      <p class="five__line" style="--t:.7s">Four is luck.</p>
-      <p class="five__line five__line--big" style="--t:1.3s">Five is <span class="gold">FIVR.</span></p>
-    </div>
-  </section>
-
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Seductive Success</span><i></i><span>Coming soon</span><i></i><span>Drop 01</span><i></i><span data-date-short>12.12.2026</span><i></i>
-      <span>Seductive Success</span><i></i><span>Coming soon</span><i></i><span>Drop 01</span><i></i><span data-date-short>12.12.2026</span><i></i>
-    </div>
-  </div>
 </main>
 
 <footer class="foot">
-  <div class="foot__bg" aria-hidden="true"><img data-bild="footer" alt="" loading="lazy"></div>
-  <div class="wrap">
-    <p class="foot__word" aria-hidden="true">FIVR.</p>
-    <div class="foot__bar">
-      <nav class="socials" aria-label="Social media">
-        <a href="#" data-social="instagram" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
-        <a href="#" data-social="tiktok" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
-      </nav>
-      <nav class="legal-links" aria-label="Rechtliches" lang="de">
-        <button type="button" data-open="impressum">Impressum</button>
-        <button type="button" data-open="datenschutz">Datenschutz</button>
-      </nav>
-      <p class="foot__copy">© FIVR. 2026</p>
-    </div>
-  </div>
+  <svg class="foot__mark" aria-hidden="true"><use href="#clover"/></svg>
+  <nav class="foot__links" aria-label="Rechtliches" lang="de">
+    <button type="button" data-open="impressum">Impressum</button>
+    <button type="button" data-open="datenschutz">Datenschutz</button>
+    <button type="button" data-open="passwort"><svg aria-hidden="true"><use href="#i-lock"/></svg>Password</button>
+  </nav>
+  <p class="foot__copy">© FIVR. 2026</p>
 </footer>
 
 <!-- Größentabelle Tracksuit Set -->

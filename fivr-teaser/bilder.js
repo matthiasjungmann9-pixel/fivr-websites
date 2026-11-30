@@ -20,30 +20,15 @@
 
 window.FIVR_BILDER = {
 
-  // Hintergrund ganz oben: diese Fotos wechseln sich langsam ab (stark abgedunkelt)
-  hintergrund: [
-    'img/street-black-solo',
-    'img/street-navy-duo',
-  ],
-
-  // "Pick your fit": Foto je Farbe (wechselt mit der gewählten Farbe). Am besten helle Produktfotos.
-  farben: {
-    black:    'img/black-plain',
-    navy:     'img/navy-plain',
-    burgundy: 'img/burgundy-plain',
-    grey:     'img/grey-plain',
-  },
-
-  // "Sneak peek": die kleinen Vorschau-Bilder (text = Beschriftung darunter)
+  // "Sneak peek": diese Bilder gleiten beim Runterscrollen seitlich durch (text = Beschriftung)
   vorschau: [
-    { bild: 'img/street-black-women', text: 'Black' },
+    { bild: 'img/street-black-solo',  text: 'Black' },
     { bild: 'img/street-navy-solo',   text: 'Navy' },
+    { bild: 'img/street-black-women', text: 'Black' },
     { bild: 'img/street-kiosk-trio',  text: 'Grey' },
+    { bild: 'img/street-navy-duo',    text: 'Navy' },
   ],
 
-  // Das letzte Vorschau-Bild ist "geheim": stark verschwommen, erst am Drop-Tag zu sehen
+  // Das letzte Bild ist "geheim": stark verschwommen mit "Locked – Revealed 12.12."
   geheim: 'img/black-studio-back',
-
-  // Hintergrund im Footer (wird stark abgedunkelt)
-  footer: 'img/bg-asphalt',
 };
