@@ -371,3 +371,20 @@ body.has-sheet { overflow: hidden; }
   .stage__clover path { stroke-dashoffset: 0; }
   .marquee__track { animation: none; }
 }
+
+/* ---------- Handy-Feinschliff ---------- */
+/* größere Tipp-Flächen, ohne das Layout zu verschieben */
+.link { position: relative; }
+.link::after { content: ""; position: absolute; inset: -14px -8px; }
+.pw-link { min-height: 44px; }
+.socials a, .legal-links button { min-height: 44px; }
+/* kleinste Beschriftungen gut lesbar */
+.cd__u i, .peek-hint, .link, .pw-link { font-size: 11px; }
+/* kurze Handys (z. B. iPhone SE): Hinweis unten nicht über das Formular legen */
+@media (max-height: 720px) {
+  .stage { padding-bottom: 96px; }
+  .stage__content .kicker { margin-bottom: 16px; }
+  .cd { margin-top: 22px; }
+  .remind, .done { margin-top: 26px; }
+  .pw-link { margin-top: 12px; }
+}

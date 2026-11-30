@@ -667,3 +667,13 @@ body.has-sheet { overflow: hidden; }
 .field.has-error .chip span { border-color: #b4555a; }
 .hero__nopay { color: var(--gold); }
 .form[hidden] { display: none; }
+
+/* ---------- Handy-Feinschliff ---------- */
+.link { position: relative; }
+.link::after { content: ""; position: absolute; inset: -12px -8px; }
+.check__txt .link::after { inset: -10px -6px; }
+@media (max-width: 400px) {
+  .sg-table { font-size: 13px; }
+  .sg-table th, .sg-table td { padding: 10px 6px; }
+  .sg-table th { letter-spacing: .06em; }
+}
