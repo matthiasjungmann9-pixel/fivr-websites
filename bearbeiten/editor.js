@@ -67,7 +67,7 @@ const TEXT_GRUPPEN = {
   footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü',
 };
 const TEXT_LABELS = {
-  comingSoon: '„Coming soon“', bald: 'Hinweis, solange die Anmeldung noch nicht aktiv ist', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift', spamHinweis: 'Kleiner Hinweis unter dem Formular (Spam-Ordner)', bestaetigen: 'Nach dem Absenden: Hinweis auf die Begrüßungs-E-Mail',
+  comingSoon: '„Coming soon“', bald: 'Hinweis, solange die Anmeldung noch nicht aktiv ist', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift', label: 'Ganz oben links (vor dem Datum)', spamHinweis: 'Kleiner Hinweis unter dem Formular (Spam-Ordner)', bestaetigen: 'Nach dem Absenden: Hinweis auf die Begrüßungs-E-Mail',
   fertigText: 'Nach dem Absenden: Text ({datum} = Drop-Datum)', offen: 'Wenn der Countdown abgelaufen ist', offenKnopf: 'Knopf nach Ablauf',
   titel: 'Überschrift', wischen: 'Hinweis zum Wischen (Handy)', instagramName: 'Instagram: angezeigter Name', instagramLink: 'Instagram: Link',
   tiktokName: 'TikTok: angezeigter Name', tiktokLink: 'TikTok: Link', set: 'Tracksuit Set', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',

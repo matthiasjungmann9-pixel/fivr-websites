@@ -12,6 +12,7 @@
 window.FIVR_TEXTE = {
 
   oben: {
+    label:      'Pre-Launch',
     comingSoon: 'Coming soon',
     emailFeld:  'Your email',
     knopf:      'Notify me',
