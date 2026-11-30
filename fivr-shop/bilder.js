@@ -63,12 +63,12 @@ window.FIVR_BILDER = {
   //   beanieGalerie = weitere Fotos auf der Beanie-Seite
   farben: {
     black: {
-      street: 'img/street-black-solo',      street2: 'img/street-black-women',
-      plain: 'img/black-plain',
-      hoodieVorne: 'img/black-hoodie-front', hoodieHinten: 'img/black-hoodie-back',
-      hoseVorne: 'img/black-pants-front',    flatlay: 'img/black-flatlay',
-      studioVorne: 'img/black-studio-front', studioHinten: 'img/black-studio-back', studioFrau: 'img/black-studio-women',
-      beanieKarte: '', beanieGalerie: [],
+      street: 'img/eigene/08d5a59a-b37f-4158-baef-4539a11659b7-p03dd.jpg',      street2: 'img/eigene/3b787f99-4440-41ed-ab2b-3d3fb88b584b-p0wxz.jpg',
+      plain: 'img/eigene/99dfe0da-9bab-4060-b7ef-49272e5c46b1-qdh69.jpg',
+      hoodieVorne: 'img/eigene/4ca05397-3d4a-4fb4-89b7-802c46d981c2-qdnr2.jpg', hoodieHinten: 'img/eigene/a74f4d06-5c15-45aa-b31f-2f8916637993-qdt31.jpg',
+      hoseVorne: 'img/eigene/0a55d816-7790-4b89-b00c-c4d279b01d2e-qe0pk.jpg',    flatlay: 'img/eigene/f899842f-d555-4378-b645-fed7925026b4-qe69j.jpg',
+      studioVorne: '', studioHinten: 'img/eigene/af593a18-bd74-455c-96d4-291ee9934535-qelgr.jpg', studioFrau: 'img/eigene/c23f59bd-da72-4558-892a-aa62a1445705-qep16.jpg',
+      beanieKarte: 'img/eigene/a0737f9c-2c5c-4b5d-9291-7e58e5be4658-qext1.jpg', beanieGalerie: [],
     },
     navy: {
       street: 'img/street-navy-solo',       street2: 'img/street-navy-duo',
