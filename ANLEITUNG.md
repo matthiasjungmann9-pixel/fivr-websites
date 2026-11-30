@@ -1,13 +1,19 @@
 # FIVR. – Websites
 
-Zwei getrennte, statische Seiten (reines HTML/CSS/JS, keine Build-Tools):
+Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-- `fivr-prelaunch/` – Warteliste mit Countdown (live ab 12.12.2026)
-- `fivr-shop/` – Shop mit Hash-Routing, Warenkorb, Story, Lookbook (live ab 05.01.2027)
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): ein paar Bilder, Kleeblatt-Animation, Countdown bis 12.12.2026 18:00, E-Mail-Erinnerung. Man kommt noch nicht in die Seite.
+2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Countdown bis zur Shop-Eröffnung.
+3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
+
+Die Seiten schalten sich nach Datum selbst um:
+- Teaser: nach Ablauf des Countdowns erscheint „Drop 01 is open – Enter“ und Besucher werden zur Vorbestellung geschickt.
+- Vorbestellung: vor dem 12.12. landet man automatisch auf dem Teaser. **Selbst ansehen:** Adresse mit `?vorschau` am Ende öffnen, z. B. `…/fivr-prelaunch/?vorschau`.
 
 ## Links (für Handy, iPad, zum Teilen)
 
-- Pre-Launch: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-prelaunch/
+- Coming soon: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-teaser/
+- Vorbestellung (Vorschau): https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-prelaunch/?vorschau
 - Shop: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-shop/
 - Übersicht: https://matthiasjungmann9-pixel.github.io/fivr-websites/
 - Repository (Code): https://github.com/matthiasjungmann9-pixel/fivr-websites
@@ -56,15 +62,29 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 
 ## Was du anpassen musst
 
-### Pre-Launch – ganz oben in `fivr-prelaunch/app.js`
+### Coming soon – ganz oben in `fivr-teaser/app.js`
 | Konstante | Wofür |
 |---|---|
-| `DROP_DATE` | Countdown-Ziel. Steht auf `2027-01-05T18:00:00+01:00` (18:00 Berlin). |
-| `SHOP_URL` | Wohin „Enter the shop“ nach Ablauf führt. |
-| `FORM_ENDPOINT` | Formspree-URL für die Warteliste. Leer = Demo-Modus. |
+| `DROP_DATE` | Countdown-Ziel. Steht auf `2026-12-12T18:00:00+01:00` (18:00 Berlin). |
+| `PREORDER_URL` | Wohin es nach Ablauf geht. GitHub Pages: `'../fivr-prelaunch/'`, auf Strato die Domain. |
+| `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
+| `FORM_ENDPOINT` | Formspree-URL für die E-Mail-Erinnerung. Leer = Demo-Modus. |
+| `SOCIAL` | Instagram- und TikTok-Links. |
+
+Bilder: `fivr-teaser/bilder.js` (Hintergrund, Sneak-Peek-Bilder, das verschwommene „geheime“ Bild).
+
+### Vorbestellung – ganz oben in `fivr-prelaunch/app.js`
+| Konstante | Wofür |
+|---|---|
+| `OPEN_DATE` | Ab wann die Seite offen ist (12.12.2026 18:00). Vorher geht es zum Teaser. |
+| `TEASER_URL` | Adresse der Coming-soon-Seite. |
+| `DROP_DATE` | Countdown bis zur Shop-Eröffnung. Steht auf `2027-01-05T18:00:00+01:00`. |
+| `SHOP_URL` | Wohin „Enter the shop“ nach Ablauf führt. Danach ist das Vorbestell-Formular zu. |
+| `PREISE_ZEIGEN` | `false` = keine Preise auf der Seite, `true` = „Launch Price 89 €“ wird gezeigt. |
+| `FORM_ENDPOINT` | Formspree-URL für die Vorbestellungen (Name, E-Mail, Teil, Farbe, Größe). Leer = Demo-Modus. |
 | `FORM_MODE` | `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
 | `SOCIAL` | Instagram- und TikTok-Links. |
-| `WAITLIST_COUNT` | Echte Anzahl auf der Liste, z. B. `412`. `null` = wird nicht angezeigt. |
+| `WAITLIST_COUNT` | Echte Anzahl Vorbestellungen, z. B. `412`. `null` = wird nicht angezeigt. |
 
 ### Shop – ganz oben in `fivr-shop/app.js`
 | Konstante | Wofür |
@@ -80,7 +100,7 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 
 ### In beiden Seiten
 - `index.html`: `og:image` und `twitter:image` auf die volle Adresse setzen (z. B. `https://fivr-clothing.de/img/og.jpg`).
-- Rechtstexte: alle `[Platzhalter]` ausfüllen. Pre-Launch: in `index.html` (Impressum, Datenschutz). Shop: im `LEGAL`-Objekt in `app.js`.
+- Rechtstexte: alle `[Platzhalter]` ausfüllen. Teaser und Vorbestellung: jeweils in `index.html` (Impressum, Datenschutz). Shop: im `LEGAL`-Objekt in `app.js`.
 - Rechtstexte sind Muster. Vor dem Livegang rechtlich prüfen lassen.
 
 ## Formspree-Endpoint holen und auf Strato hochladen
@@ -88,7 +108,8 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 1. Auf formspree.io kostenlos registrieren, „New Form“ anlegen, die URL `https://formspree.io/f/xxxxxxx` kopieren.
 2. Die URL in `fivr-prelaunch/app.js` bei `FORM_ENDPOINT` eintragen (für den Shop zusätzlich bei `NEWSLETTER_ENDPOINT`). In Formspree die eigene Domain als erlaubte Domain eintragen.
 3. Im Strato-Kundenbereich unter „Hosting“ die SFTP-Zugangsdaten nachsehen und mit FileZilla verbinden.
-4. Bis 05.01.2027 den **Inhalt** von `fivr-prelaunch/` (index.html, styles.css, app.js, bilder.js, favicon.svg, img/, fonts/) ins Hauptverzeichnis der Domain hochladen.
-5. Zum Drop den Inhalt von `fivr-shop/` hochladen (Prelaunch vorher in einen Unterordner verschieben), Seite am Handy testen.
+4. Am 01.12. den **Inhalt** von `fivr-teaser/` (index.html, styles.css, app.js, bilder.js, favicon.svg, img/, fonts/) ins Hauptverzeichnis der Domain hochladen. Vorher in `fivr-teaser/app.js` `PREORDER_URL` auf die Domain setzen.
+5. Am 12.12. **ab 18:00** den Inhalt von `fivr-prelaunch/` hochladen (ersetzt den Teaser). Nicht früher, sonst schickt die Seite Besucher zum Teaser zurück, der dann nicht mehr da ist.
+6. Später kommt der Shop auf Shopify.
 
 Alternative zu Formspree: Brevo oder Mailchimp mit eigenem Formular-URL und `FORM_MODE = 'form'`. Deren Formulare erwarten aber eigene Feldnamen (z. B. `EMAIL`), die Feldnamen im `data`-Objekt in `app.js` müssen dann angepasst werden. Formspree funktioniert ohne Änderung.

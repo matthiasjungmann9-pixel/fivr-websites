@@ -660,3 +660,10 @@ body.has-sheet { overflow: hidden; }
   .line > span, .reveal, .media img { transform: none !important; opacity: 1 !important; }
   .marquee__track { animation: none; }
 }
+
+/* ---------- Vorbestellung ---------- */
+.chips--pieces { grid-template-columns: repeat(3, 1fr); }
+.field__hint { margin-top: 10px; font-size: 13px; color: var(--muted); }
+.field.has-error .chip span { border-color: #b4555a; }
+.hero__nopay { color: var(--gold); }
+.form[hidden] { display: none; }

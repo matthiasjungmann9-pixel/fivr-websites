@@ -1,16 +1,26 @@
 /* =========================================================================
-   FIVR. — Pre-Launch / Warteliste
+   FIVR. — Vorbestellung (Stufe 2, ab 12.12.)
    =========================================================================
    EINSTELLUNGEN — hier anpassen
    ========================================================================= */
 
-// Drop-Zeitpunkt (Europe/Berlin). Januar = Winterzeit = +01:00.
+// Ab wann diese Seite offen ist (Drop 01). Vorher werden Besucher zur Teaser-Seite geschickt.
+// Selbst ansehen geht trotzdem: Adresse mit ?vorschau am Ende öffnen.
+const OPEN_DATE = '2026-12-12T18:00:00+01:00';
+
+// Adresse der Teaser-Seite (Stufe 1, "Coming soon").
+const TEASER_URL = '../fivr-teaser/';
+
+// Countdown auf dieser Seite: wann der richtige Shop (später Shopify) öffnet. Januar = +01:00.
 const DROP_DATE = '2027-01-05T18:00:00+01:00';
 
 // Wohin der Button nach Ablauf des Countdowns führt (Adresse des Shops).
 const SHOP_URL = 'https://fivr-clothing.de';
 
-// Formular-Endpoint für die Warteliste.
+// Preise anzeigen? false = keine Preise (Vorbestellung ohne Preis), true = "Launch Price 89 €" sichtbar.
+const PREISE_ZEIGEN = false;
+
+// Formular-Endpoint für die Vorbestellungen (z. B. Formspree).
 // Leer lassen = Demo-Modus (zeigt Erfolg, sendet nichts, Hinweis in der Konsole).
 // Formspree:  'https://formspree.io/f/DEINE_ID'
 const FORM_ENDPOINT = '';
@@ -24,10 +34,23 @@ const SOCIAL = {
   tiktok: 'https://www.tiktok.com/@fivr.clothing',
 };
 
-// Echte Anzahl Einträge auf der Liste (z. B. 412). null = wird nicht angezeigt. Keine Fake-Zahlen.
+// Echte Anzahl Vorbestellungen (z. B. 412). null = wird nicht angezeigt. Keine Fake-Zahlen.
 const WAITLIST_COUNT = null;
 
 /* ========================================================================= */
+
+// Vor dem Drop: zur Teaser-Seite. "?vorschau" in der Adresse = trotzdem ansehen.
+(function gate() {
+  let preview = /[?&]vorschau/.test(location.search);
+  try {
+    if (preview) sessionStorage.setItem('fivr_vorschau', '1');
+    else preview = sessionStorage.getItem('fivr_vorschau') === '1';
+  } catch (e) { /* privater Modus */ }
+  if (!preview && Date.now() < new Date(OPEN_DATE).getTime()) location.replace(TEASER_URL);
+})();
+
+// Preise ein- oder ausblenden
+document.querySelectorAll(PREISE_ZEIGEN ? '[data-ohne-preis]' : '[data-preis]').forEach(el => el.remove());
 
 const LEAF = 'M0 0C-4-6-21-20-21-36C-21-47-14-54-6.5-54C-3-54-.5-51.5 0-48C.5-51.5 3-54 6.5-54C14-54 21-47 21-36C21-20 4-6 0 0Z';
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -182,6 +205,12 @@ $$('[data-clover-draw]').forEach(buildClover);
     if (heroDate) heroDate.textContent = 'Drop 01 is live';
     const heroBtn = $('.hero__foot .btn');
     if (heroBtn) { heroBtn.href = SHOP_URL; heroBtn.firstChild.textContent = 'Shop Drop 01 '; }
+    const form = $('[data-preorder]');
+    if (form && !form.hidden) {
+      const lede = $('.join .lede');
+      if (lede) lede.textContent = 'Pre-orders are closed. The shop is open.';
+      form.hidden = true;
+    }
   };
 
   const tick = () => {
@@ -328,12 +357,25 @@ if (sgRoot) {
   });
 }
 
-/* ---------- Warteliste ---------- */
-(function waitlist() {
-  const form = $('[data-waitlist]');
+/* ---------- Vorbestellung ---------- */
+(function preorder() {
+  const form = $('[data-preorder]');
   if (!form) return;
   const preview = $('[data-preview]');
   const names = { black: 'Black', navy: 'Navy', burgundy: 'Burgundy', grey: 'Grey' };
+  const pieces = {
+    set: ['Set', 'Zip hoodie + pants. Beanie free with every set.'],
+    hoodie: ['Hoodie', 'Boxy, cropped zip hoodie. 380 gsm.'],
+    pants: ['Pants', 'Wide-leg pants. 380 gsm.'],
+  };
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'piece') {
+      const [label, hint] = pieces[e.target.value];
+      $('[data-piece-label]').textContent = label;
+      $('[data-piece-hint]').textContent = hint;
+    }
+    if (e.target.name === 'size') setErr(sizeField, '');
+  });
 
   // Colorway -> Vorschaubild (Crossfade)
   form.addEventListener('change', (e) => {
@@ -349,10 +391,13 @@ if (sgRoot) {
 
   if (Number.isFinite(WAITLIST_COUNT) && WAITLIST_COUNT > 0) {
     const c = $('[data-count]');
-    c.textContent = `${WAITLIST_COUNT.toLocaleString('de-DE')} already on the list`;
+    c.textContent = `${WAITLIST_COUNT.toLocaleString('de-DE')} pre-orders so far`;
     c.hidden = false;
   }
 
+  const nameInput = form.elements['name'];
+  const nameField = nameInput.closest('.field');
+  const sizeField = $('[data-size-field]', form);
   const emailField = form.email.closest('.field');
   const consentField = form.consent.closest('.field');
   const setErr = (field, msg) => {
@@ -360,9 +405,11 @@ if (sgRoot) {
     $('.field__err', field).textContent = msg || '';
   };
   form.email.addEventListener('input', () => setErr(emailField, ''));
+  nameInput.addEventListener('input', () => setErr(nameField, ''));
   form.consent.addEventListener('change', () => setErr(consentField, ''));
 
-  const showSuccess = () => {
+  const showSuccess = (data) => {
+    if (data) $('[data-summary]').textContent = [pieces[data.piece][0], names[data.colorway], data.size].join(' · ');
     form.hidden = true;
     const s = $('[data-success]');
     buildClover($('[data-clover-pop]', s));
@@ -376,18 +423,25 @@ if (sgRoot) {
     const note = $('[data-form-note]');
     note.textContent = '';
     const email = form.email.value.trim();
+    const name = nameInput.value.trim();
+    const size = (form.querySelector('input[name="size"]:checked') || {}).value || '';
     let ok = true;
+    if (name.length < 2) { setErr(nameField, 'Enter your name.'); ok = false; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr(emailField, 'Enter a valid email address.'); ok = false; }
+    if (!size) { setErr(sizeField, 'Pick your size.'); ok = false; }
     if (!form.consent.checked) { setErr(consentField, 'Bitte bestätige die Einwilligung.'); ok = false; }
-    if (!ok) { (form.querySelector('.has-error input') || form.email).focus(); return; }
+    if (!ok) { const first = form.querySelector('.has-error'); (first.querySelector('input') || nameInput).focus(); return; }
 
     // Honeypot gefüllt = Bot. Erfolg vortäuschen, nichts senden.
     if (form._gotcha.value) { showSuccess(); return; }
 
     const data = {
+      type: 'preorder',
+      name,
       email,
+      piece: form.piece.value,
       colorway: form.colorway.value,
-      size: (form.querySelector('input[name="size"]:checked') || {}).value || '',
+      size,
       consent: true,
       timestamp: new Date().toISOString(),
     };
@@ -412,7 +466,7 @@ if (sgRoot) {
         const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers, body });
         if (!res.ok) throw new Error('HTTP ' + res.status);
       }
-      showSuccess();
+      showSuccess(data);
     } catch (err) {
       console.warn('[FIVR.] Senden fehlgeschlagen:', err);
       note.textContent = 'Something went wrong. Check your connection and try again.';
