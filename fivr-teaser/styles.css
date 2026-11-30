@@ -395,4 +395,3 @@ body.has-sheet { overflow: hidden; }
 .notify-soon { width: min(440px, calc(100vw - 2 * var(--gutter))); margin: clamp(24px, 4.5vh, 38px) auto 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; color: var(--muted); text-align: center; opacity: 0; transition: opacity 1s var(--ease) 2.15s; }
 .is-ready .notify-soon { opacity: 1; }
 
-.demo-note { margin: 4px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(194,164,107,.14); color: #c2a46b; font-size: 12.5px; line-height: 1.4; }

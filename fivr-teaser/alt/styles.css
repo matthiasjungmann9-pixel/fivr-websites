@@ -402,4 +402,3 @@ body.has-sheet { overflow: hidden; }
 
 .notify-soon { width: 100%; max-width: 460px; margin-top: clamp(32px, 6vh, 52px); padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; color: var(--muted); }
 
-.demo-note { margin: 4px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(194,164,107,.14); color: #c2a46b; font-size: 12.5px; line-height: 1.4; }
