@@ -1,0 +1,74 @@
+# FIVR. – Regeln für Claude
+
+Diese Datei liest Claude bei jeder neuen Sitzung automatisch. Sie hält fest, wie an diesem Projekt gearbeitet wird.
+Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`.
+
+## Wer und was
+
+- **Marke:** FIVR. – Streetwear, Five Leaf Clover, Claim „SEDUCTIVE SUCCESS“.
+- **Produkt Drop 01:** Heavyweight Tracksuit (380 gsm) in Black, Navy, Burgundy, Grey.
+  Set 89 €, Zip Hoodie 59 €, Wide-Leg Pants 39 €, Beanie 19,99 € (gratis zu jedem Set, in der Farbe des Sets).
+- **Domain:** fivr-clothing.com (Hosting bei STRATO), E-Mail support@fivr-clothing.com.
+- **Der Nutzer** schreibt Deutsch, arbeitet oft vom iPad und möchte **einfache, klare Erklärungen ohne Fachchinesisch**.
+  Antworten auf Deutsch, kurz, mit konkreten Schritten.
+
+## Die drei Stufen (nicht vermischen)
+
+1. `fivr-teaser/` – **Coming soon**, online ab 01.12.2026. Logo, Countdown bis **12.12.2026 0:00 Uhr** (Berlin),
+   direkt darunter **nur E-Mail-Anmeldung**. Unten Sneak-Peek-Bilder (wischbar) und Instagram/TikTok.
+   **Keine** Farb-/Größenwahl, **kein** Design-Umschalter. Altes Design liegt nur zum Vergleich in `fivr-teaser/alt/`.
+2. `fivr-prelaunch/` – **Vorbestellung** ab 12.12.2026 0:00 Uhr: Teil, Farbe, Größe wählen, **ohne Bezahlen**, mit Preis.
+   Vorher nur mit Passwort (Schloss-Symbol auf Coming soon, `PASSWORT` in `fivr-teaser/app.js`).
+3. `fivr-shop/` – **Shop**, später auf Shopify, mit Preisen und Bezahlung.
+
+Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `main`) und `index.html` (Übersicht aller Links).
+
+## Technik
+
+- Reines HTML/CSS/JS, **keine Build-Tools, keine Frameworks, keine externen CDNs**. Schriften lokal in `fonts/`.
+- Einstellungen stehen als Konstanten **ganz oben in der jeweiligen `app.js`** (Datum, Links, Formular-Endpoints, Preise).
+- **Alle Bilder nur über `bilder.js`** der jeweiligen Seite. Pfad ohne Endung = WebP-Paar `name-800.webp` + `name-1600.webp`,
+  mit Endung = Datei so verwenden. Neue Bildstellen auch in `bearbeiten/editor.js` (SITES) eintragen.
+- Jede Seite ist eigenständig (eigene `img/`, `fonts/`), weil sie einzeln auf Strato hochgeladen wird.
+- Hash-Routing im Shop (`#/shop`, `#/product/...`).
+
+## Design-Regeln
+
+- Dunkel: Hintergrund `#0e0e10`, Off-White-Text `#ecebe6`, **Gold `#c2a46b` nur als Akzent**. Kein Neon.
+- Schriften: Anton (Überschriften), Inter Tight (Text), JetBrains Mono (Labels, Zahlen).
+- Texte auf der Website **Englisch**, Rechtstexte und Einwilligungs-Häkchen **Deutsch**.
+- **Logo:** nur das Original-Kleeblatt (5 Herz-Blätter mit schmalen Stielen, nachgezeichnet vom Stick auf dem Hoodie).
+  Der Pfad steht als `LEAF` in den `app.js` und als `<path id="leaf">` in den `index.html`. **Nie ein eigenes Kleeblatt erfinden.**
+  Logo einfarbig (Ausnahme: Story-Animation, dort ist das 5. Blatt gold).
+- Ruhig und minimalistisch. Animationen dezent, immer mit `prefers-reduced-motion`-Fallback.
+- **Handy zuerst:** jede Änderung bei 320 px, 390 px und Desktop prüfen. Kein seitliches Scrollen, Tipp-Flächen mind. 44 px,
+  Eingabefelder mind. 16 px Schrift (sonst zoomt das iPhone).
+
+## Inhalt: was nicht erlaubt ist
+
+- **Keine Fake-Zahlen** (keine erfundenen Anmelde-, Verkaufs- oder Stimmenzahlen), **keine erfundenen Streichpreise**.
+- Keine Bilder mit falschem Kleeblatt oder falscher Schrift (das Burgundy-Duo-Streetfoto ist deshalb entfernt).
+- Keine Passwörter von Kunden über Formulare sammeln (Konto nur als Häkchen, Einladung kommt später über Shopify).
+- Einwilligung zur Drop-Erinnerung ist Pflicht-Häkchen, Werbung/Angebote immer **separat und freiwillig**.
+
+## Rechtliches
+
+- Impressum/Datenschutz sind ausgefüllt (Amir Sultani, Professor-Rippel-Straße 59, 55765 Birkenfeld,
+  support@fivr-clothing.com, +49 1556 2121502, Hoster STRATO AG). Bei Änderungen **alle Seiten** anpassen:
+  `fivr-teaser/index.html`, `fivr-teaser/alt/index.html`, `fivr-prelaunch/index.html`, `LEGAL` in `fivr-shop/app.js`.
+- Noch offen: E-Mail-Dienst im Datenschutz (`[Dienstleister …]`, Empfehlung Brevo mit Double-Opt-in), USt-Status,
+  Shop-Rechtstexte (AGB, Widerruf, Versand) vor dem Shop-Start professionell erstellen lassen.
+- Keine Cookies, kein Tracking einbauen (sonst wird ein Cookie-Banner nötig).
+- Rechtstexte sind Muster – bei rechtlichen Fragen auf Prüfung durch Fachleute hinweisen.
+
+## Arbeitsablauf
+
+- Änderungen **committen und auf `main` pushen**. GitHub Pages veröffentlicht `main` automatisch (1–2 Minuten):
+  https://matthiasjungmann9-pixel.github.io/fivr-websites/
+- Vor dem Arbeiten `git pull` (der Bild-Editor schreibt direkt auf `main`).
+- Nach Änderungen an Coming soon oder Vorbestellung **`python strato-paket-bauen.py`** ausführen und dem Nutzer die neue
+  `FIVR-Strato-Upload.zip` schicken (Coming soon im Hauptverzeichnis, Vorbestellung unter `/vorbestellung/`).
+  GitHub-Änderungen landen **nicht** automatisch auf Strato.
+- Exporte (`strato-upload/`, `*.zip`, `produktbilder-fuer-gemini/`) gehören nicht ins Repository (stehen in `.gitignore`).
+- Vor dem Abschluss im Browser testen (Playwright ist vorhanden) und Screenshots ansehen, nicht nur den Code prüfen.
+- Wenn Dateinamen, Konstanten oder Abläufe sich ändern: `ANLEITUNG.md` und diese Datei mit anpassen.
