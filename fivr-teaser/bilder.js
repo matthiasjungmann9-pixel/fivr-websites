@@ -42,7 +42,7 @@ window.FIVR_BILDER = {
   ],
 
   // Das letzte Vorschau-Bild ist "geheim": stark verschwommen, erst am Drop-Tag zu sehen
-  geheim: 'img/burgundy-plain',
+  geheim: 'img/black-studio-back',
 
   // Hintergrund im Footer (wird stark abgedunkelt)
   footer: 'img/bg-asphalt',
