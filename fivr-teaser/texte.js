@@ -17,8 +17,8 @@ window.FIVR_TEXTE = {
     knopf:      'Notify me',
     bald:       "Email sign-up opens soon. Follow @fivr.clothing so you don't miss it.",
     fertigTitel: "You're in.",
-    fertigText:  "We'll email you when Drop 01 opens on {datum}.",
-    offen:       'Drop 01 is open',
+    fertigText:  'We\'ll email you when Pre-Launch opens on 12/12/26.',
+    offen:       'Pre-Launch is open',
     offenKnopf:  'Enter',
   },
 
