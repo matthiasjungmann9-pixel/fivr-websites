@@ -13,7 +13,7 @@ window.FIVR_TEXTE = {
 
   // Preise in Euro (Komma oder Punkt), z. B. '89' oder '19,99'. Erscheinen als „Launch Price“.
   preise: {
-    set: '89',
+    set: '89,99',
   },
 
   oben: {
