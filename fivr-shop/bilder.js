@@ -79,7 +79,7 @@ window.FIVR_BILDER = {
       beanieKarte: '', beanieGalerie: [],
     },
     burgundy: {
-      street: 'img/burgundy-studio-beanie', street2: '',
+      street: 'img/eigene/e36b9e4f-47ef-40f8-a6d6-6c63034d12f6-qalft.jpg', street2: 'img/eigene/664ca41a-51e3-4a81-acb6-0a85ae81211d-qipva.jpg',
       plain: 'img/burgundy-plain',
       hoodieVorne: 'img/burgundy-hoodie-front', hoodieHinten: 'img/burgundy-hoodie-back',
       hoseVorne: 'img/burgundy-pants-front',    flatlay: 'img/burgundy-flatlay',
