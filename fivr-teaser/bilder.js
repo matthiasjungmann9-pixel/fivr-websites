@@ -28,6 +28,8 @@ window.FIVR_BILDER = {
     { bild: 'img/eigene/b9bd6440-7d06-4d07-9ce7-0929acb260fe-p19qd.jpg', text: 'Navy' },
     { bild: 'img/eigene/97e0aa14-5186-4315-a8d1-8e88d0108fa8-p13ar.jpg', text: 'Grey' },
     { bild: 'img/eigene/0206ac00-d5dc-4808-a52d-9d1b0453e563-p1f0z.jpg', text: 'Grey' },
+    { bild: 'img/eigene/fivr-red-trackie-s5vgh', text: 'Burgundy' },
+    { bild: 'img/eigene/fivr-red-trackie-girl-s6ahl', text: 'Burgundy' },
   ],
 
   // Das letzte Bild ist "geheim": stark verschwommen mit "Locked – Revealed 12.12."
