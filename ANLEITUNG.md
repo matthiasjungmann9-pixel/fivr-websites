@@ -42,6 +42,20 @@ Intro → **Startmenü** (Shop, Lookbook, Story, Drop 01) → je nach Auswahl:
 - **Shop:** oben Model im Tracksuit mit Farbwahl, Größe und „Add to cart“, darunter alle Produkte einzeln mit Filtern
 - **Lookbook**, **Story** (aufblühendes Kleeblatt), **Drop 01** (Editorial-Seite mit Farb-Szenen, Details, Voting, Newsletter)
 
+## Bearbeitungsmodus (Bilder im Browser austauschen)
+
+Adresse: https://matthiasjungmann9-pixel.github.io/fivr-websites/bearbeiten/ – Passwort steht oben in `bearbeiten/editor.js` (`PASSWORT`).
+
+1. Passwort eingeben.
+2. Nur beim ersten Mal pro Gerät: einen GitHub-Schlüssel eintragen. Die Seite erklärt Schritt für Schritt, wie das geht.
+3. Oben die Seite wählen (Coming soon, Vorbestellung, Shop). Alle Bilder werden angezeigt.
+4. Auf ein Bild klicken: neues Foto hochladen, ein vorhandenes wählen oder eines aus einer anderen Seite übernehmen. Am PC kannst du ein Foto auch direkt auf ein Bild ziehen. In Listen (z. B. Lookbook) kannst du Bilder hinzufügen, entfernen und mit ← → umsortieren.
+5. **„Veröffentlichen“** speichert alles auf einmal. Nach 1–2 Minuten ist es live.
+
+Neue Fotos werden automatisch verkleinert und als schnelle WebP-Dateien (800 + 1600 px) in `img/eigene/` gespeichert. Der Schlüssel bleibt nur auf dem Gerät. „Abmelden“ löscht ihn dort wieder.
+
+Am PC danach `git pull`, damit dein Ordner die neuen Fotos hat. Für Strato die geänderte `bilder.js` und den Ordner `img/eigene/` mit hochladen.
+
 ## Bilder austauschen
 
 Jede Seite hat eine eigene Datei **`bilder.js`**: `fivr-prelaunch/bilder.js` und `fivr-shop/bilder.js`.
