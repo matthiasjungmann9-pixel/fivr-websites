@@ -25,8 +25,12 @@ const PREISE_ZEIGEN = true;
 // Formspree:  'https://formspree.io/f/DEINE_ID'
 const FORM_ENDPOINT = '';
 
-// 'json' = Formspree & die meisten APIs | 'form' = klassischer Formular-POST (z. B. Brevo-/Mailchimp-Formular-URL)
+// 'json' = Formspree & die meisten APIs | 'form' = klassischer Formular-POST | 'brevo' = Brevo-Formular
 const FORM_MODE = 'json';
+
+// Nur für FORM_MODE 'brevo' (FORM_ENDPOINT = Adresse des Brevo-Formulars, ...sibforms.com/serve/...).
+// Links unser Feld, rechts der Feldname im Brevo-Formular. Feld nicht im Brevo-Formular = Zeile egal, Brevo ignoriert es.
+const BREVO_FELDER = { email: 'EMAIL', name: 'FIRSTNAME', piece: 'TEIL', colorway: 'FARBE', size: 'GROESSE', marketing: 'MARKETING', account: 'KONTO', consent: 'OPT_IN' };
 
 // Social-Links
 const SOCIAL = {
@@ -497,16 +501,31 @@ if (sgRoot) {
         console.info('[FIVR.] Demo-Modus: FORM_ENDPOINT ist leer. Diese Daten würden gesendet:', data);
         await new Promise(r => setTimeout(r, 700));
       } else {
-        let body, headers = { Accept: 'application/json' };
-        if (FORM_MODE === 'form') {
-          body = new FormData();
-          Object.entries(data).forEach(([k, v]) => body.append(k, String(v)));
+        if (FORM_MODE === 'brevo') {
+          // Brevo-Formular (Double-Opt-in): Brevo speichert den Kontakt und schickt die Bestätigungs-E-Mail
+          const body = new FormData();
+          Object.entries(BREVO_FELDER).forEach(([k, feld]) => {
+            const v = data[k];
+            if (v === true) body.append(feld, '1');
+            else if (v !== false && v != null && v !== '') body.append(feld, String(v));
+          });
+          body.append('email_address_check', '');   // Bot-Schutz von Brevo, muss leer sein
+          body.append('locale', 'en');
+          const res = await fetch(FORM_ENDPOINT + (FORM_ENDPOINT.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error('Brevo: ' + (out.message || ('HTTP ' + res.status)));
         } else {
-          body = JSON.stringify(data);
-          headers['Content-Type'] = 'application/json';
+          let body, headers = { Accept: 'application/json' };
+          if (FORM_MODE === 'form') {
+            body = new FormData();
+            Object.entries(data).forEach(([k, v]) => body.append(k, String(v)));
+          } else {
+            body = JSON.stringify(data);
+            headers['Content-Type'] = 'application/json';
+          }
+          const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers, body });
+          if (!res.ok) throw new Error('HTTP ' + res.status);
         }
-        const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers, body });
-        if (!res.ok) throw new Error('HTTP ' + res.status);
       }
       showSuccess(data);
     } catch (err) {

@@ -87,7 +87,9 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 | `PREORDER_URL` | Wohin es nach Ablauf geht. GitHub Pages: `'../fivr-prelaunch/'`, auf Strato die Domain. |
 | `PASSWORT` | Passwort für „Enter with password“ (führt vorab zur Vorbestellung). Einfacher Schutz, steht lesbar im Code. |
 | `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
-| `FORM_ENDPOINT` | Formspree-URL für die Anmeldungen (E-Mail, Angebote ja/nein). Leer = Demo-Modus. |
+| `FORM_ENDPOINT` | Adresse des Brevo-Formulars (`https://….sibforms.com/serve/…`) für die Anmeldungen. Leer = Formular öffentlich ausgeblendet, intern Demo-Modus. |
+| `FORM_MODE` | `'brevo'` für Brevo (Double-Opt-in), `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
+| `BREVO_FELDER` | Welche Angabe in welches Brevo-Feld geht (`EMAIL`, `OPT_IN`, `MARKETING`). |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 
 Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „geheime“ Bild).
@@ -100,8 +102,9 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 | `DROP_DATE` | Countdown bis zur Shop-Eröffnung. Steht auf `2027-01-05T18:00:00+01:00`. |
 | `SHOP_URL` | Wohin „Enter the shop“ nach Ablauf führt. Danach ist das Vorbestell-Formular zu. |
 | `PREISE_ZEIGEN` | `true` = „Launch Price 89 €“ wird gezeigt (Standard), `false` = keine Preise. |
-| `FORM_ENDPOINT` | Formspree-URL für die Vorbestellungen (Name, E-Mail, Teil, Farbe, Größe). Leer = Demo-Modus. |
-| `FORM_MODE` | `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
+| `FORM_ENDPOINT` | Adresse des Brevo-Formulars für die Vorbestellungen (Name, E-Mail, Teil, Farbe, Größe). Leer = ausgeblendet bzw. Demo-Modus. |
+| `FORM_MODE` | `'brevo'` für Brevo, `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
+| `BREVO_FELDER` | Brevo-Feldnamen: `EMAIL`, `FIRSTNAME`, `TEIL`, `FARBE`, `GROESSE`, `MARKETING`, `KONTO`, `OPT_IN`. |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 | `WAITLIST_COUNT` | Echte Anzahl Vorbestellungen, z. B. `412`. `null` = wird nicht angezeigt. |
 
@@ -152,4 +155,13 @@ Den **Inhalt** von `strato-upload/` per FileZilla ins Hauptverzeichnis der Domai
 5. Am 12.12. **ab 0:00 Uhr** den Inhalt von `fivr-prelaunch/` hochladen (ersetzt den Teaser). Nicht früher, sonst schickt die Seite Besucher zum Teaser zurück, der dann nicht mehr da ist.
 6. Später kommt der Shop auf Shopify.
 
-Alternative zu Formspree: Brevo oder Mailchimp mit eigenem Formular-URL und `FORM_MODE = 'form'`. Deren Formulare erwarten aber eigene Feldnamen (z. B. `EMAIL`), die Feldnamen im `data`-Objekt in `app.js` müssen dann angepasst werden. Formspree funktioniert ohne Änderung.
+## E-Mail-Anmeldung mit Brevo (geplant, Double-Opt-in)
+
+1. Bei brevo.com ein kostenloses Konto anlegen, Absender `support@fivr-clothing.com` bestätigen, Domain `fivr-clothing.com` authentifizieren (DNS-Einträge bei STRATO).
+2. Kontakt-Attribute anlegen: `MARKETING` (Ja/Nein), für die Vorbestellung zusätzlich `TEIL`, `FARBE`, `GROESSE` (Text) und `KONTO` (Ja/Nein).
+3. Listen „Coming soon“ und „Vorbestellung“, je ein Anmeldeformular mit Double-Opt-in (Bestätigungs-E-Mail) bauen.
+4. Beim Formular „Teilen → HTML-Code“ die Adresse aus `action="https://….sibforms.com/serve/…"` in `FORM_ENDPOINT` eintragen, `FORM_MODE = 'brevo'` setzen.
+   Coming soon: `fivr-teaser/app.js` (und `fivr-teaser/alt/app.js`), Vorbestellung: `fivr-prelaunch/app.js`.
+5. Mit einer eigenen Adresse testen: Bestätigungs-E-Mail kommt, Kontakt steht nach dem Klick in der Liste.
+
+Die Seiten senden dabei nur an Brevo (kein eigener Server). Newsletter und Countdown-Mails werden in Brevo unter „Kampagnen“ verschickt.

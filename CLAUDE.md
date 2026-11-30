@@ -61,7 +61,7 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
   support@fivr-clothing.com, +49 1556 2121502, Hoster GitHub Pages, Domain/E-Mail STRATO AG). Bei Änderungen **alle Seiten** anpassen:
   `fivr-teaser/index.html`, `fivr-teaser/alt/index.html`, `fivr-prelaunch/index.html`, `LEGAL` in `fivr-shop/app.js`.
 - Betreiber bis 05.01.2027: Amir Sultani allein. Kleinunternehmer (§ 19 UStG), Preise mit Hinweis „Kein Ausweis der USt“.
-- E-Mail-Dienst wird **Brevo** (noch nicht verbunden). Solange `FORM_ENDPOINT` leer ist, werden die Formulare
+- E-Mail-Dienst wird **Brevo** (noch nicht verbunden; Code fertig: `FORM_MODE = 'brevo'` + `BREVO_FELDER` in den app.js). Solange `FORM_ENDPOINT` leer ist, werden die Formulare
   **ausgeblendet** (kein vorgetäuschter Erfolg). Datenschutzerklärung beschreibt Brevo mit Double-Opt-in,
   Speicherdauer 3 Monate nach Shop-Start (05.04.2027) ohne Werbe-Einwilligung, Übergabe der Vorbestellungen an Shopify.
   Die Datenschutzerklärung ist in Coming soon, altem Design und Vorbestellung **identisch** (bei Änderungen alle drei anpassen).

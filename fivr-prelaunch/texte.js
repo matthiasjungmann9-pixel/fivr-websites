@@ -36,6 +36,7 @@ window.FIVR_TEXTE = {
     text:   'Pick your piece, colorway and size. You pay nothing now. When the shop opens, we email you first so you can complete your order.',
     knopf:  'Reserve mine',
     bald:   'Pre-orders open soon.',
+    bestaetigen: 'Confirm your email: tap the link we just sent you. Your pre-order counts once confirmed.',
     fertigText: "No payment now. We'll email you before anyone else when the shop opens, so you can complete your order.",
   },
 
