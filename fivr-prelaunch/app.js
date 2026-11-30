@@ -381,6 +381,16 @@ if (sgRoot) {
 (function preorder() {
   const form = $('[data-preorder]');
   if (!form) return;
+  if (!FORM_ENDPOINT) {
+    // Noch kein E-Mail-Dienst verbunden: Formular NICHT anzeigen (sonst würde "Erfolg" vorgetäuscht,
+    // obwohl nichts gespeichert wird). Erscheint automatisch, sobald FORM_ENDPOINT eingetragen ist.
+    form.hidden = true;
+    const note = document.createElement('p');
+    note.className = 'form-soon';
+    note.textContent = txt('vorbestellung.bald') || 'Pre-orders open soon.';
+    form.after(note);
+    return;
+  }
   const preview = $('[data-preview]');
   const names = { black: 'Black', navy: 'Navy', burgundy: 'Burgundy', grey: 'Grey' };
   const pieces = {

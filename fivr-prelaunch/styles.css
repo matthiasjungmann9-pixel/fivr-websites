@@ -679,3 +679,8 @@ body.has-sheet { overflow: hidden; }
 }
 
 .field--opt { display: grid; gap: 14px; }
+
+.preview__tax { margin-top: 10px; font-size: 12px; color: var(--muted); }
+.facts__note b { font-size: 13px; font-weight: 400; color: var(--muted); }
+
+.form-soon { margin-top: clamp(28px, 4vh, 44px); padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }

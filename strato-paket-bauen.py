@@ -84,17 +84,23 @@ def build_pages():
         shutil.rmtree(out)
     build_main(out)
     # Arbeitsseiten unverändert dazu (Editor, Shop-Vorschau, einzelne Stufen)
-    for d in ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch', 'fivr-shop']:
-        shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d))
+    # Shop-Vorschau und altes Design sind bis zum Shop-Start (05.01.2027) NICHT öffentlich.
+    # Zum Wieder-Einblenden: Namen in OEFFENTLICH ergänzen bzw. 'alt' aus dem ignore entfernen.
+    OEFFENTLICH = ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch']
+    for d in OEFFENTLICH:
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d), ignore=shutil.ignore_patterns('alt') if d == 'fivr-teaser' else None)
     # Übersicht aller Links nach /uebersicht/
     t = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     t = re.sub(r'(href|src|url\()="?(fivr-|bearbeiten)', lambda m: m.group(0).replace(m.group(2), '../' + m.group(2), 1), t)
     t = t.replace('url("fivr-shop/', 'url("../fivr-shop/')
     t = t.replace('<head>', '<head>\n  <meta name="robots" content="noindex">', 1)
+    # Links auf nicht öffentliche Seiten aus der Übersicht entfernen
+    t = re.sub(r'\s*<a href="\.\./fivr-(teaser/alt|shop)/"[^>]*>.*?</a>', '', t)
+    t = t.replace('url("../fivr-shop/', 'url("../fivr-teaser/').replace('href="../fivr-shop/favicon.svg"', 'href="../fivr-teaser/favicon.svg"')
     os.makedirs(os.path.join(out, 'uebersicht'), exist_ok=True)
     open(os.path.join(out, 'uebersicht', 'index.html'), 'w', encoding='utf-8').write(t)
     # Arbeits- und Doppelseiten nicht bei Google anzeigen (nur / und /vorbestellung/ sollen gefunden werden)
-    for d in ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch', 'fivr-shop']:
+    for d in OEFFENTLICH:
         for base, _, names in os.walk(os.path.join(out, d)):
             for n in names:
                 if n == 'index.html':

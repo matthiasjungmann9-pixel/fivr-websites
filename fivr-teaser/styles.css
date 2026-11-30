@@ -390,3 +390,7 @@ body.has-sheet { overflow: hidden; }
 }
 .is-ready .hero__pattern { opacity: .11; }
 @media (max-width: 640px) { .hero__pattern { -webkit-mask-image: linear-gradient(#000 0 14%, transparent 34%, transparent 80%, rgba(0,0,0,.5) 100%); mask-image: linear-gradient(#000 0 14%, transparent 34%, transparent 80%, rgba(0,0,0,.5) 100%); height: 100%; } }
+
+/* Hinweis, solange noch kein E-Mail-Dienst verbunden ist */
+.notify-soon { width: min(440px, calc(100vw - 2 * var(--gutter))); margin: clamp(24px, 4.5vh, 38px) auto 0; padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; color: var(--muted); text-align: center; opacity: 0; transition: opacity 1s var(--ease) 2.15s; }
+.is-ready .notify-soon { opacity: 1; }

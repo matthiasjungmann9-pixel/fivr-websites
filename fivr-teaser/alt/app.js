@@ -256,6 +256,16 @@ document.addEventListener('click', (e) => {
 (function remind() {
   const form = $('[data-remind]');
   if (!form) return;
+  if (!FORM_ENDPOINT) {
+    // Noch kein E-Mail-Dienst verbunden: Formular NICHT anzeigen (sonst würde "Erfolg" vorgetäuscht,
+    // obwohl nichts gespeichert wird). Erscheint automatisch, sobald FORM_ENDPOINT eingetragen ist.
+    form.hidden = true;
+    const note = document.createElement('p');
+    note.className = 'notify-soon';
+    note.textContent = 'Email sign-up opens soon. Follow @fivr.clothing so you don\'t miss it.';
+    form.after(note);
+    return;
+  }
   const err = $('#remind-err');
   const clear = () => { form.classList.remove('has-error', 'has-consent-error'); err.textContent = ''; };
   form.email.addEventListener('input', clear);

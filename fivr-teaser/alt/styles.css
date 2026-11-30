@@ -399,3 +399,5 @@ body.has-sheet { overflow: hidden; }
 .design-switch a { display: grid; place-items: center; min-height: 34px; padding: 0 12px; border-radius: 999px; color: #9a99a0; transition: color .3s, background-color .3s; }
 .design-switch a:hover { color: #ecebe6; }
 .design-switch a[aria-current="page"] { background: #ecebe6; color: #0e0e10; }
+
+.notify-soon { width: 100%; max-width: 460px; margin-top: clamp(32px, 6vh, 52px); padding: 14px 18px; border: 1px solid var(--line); border-radius: 14px; font-size: 14px; color: var(--muted); }

@@ -38,7 +38,7 @@ const SITES = {
     },
   },
   'fivr-shop': {
-    name: 'Shop', url: '../fivr-shop/', leer: true,
+    name: 'Shop', url: 'https://github.com/matthiasjungmann9-pixel/fivr-websites/tree/main/fivr-shop', leer: true, // bis 05.01.2027 nicht öffentlich
     sections: {
       menue: ['Startmenü', 'Hintergrund und die Vorschaubilder, die am Desktop beim Drüberfahren über einen Menüpunkt erscheinen. „Drop 01“ ist nicht mehr im Menü, das Bild dort wird nicht gezeigt.'],
       shopIntro: ['Shop: Intro oben', 'Großes Foto ganz oben auf der Shop-Seite, hinter „Heavyweight Tracksuit“. Darunter kommen die Produkte.'],
@@ -67,7 +67,7 @@ const TEXT_GRUPPEN = {
   footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü',
 };
 const TEXT_LABELS = {
-  comingSoon: '„Coming soon“', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift',
+  comingSoon: '„Coming soon“', bald: 'Hinweis, solange die Anmeldung noch nicht aktiv ist', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift',
   fertigText: 'Nach dem Absenden: Text ({datum} = Drop-Datum)', offen: 'Wenn der Countdown abgelaufen ist', offenKnopf: 'Knopf nach Ablauf',
   titel: 'Überschrift', wischen: 'Hinweis zum Wischen (Handy)', instagramName: 'Instagram: angezeigter Name', instagramLink: 'Instagram: Link',
   tiktokName: 'TikTok: angezeigter Name', tiktokLink: 'TikTok: Link', set: 'Tracksuit Set', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
