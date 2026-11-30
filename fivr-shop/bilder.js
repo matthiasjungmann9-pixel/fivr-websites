@@ -27,30 +27,30 @@ window.FIVR_BILDER = {
     hintergrund: 'img/bg-sky',            // leichtes Akzentbild, wird stark abgedunkelt
     // Vorschaubild, das am Desktop beim Drüberfahren über einen Menüpunkt erscheint ('' = keins)
     vorschau: {
-      shop:     'img/black-studio-front',
-      lookbook: 'img/street-black-solo',
-      story:    'img/street-navy-duo',
-      drop:     'img/street-kiosk-trio',
+      shop:     '',
+      lookbook: '',
+      story:    '',
+      drop:     '',
     },
   },
 
   // Shop: kleines Intro ganz oben (großes Foto hinter "Heavyweight Tracksuit"), darunter kommen die Produkte
-  shopIntro: 'img/street-black-solo',
+  shopIntro: 'img/bg-asphalt',
 
   // Shop oben: Model im Tracksuit, Bild wechselt mit der gewählten Farbe
   // (am besten 4 Fotos mit gleichem Hintergrund und gleicher Pose)
   shopKonfigurator: {
-    black:    'img/black-studio-front',
-    navy:     'img/navy-studio-front',
-    burgundy: 'img/burgundy-studio-front',
-    grey:     'img/grey-studio-front',
+    black:    'img/eigene/08d5a59a-b37f-4158-baef-4539a11659b7-p03dd.jpg',
+    navy:     'img/eigene/a027187e-702f-4471-9851-7c4dd5a1cd03-p0n2k.jpg',
+    burgundy: 'img/eigene/e36b9e4f-47ef-40f8-a6d6-6c63034d12f6-qalft.jpg',
+    grey:     'img/eigene/97e0aa14-5186-4315-a8d1-8e88d0108fa8-p13ar.jpg',
   },
 
   // Seite "Drop 01": wechselnde Bilder ganz oben (bild = Foto, text = Beschriftung darunter)
   heroSlider: [
-    { bild: 'img/street-black-solo', text: 'Black' },
-    { bild: 'img/street-navy-solo',  text: 'Navy' },
-    { bild: 'img/street-kiosk-trio', text: 'Grey' },
+    { bild: 'img/eigene/08d5a59a-b37f-4158-baef-4539a11659b7-p03dd.jpg', text: 'Black' },
+    { bild: 'img/eigene/a027187e-702f-4471-9851-7c4dd5a1cd03-p0n2k.jpg', text: 'Navy' },
+    { bild: 'img/eigene/97e0aa14-5186-4315-a8d1-8e88d0108fa8-p13ar.jpg', text: 'Grey' },
   ],
 
   // Fotos je Farbe. Werden für Startseite, Shop-Karten, Produktseiten und Warenkorb genutzt.
