@@ -95,6 +95,9 @@ const dateShort = berlin({ day: '2-digit', month: '2-digit', year: 'numeric' });
 $$('[data-date-short]').forEach(el => { el.textContent = dateShort; });
 $$('[data-date-long]').forEach(el => { el.textContent = `${dateShort} — ${berlin({ hour: '2-digit', minute: '2-digit' })}`; });
 
+// Muster oben: bei reduzierter Bewegung stillhalten
+if (reduceMotion) $$('[data-drift]').forEach(el => el.parentNode.removeChild(el));
+
 /* ---------- 1. Logo-Animation ---------- */
 const mark = $('[data-mark]');
 const spin = buildClover($('[data-clover]'), true);   // innere Gruppe: dreht sich beim Antippen und Scrollen

@@ -351,3 +351,18 @@ body.has-sheet { overflow: hidden; }
 .notify[hidden] { display: none; }
 @media (max-height: 700px) { .hint { display: none; } }
 .hero .done__mark { display: none; } /* Logo steht schon darüber */
+
+/* ---------- Feines Kleeblatt-Muster oben ---------- */
+.hero { overflow: hidden; isolation: isolate; }
+.hero__inner { position: relative; z-index: 1; }
+.hero__pattern {
+  position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%;
+  fill: none; stroke: var(--text); stroke-width: 5; color: var(--text);
+  opacity: 0; transition: opacity 2s var(--ease) 1.4s;
+  /* zur Mitte (Logo, Text) und nach unten hin unsichtbar */
+  height: 82%;
+  -webkit-mask-image: radial-gradient(ellipse 52% 66% at 50% 50%, transparent 48%, rgba(0,0,0,.5) 75%, #000 100%);
+  mask-image: radial-gradient(ellipse 52% 66% at 50% 50%, transparent 48%, rgba(0,0,0,.5) 75%, #000 100%);
+}
+.is-ready .hero__pattern { opacity: .11; }
+@media (max-width: 640px) { .hero__pattern { -webkit-mask-image: linear-gradient(#000 0 14%, transparent 34%, transparent 80%, rgba(0,0,0,.5) 100%); mask-image: linear-gradient(#000 0 14%, transparent 34%, transparent 80%, rgba(0,0,0,.5) 100%); height: 100%; } }
