@@ -43,6 +43,9 @@ def copy_site(src_dir, dst_dir, replace):
             files.append(ref)
         else:
             files += [f'{ref}-800.webp', f'{ref}-1600.webp']
+    # Platzhalter-Bilder direkt im HTML (werden von bilder.js ersetzt, sollen aber nicht 404 liefern)
+    html = open(os.path.join(src_dir, 'index.html'), encoding='utf-8').read()
+    files += [r for r in set(re.findall(r'(img/[\w./-]+\.(?:webp|jpe?g|png|svg))', html)) if os.path.exists(os.path.join(src_dir, r))]
     for rel in files:
         s = os.path.join(src_dir, rel)
         if not os.path.exists(s):
@@ -114,6 +117,21 @@ def build_intern(out):
             open(f, 'w', encoding='utf-8').write(h)
 
 
+def cache_bust(out):
+    """Hängt an eigene .js/.css-Dateien ?v=<Version>, damit Handys (Safari, Instagram-/Linktree-Browser)
+    nach einer Änderung sofort die neue Version laden statt einer alten aus dem Zwischenspeicher."""
+    v = (os.environ.get('GITHUB_SHA') or str(int(__import__('time').time())))[:10]
+    pat = re.compile(r'((?:src|href)=")((?!https?:|//|data:|#)[^"?#]+\.(?:js|css))(")')
+    for base, _, names in os.walk(out):
+        for n in names:
+            if n.endswith('.html'):
+                p = os.path.join(base, n)
+                t = open(p, encoding='utf-8').read()
+                t2 = pat.sub(lambda m: f'{m.group(1)}{m.group(2)}?v={v}{m.group(3)}', t)
+                if t2 != t:
+                    open(p, 'w', encoding='utf-8').write(t2)
+
+
 def build_pages():
     out = os.path.join(ROOT, '_site')
     if os.path.exists(out):
@@ -150,6 +168,7 @@ def build_pages():
                         t = t.replace('<head>', '<head>\n  <meta name="robots" content="noindex">', 1)
                     t = re.sub(r'\s*<link rel="canonical"[^>]*>', '', t)
                     open(f, 'w', encoding='utf-8').write(t)
+    cache_bust(out)
     seo_files(out)
     open(os.path.join(out, 'CNAME'), 'w').write(DOMAIN + '\n')
     open(os.path.join(out, '.nojekyll'), 'w').write('')
@@ -163,6 +182,7 @@ def build_strato():
         shutil.rmtree(out)
     build_main(out)
     seo_files(out)
+    cache_bust(out)
     if os.path.exists(zp):
         os.remove(zp)
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
