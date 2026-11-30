@@ -67,6 +67,17 @@ def build_main(out):
         open(f, 'w', encoding='utf-8').write(t)
 
 
+def seo_files(out):
+    """robots.txt und sitemap.xml für Google."""
+    open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: https://{DOMAIN}/sitemap.xml\n')
+    open(os.path.join(out, 'sitemap.xml'), 'w').write(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f'  <url><loc>https://{DOMAIN}/</loc></url>\n'
+        f'  <url><loc>https://{DOMAIN}/vorbestellung/</loc></url>\n'
+        '</urlset>\n')
+
+
 def build_pages():
     out = os.path.join(ROOT, '_site')
     if os.path.exists(out):
@@ -82,6 +93,18 @@ def build_pages():
     t = t.replace('<head>', '<head>\n  <meta name="robots" content="noindex">', 1)
     os.makedirs(os.path.join(out, 'uebersicht'), exist_ok=True)
     open(os.path.join(out, 'uebersicht', 'index.html'), 'w', encoding='utf-8').write(t)
+    # Arbeits- und Doppelseiten nicht bei Google anzeigen (nur / und /vorbestellung/ sollen gefunden werden)
+    for d in ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch', 'fivr-shop']:
+        for base, _, names in os.walk(os.path.join(out, d)):
+            for n in names:
+                if n == 'index.html':
+                    f = os.path.join(base, n)
+                    t = open(f, encoding='utf-8').read()
+                    if 'name="robots"' not in t:
+                        t = t.replace('<head>', '<head>\n  <meta name="robots" content="noindex">', 1)
+                    t = re.sub(r'\s*<link rel="canonical"[^>]*>', '', t)
+                    open(f, 'w', encoding='utf-8').write(t)
+    seo_files(out)
     open(os.path.join(out, 'CNAME'), 'w').write(DOMAIN + '\n')
     open(os.path.join(out, '.nojekyll'), 'w').write('')
     print('Fertig:', out)
@@ -93,6 +116,7 @@ def build_strato():
     if os.path.exists(out):
         shutil.rmtree(out)
     build_main(out)
+    seo_files(out)
     if os.path.exists(zp):
         os.remove(zp)
     with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
