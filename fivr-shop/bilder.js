@@ -81,10 +81,10 @@ window.FIVR_BILDER = {
     burgundy: {
       street: 'img/eigene/e36b9e4f-47ef-40f8-a6d6-6c63034d12f6-qalft.jpg', street2: 'img/eigene/664ca41a-51e3-4a81-acb6-0a85ae81211d-qipva.jpg',
       plain: 'img/burgundy-plain',
-      hoodieVorne: 'img/burgundy-hoodie-front', hoodieHinten: 'img/burgundy-hoodie-back',
-      hoseVorne: 'img/burgundy-pants-front',    flatlay: 'img/burgundy-flatlay',
-      studioVorne: 'img/burgundy-studio-front', studioHinten: '', studioFrau: 'img/burgundy-studio-women',
-      beanieKarte: '', beanieGalerie: ['img/burgundy-studio-beanie'],
+      hoodieVorne: 'img/eigene/227cff4b-0017-4685-8309-c6e94f123546-qvhc8.jpg', hoodieHinten: 'img/eigene/c2773e7a-8a40-4379-8732-3c2aa8578d49-qxkbm.jpg',
+      hoseVorne: 'img/eigene/f152aef3-6464-4f18-b7aa-59fea95f03e8-r0ruc.jpg',    flatlay: 'img/eigene/1fd6cbd6-8640-4a59-8d7a-0dc152a76645-r33nd.jpg',
+      studioVorne: '', studioHinten: '', studioFrau: '',
+      beanieKarte: '', beanieGalerie: ['img/eigene/6fa7878e-2f65-4606-bff1-36c7e29e175f-qx3gk.jpg'],
     },
     grey: {
       street: 'img/street-kiosk-trio',      street2: '',
