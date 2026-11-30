@@ -14,17 +14,17 @@ window.FIVR_TEXTE = {
   // Preise in Euro (Komma oder Punkt), z. B. '89' oder '19,99'.
   // Die Ersparnis beim Set („Save …“) wird automatisch ausgerechnet: Hoodie + Hose + Beanie − Set.
   preise: {
-    set:    '89',
-    hoodie: '59',
-    pants:  '39',
+    set:    '89,99',
+    hoodie: '44,99',
+    pants:  '34,99',
     beanie: '19,99',
   },
 
   // Versand in Euro
   versand: {
     kosten:      '4,99',
-    gratisAb:    '150',
-    lieferzeit:  '2–4 working days',
+    gratisAb:    '120',
+    lieferzeit:  '7-14 working days',
   },
 
   // Shop-Seite oben (Intro)
