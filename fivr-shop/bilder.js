@@ -80,51 +80,51 @@ window.FIVR_BILDER = {
     },
     burgundy: {
       street: 'img/eigene/e36b9e4f-47ef-40f8-a6d6-6c63034d12f6-qalft.jpg', street2: 'img/eigene/664ca41a-51e3-4a81-acb6-0a85ae81211d-qipva.jpg',
-      plain: 'img/burgundy-plain',
+      plain: 'img/eigene/8af4bb4a-958b-4fab-a8cb-30bdfc8b7506-r5hn3.jpg',
       hoodieVorne: 'img/eigene/227cff4b-0017-4685-8309-c6e94f123546-qvhc8.jpg', hoodieHinten: 'img/eigene/c2773e7a-8a40-4379-8732-3c2aa8578d49-qxkbm.jpg',
       hoseVorne: 'img/eigene/f152aef3-6464-4f18-b7aa-59fea95f03e8-r0ruc.jpg',    flatlay: 'img/eigene/1fd6cbd6-8640-4a59-8d7a-0dc152a76645-r33nd.jpg',
       studioVorne: '', studioHinten: '', studioFrau: '',
       beanieKarte: '', beanieGalerie: ['img/eigene/6fa7878e-2f65-4606-bff1-36c7e29e175f-qx3gk.jpg'],
     },
     grey: {
-      street: 'img/street-kiosk-trio',      street2: '',
-      plain: 'img/grey-plain',
-      hoodieVorne: 'img/grey-hoodie-front', hoodieHinten: 'img/grey-hoodie-back',
-      hoseVorne: 'img/grey-pants-front',    flatlay: 'img/grey-flatlay',
-      studioVorne: 'img/grey-studio-front', studioHinten: 'img/grey-studio-back', studioFrau: 'img/grey-studio-women',
-      beanieKarte: '', beanieGalerie: [],
+      street: 'img/eigene/97e0aa14-5186-4315-a8d1-8e88d0108fa8-p13ar.jpg',      street2: 'img/eigene/0206ac00-d5dc-4808-a52d-9d1b0453e563-r4gjs.jpg',
+      plain: 'img/eigene/dece086e-64a6-45c5-b4bb-daabc3d0f60e-rahgr.jpg',
+      hoodieVorne: 'img/eigene/9e9c7a14-0072-4571-a504-16422bfe3804-rd11e.jpg', hoodieHinten: 'img/eigene/57852c6b-e5c9-4513-b1ef-330600ce2b6d-rd5fu.jpg',
+      hoseVorne: 'img/eigene/0892912b-94c0-4862-8870-5e9f19b37512-rd92p.jpg',    flatlay: 'img/eigene/bcb8e012-b65b-446f-85a2-91cff10d291d-rjk0t.jpg',
+      studioVorne: '', studioHinten: '', studioFrau: '',
+      beanieKarte: '', beanieGalerie: ['img/eigene/c46edaf5-29ce-478f-8ab5-dce8433cc43f-rk6ec.jpg'],
     },
   },
 
   // Startseite "The Set": Bild mit den Detail-Punkten.
   // Achtung: Die Punkte sind genau auf dieses Foto ausgerichtet.
-  theSet: 'img/black-plain',
+  theSet: 'img/eigene/img-0620-rl0um.jpg',
 
   // Startseite: Lookbook-Vorschau (5 Bilder, das erste ist groß)
   lookbookVorschau: [
-    'img/street-navy-duo',
-    'img/street-black-women',
-    'img/street-kiosk-trio',
-    'img/grey-studio-back',
-    'img/burgundy-studio-beanie',
+    '',
+    '',
+    '',
+    '',
+    '',
   ],
 
   // Lookbook-Seite (beliebig viele; text = kleine Beschriftung beim Drüberfahren)
   lookbook: [
-    { bild: 'img/street-black-solo',      text: 'Black' },
-    { bild: 'img/burgundy-studio-beanie', text: 'Burgundy' },
-    { bild: 'img/street-navy-solo',       text: 'Navy' },
-    { bild: 'img/street-kiosk-trio',      text: 'Black · Grey' },
-    { bild: 'img/street-black-women',     text: 'Black' },
-    { bild: 'img/street-navy-duo',        text: 'Navy' },
-    { bild: 'img/grey-studio-back',       text: 'Grey' },
-    { bild: 'img/burgundy-studio-front',  text: 'Burgundy' },
-    { bild: 'img/navy-studio-women',      text: 'Navy' },
-    { bild: 'img/black-studio-back',      text: 'Black' },
+    { bild: 'img/eigene/img-0499-rn014.jpg', text: 'Black' },
+    { bild: 'img/eigene/img-0500-rna4p.jpg', text: 'Burgundy' },
+    { bild: 'img/eigene/img-7458-rnwx8.jpg', text: 'Navy' },
+    { bild: '', text: 'Black · Grey' },
+    { bild: '', text: 'Black' },
+    { bild: 'img/street-navy-duo', text: 'Navy' },
+    { bild: '', text: 'Grey' },
+    { bild: '', text: 'Burgundy' },
+    { bild: '', text: 'Navy' },
+    { bild: '', text: 'Black' },
   ],
 
   // Story-Seite: Foto neben dem Text
-  story: 'img/street-navy-duo',
+  story: 'img/eigene/img-7458-rnwx8.jpg',
 
   // Dunkle Stimmungs-Hintergründe (werden automatisch stark abgedunkelt)
   hintergrund: {
