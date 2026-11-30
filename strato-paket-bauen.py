@@ -1,21 +1,22 @@
 """
-FIVR. — Upload-Paket für Strato bauen
-======================================
-Erzeugt den Ordner  strato-upload/  und die Datei  FIVR-Strato-Upload.zip.
-Inhalt = genau das, was ins Hauptverzeichnis der Domain auf Strato gehört:
+FIVR. — Website bauen (für GitHub Pages und für Strato)
+=======================================================
+Baut die fertige Website so, wie sie unter fivr-clothing.com erscheinen soll:
 
   /                 -> Coming soon (fivr-teaser, neues Design)
   /vorbestellung/   -> Vorbestellung (fivr-prelaunch), vor dem 12.12. nur mit Passwort
 
-Die Adressen werden dabei automatisch auf die Domain umgestellt.
-Aufruf im Ordner FIVR-Websites:  python strato-paket-bauen.py
+Aufrufe (im Ordner FIVR-Websites):
+  python strato-paket-bauen.py            -> strato-upload/ + FIVR-Strato-Upload.zip (zum Hochladen per SFTP)
+  python strato-paket-bauen.py --pages    -> _site/ für GitHub Pages (macht GitHub automatisch bei jedem Push,
+                                             siehe .github/workflows/pages.yml). Enthält zusätzlich die
+                                             Arbeitsseiten: /uebersicht/, /bearbeiten/, /fivr-shop/ usw.
 """
-import os, re, shutil, zipfile
+import os, re, shutil, sys, zipfile
 
-DOMAIN = 'https://fivr-clothing.com'
+DOMAIN = 'fivr-clothing.com'
 ROOT = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(ROOT, 'strato-upload')
-ZIP = os.path.join(ROOT, 'FIVR-Strato-Upload.zip')
+GH = 'https://matthiasjungmann9-pixel.github.io/fivr-websites'
 
 
 def bilder_refs(bilder_js):
@@ -34,7 +35,7 @@ def copy_site(src_dir, dst_dir, replace):
                 raise SystemExit(f'Nicht gefunden in {src_dir}/{name}: {a}')
             text = text.replace(a, b)
         open(os.path.join(dst_dir, name), 'w', encoding='utf-8').write(text)
-    shutil.copytree(os.path.join(src_dir, 'fonts'), os.path.join(dst_dir, 'fonts'))
+    shutil.copytree(os.path.join(src_dir, 'fonts'), os.path.join(dst_dir, 'fonts'), dirs_exist_ok=True)
     # nur benutzte Bilder (+ Vorschaubild für WhatsApp/Instagram)
     files = ['img/og.jpg']
     for ref in bilder_refs(os.path.join(src_dir, 'bilder.js')):
@@ -51,29 +52,56 @@ def copy_site(src_dir, dst_dir, replace):
         shutil.copy2(s, d)
 
 
-if os.path.exists(OUT):
-    shutil.rmtree(OUT)
+def build_main(out):
+    """Coming soon ins Hauptverzeichnis, Vorbestellung nach /vorbestellung/ (relative Links: klappt überall)."""
+    copy_site(os.path.join(ROOT, 'fivr-teaser'), out, {
+        'app.js': [("const PREORDER_URL = '../fivr-prelaunch/';", "const PREORDER_URL = 'vorbestellung/';")],
+    })
+    copy_site(os.path.join(ROOT, 'fivr-prelaunch'), os.path.join(out, 'vorbestellung'), {
+        'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '../';")],
+    })
+    for f, og in [(os.path.join(out, 'index.html'), f'https://{DOMAIN}/img/og.jpg'),
+                  (os.path.join(out, 'vorbestellung', 'index.html'), f'https://{DOMAIN}/vorbestellung/img/og.jpg')]:
+        t = open(f, encoding='utf-8').read()
+        t = re.sub(re.escape(GH) + r'/fivr-(teaser|prelaunch)/img/og\.jpg', og, t)
+        open(f, 'w', encoding='utf-8').write(t)
 
-GH = 'https://matthiasjungmann9-pixel.github.io/fivr-websites'
-copy_site(os.path.join(ROOT, 'fivr-teaser'), OUT, {
-    'app.js': [("const PREORDER_URL = '../fivr-prelaunch/';", "const PREORDER_URL = '/vorbestellung/';")],
-    'index.html': [(f'{GH}/fivr-teaser/img/og.jpg', f'{DOMAIN}/img/og.jpg')] * 1,
-})
-copy_site(os.path.join(ROOT, 'fivr-prelaunch'), os.path.join(OUT, 'vorbestellung'), {
-    'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '/';")],
-    'index.html': [(f'{GH}/fivr-prelaunch/img/og.jpg', f'{DOMAIN}/vorbestellung/img/og.jpg')],
-})
-# og:image kommt zweimal vor (og + twitter)
-for f in [os.path.join(OUT, 'index.html'), os.path.join(OUT, 'vorbestellung', 'index.html')]:
-    t = open(f, encoding='utf-8').read()
-    t = t.replace(f'{GH}/fivr-teaser/img/og.jpg', f'{DOMAIN}/img/og.jpg').replace(f'{GH}/fivr-prelaunch/img/og.jpg', f'{DOMAIN}/vorbestellung/img/og.jpg')
-    open(f, 'w', encoding='utf-8').write(t)
 
-if os.path.exists(ZIP):
-    os.remove(ZIP)
-with zipfile.ZipFile(ZIP, 'w', zipfile.ZIP_DEFLATED) as z:
-    for base, _, names in os.walk(OUT):
-        for n in names:
-            p = os.path.join(base, n)
-            z.write(p, os.path.relpath(p, OUT))
-print('Fertig:', OUT, 'und', ZIP)
+def build_pages():
+    out = os.path.join(ROOT, '_site')
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    build_main(out)
+    # Arbeitsseiten unverändert dazu (Editor, Shop-Vorschau, einzelne Stufen)
+    for d in ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch', 'fivr-shop']:
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d))
+    # Übersicht aller Links nach /uebersicht/
+    t = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    t = re.sub(r'(href|src|url\()="?(fivr-|bearbeiten)', lambda m: m.group(0).replace(m.group(2), '../' + m.group(2), 1), t)
+    t = t.replace('url("fivr-shop/', 'url("../fivr-shop/')
+    t = t.replace('<head>', '<head>\n  <meta name="robots" content="noindex">', 1)
+    os.makedirs(os.path.join(out, 'uebersicht'), exist_ok=True)
+    open(os.path.join(out, 'uebersicht', 'index.html'), 'w', encoding='utf-8').write(t)
+    open(os.path.join(out, 'CNAME'), 'w').write(DOMAIN + '\n')
+    open(os.path.join(out, '.nojekyll'), 'w').write('')
+    print('Fertig:', out)
+
+
+def build_strato():
+    out = os.path.join(ROOT, 'strato-upload')
+    zp = os.path.join(ROOT, 'FIVR-Strato-Upload.zip')
+    if os.path.exists(out):
+        shutil.rmtree(out)
+    build_main(out)
+    if os.path.exists(zp):
+        os.remove(zp)
+    with zipfile.ZipFile(zp, 'w', zipfile.ZIP_DEFLATED) as z:
+        for base, _, names in os.walk(out):
+            for n in names:
+                p = os.path.join(base, n)
+                z.write(p, os.path.relpath(p, out))
+    print('Fertig:', out, 'und', zp)
+
+
+if __name__ == '__main__':
+    build_pages() if '--pages' in sys.argv else build_strato()

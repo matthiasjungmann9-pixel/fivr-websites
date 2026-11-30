@@ -120,7 +120,18 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 - Rechtstexte: alle `[Platzhalter]` ausfüllen. Teaser und Vorbestellung: jeweils in `index.html` (Impressum, Datenschutz). Shop: im `LEGAL`-Objekt in `app.js`.
 - Rechtstexte sind Muster. Vor dem Livegang rechtlich prüfen lassen.
 
-## Strato: fertiges Upload-Paket
+## Veröffentlichung über GitHub Pages + Domain fivr-clothing.com
+
+Die Website liegt auf GitHub Pages, die Domain bei Strato zeigt per DNS dorthin. Jede Änderung auf `main` (auch aus dem Bearbeitungsmodus) ist nach 1–2 Minuten auf fivr-clothing.com live:
+- https://fivr-clothing.com/ = Coming soon
+- https://fivr-clothing.com/vorbestellung/ = Vorbestellung
+- https://fivr-clothing.com/uebersicht/ = alle Links (Shop, Editor, altes Design)
+
+Einmalige Einrichtung:
+1. GitHub → Repository → **Settings → Pages**: Source **„GitHub Actions“**, Custom domain **fivr-clothing.com**, später „Enforce HTTPS“ anhaken.
+2. Strato → **Domains → Domainverwaltung → ⚙️ bei fivr-clothing.com → DNS**: A-Record „Eigene IP-Adresse“ **185.199.108.153**. Für www (Subdomain) CNAME **matthiasjungmann9-pixel.github.io**. MX-Record (E-Mail) **nicht** ändern.
+
+## Strato: Upload-Paket (nur für klassisches Hosting mit SFTP)
 
 Im Ordner `FIVR-Websites` ausführen: `python strato-paket-bauen.py`. Das erzeugt `strato-upload/` und `FIVR-Strato-Upload.zip`:
 - Hauptverzeichnis = Coming soon (neues Design)

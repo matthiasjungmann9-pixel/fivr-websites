@@ -8,7 +8,8 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`.
 - **Marke:** FIVR. – Streetwear, Five Leaf Clover, Claim „SEDUCTIVE SUCCESS“.
 - **Produkt Drop 01:** Heavyweight Tracksuit (380 gsm) in Black, Navy, Burgundy, Grey.
   Set 89 €, Zip Hoodie 59 €, Wide-Leg Pants 39 €, Beanie 19,99 € (gratis zu jedem Set, in der Farbe des Sets).
-- **Domain:** fivr-clothing.com (Hosting bei STRATO), E-Mail support@fivr-clothing.com.
+- **Domain:** fivr-clothing.com (Domain + E-Mail bei STRATO, Paket „SmartWebsite Basic“ = Baukasten, **kein SFTP**).
+  Die Website selbst liegt auf **GitHub Pages** (Domain zeigt per DNS auf GitHub). E-Mail support@fivr-clothing.com.
 - **Der Nutzer** schreibt Deutsch, arbeitet oft vom iPad und möchte **einfache, klare Erklärungen ohne Fachchinesisch**.
   Antworten auf Deutsch, kurz, mit konkreten Schritten.
 
@@ -54,7 +55,7 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 ## Rechtliches
 
 - Impressum/Datenschutz sind ausgefüllt (Amir Sultani, Professor-Rippel-Straße 59, 55765 Birkenfeld,
-  support@fivr-clothing.com, +49 1556 2121502, Hoster STRATO AG). Bei Änderungen **alle Seiten** anpassen:
+  support@fivr-clothing.com, +49 1556 2121502, Hoster GitHub Pages, Domain/E-Mail STRATO AG). Bei Änderungen **alle Seiten** anpassen:
   `fivr-teaser/index.html`, `fivr-teaser/alt/index.html`, `fivr-prelaunch/index.html`, `LEGAL` in `fivr-shop/app.js`.
 - Noch offen: E-Mail-Dienst im Datenschutz (`[Dienstleister …]`, Empfehlung Brevo mit Double-Opt-in), USt-Status,
   Shop-Rechtstexte (AGB, Widerruf, Versand) vor dem Shop-Start professionell erstellen lassen.
@@ -64,11 +65,12 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 ## Arbeitsablauf
 
 - Änderungen **committen und auf `main` pushen**. GitHub Pages veröffentlicht `main` automatisch (1–2 Minuten):
-  https://matthiasjungmann9-pixel.github.io/fivr-websites/
+  https://fivr-clothing.com/ (Übersicht: /uebersicht/)
 - Vor dem Arbeiten `git pull` (der Bild-Editor schreibt direkt auf `main`).
-- Nach Änderungen an Coming soon oder Vorbestellung **`python strato-paket-bauen.py`** ausführen und dem Nutzer die neue
-  `FIVR-Strato-Upload.zip` schicken (Coming soon im Hauptverzeichnis, Vorbestellung unter `/vorbestellung/`).
-  GitHub-Änderungen landen **nicht** automatisch auf Strato.
-- Exporte (`strato-upload/`, `*.zip`, `produktbilder-fuer-gemini/`) gehören nicht ins Repository (stehen in `.gitignore`).
+- **Veröffentlichung ist automatisch:** Bei jedem Push auf `main` baut `.github/workflows/pages.yml` mit
+  `python strato-paket-bauen.py --pages` die Website und stellt sie auf GitHub Pages / fivr-clothing.com:
+  `/` = Coming soon, `/vorbestellung/` = Vorbestellung, `/uebersicht/` = Linkübersicht, dazu `/bearbeiten/`, `/fivr-shop/` usw.
+  Kein Hochladen nötig. (`python strato-paket-bauen.py` ohne `--pages` baut weiterhin ein ZIP für klassisches Hosting.)
+- Exporte (`_site/`, `strato-upload/`, `*.zip`, `produktbilder-fuer-gemini/`) gehören nicht ins Repository (stehen in `.gitignore`).
 - Vor dem Abschluss im Browser testen (Playwright ist vorhanden) und Screenshots ansehen, nicht nur den Code prüfen.
 - Wenn Dateinamen, Konstanten oder Abläufe sich ändern: `ANLEITUNG.md` und diese Datei mit anpassen.
