@@ -71,11 +71,11 @@ window.FIVR_BILDER = {
       beanieKarte: 'img/eigene/a0737f9c-2c5c-4b5d-9291-7e58e5be4658-qext1.jpg', beanieGalerie: [],
     },
     navy: {
-      street: 'img/street-navy-solo',       street2: 'img/street-navy-duo',
-      plain: 'img/navy-plain',
-      hoodieVorne: 'img/navy-hoodie-front', hoodieHinten: 'img/navy-hoodie-back',
-      hoseVorne: 'img/navy-pants-front',    flatlay: 'img/navy-flatlay',
-      studioVorne: 'img/navy-studio-front', studioHinten: 'img/navy-studio-back', studioFrau: 'img/navy-studio-women',
+      street: 'img/eigene/a027187e-702f-4471-9851-7c4dd5a1cd03-p0n2k.jpg',       street2: 'img/eigene/b9bd6440-7d06-4d07-9ce7-0929acb260fe-p19qd.jpg',
+      plain: 'img/eigene/img-0620-qgn0n.jpg',
+      hoodieVorne: 'img/eigene/6f5342ce-7029-4a99-aa54-41891fe265d7-qgr0w.jpg', hoodieHinten: 'img/eigene/dc87caee-6d92-42e2-9e43-52a72be39657-qgua4.jpg',
+      hoseVorne: 'img/eigene/f36e6b54-951c-4b72-aace-6ae179b218b3-qgxq6.jpg',    flatlay: 'img/eigene/d5bfeaf8-cb08-405d-80ca-c47c6d245bd0-qh1o6.jpg',
+      studioVorne: '', studioHinten: 'img/navy-studio-back', studioFrau: '',
       beanieKarte: '', beanieGalerie: [],
     },
     burgundy: {
