@@ -54,6 +54,6 @@ window.FIVR_TEXTE = {
   },
 
   footer: {
-    spruch: 'Start that clothing brand. Life is short.',
+    spruch: 'Live for the SUCCESS. Life is short.',
   },
 };
