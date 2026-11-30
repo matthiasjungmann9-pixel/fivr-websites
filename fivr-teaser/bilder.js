@@ -22,11 +22,11 @@ window.FIVR_BILDER = {
 
   // "Sneak peek": diese Bilder fliegen beim Runterscrollen ein (text = Beschriftung)
   vorschau: [
-    { bild: 'img/street-black-solo',  text: 'Black' },
-    { bild: 'img/street-navy-solo',   text: 'Navy' },
+    { bild: 'img/eigene/08d5a59a-b37f-4158-baef-4539a11659b7-p03dd.jpg', text: 'Black' },
+    { bild: 'img/street-navy-solo', text: 'Navy' },
     { bild: 'img/street-black-women', text: 'Black' },
-    { bild: 'img/street-kiosk-trio',  text: 'Grey' },
-    { bild: 'img/street-navy-duo',    text: 'Navy' },
+    { bild: 'img/street-kiosk-trio', text: 'Grey' },
+    { bild: 'img/street-navy-duo', text: 'Navy' },
   ],
 
   // Das letzte Bild ist "geheim": stark verschwommen mit "Locked – Revealed 12.12."
