@@ -25,6 +25,7 @@ const SITES = {
     name: 'Coming soon', url: '../fivr-teaser/', leer: true,
     sections: {
       hintergrund: ['Hintergrund oben', 'Diese Fotos wechseln sich hinter „Coming soon“ langsam ab und werden stark abgedunkelt.'],
+      farben: ['Pick your fit: Foto je Farbe', 'Wechselt mit der gewählten Farbe bei der Farb- und Größenwahl. Am besten helle Produktfotos.'],
       vorschau: ['Sneak peek', 'Die Vorschau-Bilder unter dem Countdown. Das Textfeld ist die Beschriftung (z. B. die Farbe).'],
       geheim: ['Geheimes Bild', 'Wird stark verschwommen gezeigt, mit „Locked – Revealed 12.12.“'],
       footer: ['Footer', 'Ganz unten hinter „FIVR.“, stark abgedunkelt.'],
@@ -42,8 +43,9 @@ const SITES = {
   'fivr-shop': {
     name: 'Shop', url: '../fivr-shop/', leer: true,
     sections: {
-      menue: ['Startmenü', 'Hintergrund und die Vorschaubilder, die am Desktop beim Drüberfahren über einen Menüpunkt erscheinen.'],
-      shopKonfigurator: ['Shop oben: Model je Farbe', 'Wechselt mit der Farbwahl. Am besten 4 Fotos mit gleichem Hintergrund und gleicher Pose.'],
+      menue: ['Startmenü', 'Hintergrund und die Vorschaubilder, die am Desktop beim Drüberfahren über einen Menüpunkt erscheinen. „Drop 01“ ist nicht mehr im Menü, das Bild dort wird nicht gezeigt.'],
+      shopIntro: ['Shop: Intro oben', 'Großes Foto ganz oben auf der Shop-Seite, hinter „Heavyweight Tracksuit“. Darunter kommen die Produkte.'],
+      shopKonfigurator: ['Shop: Model je Farbe', 'Wechselt mit der Farbwahl. Am besten 4 Fotos mit gleichem Hintergrund und gleicher Pose.'],
       heroSlider: ['Drop 01: Slider oben', 'Wechselnde Bilder ganz oben auf der Seite „Drop 01“. Text = Beschriftung.'],
       farben: ['Fotos je Farbe', 'Für Shop-Karten, Produktseiten und Warenkorb.'],
       theSet: ['The Set (Startseite)', 'Achtung: Die Detail-Punkte sind genau auf das Foto „black-plain“ ausgerichtet. Bei einem anderen Foto sitzen sie nicht mehr richtig.'],

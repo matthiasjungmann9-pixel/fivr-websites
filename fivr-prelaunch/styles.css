@@ -177,7 +177,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .intro__clover g:nth-child(2) path { animation-delay: .05s, .62s; }
 .intro__clover g:nth-child(3) path { animation-delay: .1s, .64s; }
 .intro__clover g:nth-child(4) path { animation-delay: .15s, .66s; }
-.intro__clover g:nth-child(5) path { animation-name: draw, fillGold; animation-delay: .2s, .7s; stroke: var(--gold); }
+.intro__clover g:nth-child(5) path { animation-delay: .2s, .68s; }
 .intro__word {
   font: 400 34px/1 var(--f-display); letter-spacing: .04em;
   opacity: 0; transform: translateY(8px);
@@ -412,7 +412,7 @@ body.is-ready .hero__title .line:nth-child(2) > span { transition-delay: .1s; }
 .success__clover g:nth-child(2) path { animation-delay: .1s; }
 .success__clover g:nth-child(3) path { animation-delay: .2s; }
 .success__clover g:nth-child(4) path { animation-delay: .3s; }
-.success__clover g:nth-child(5) path { animation-delay: .55s; fill: var(--gold); }
+.success__clover g:nth-child(5) path { animation-delay: .4s; }
 @keyframes pop { 0% { transform: scale(0) rotate(-20deg); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
 .success__sub { font: 500 12px/1.4 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: var(--gold); }
 .success__share { color: var(--muted); max-width: 40ch; }

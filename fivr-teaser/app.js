@@ -25,6 +25,24 @@ const FORM_ENDPOINT = '';
 // 'json' = Formspree & die meisten APIs | 'form' = klassischer Formular-POST
 const FORM_MODE = 'json';
 
+// Preis des Tracksuit Sets in Cent (8900 = 89 €). Wird bei der Farb- und Größenwahl angezeigt.
+const PREIS_SET = 8900;
+
+// Farben (Name + Farbpunkt). Die Fotos je Farbe stehen in bilder.js unter "farben".
+const FARBEN = {
+  black: { name: 'Black', hex: '#111111' },
+  navy: { name: 'Navy', hex: '#1d2740' },
+  burgundy: { name: 'Burgundy', hex: '#6b1d2a' },
+  grey: { name: 'Grey', hex: '#bdbdbd' },
+};
+
+// Größentabellen Tracksuit Set (flach gemessen, in cm)
+const GROESSEN = ['XS', 'S', 'M', 'L', 'XL'];
+const SIZE_CHART = {
+  hoodie: { name: 'Zip Hoodie', rows: [['Chest width', 51, 55, 58, 61, 64], ['Length', 61, 65, 67, 69, 71], ['Sleeve', 53, 56, 58, 60, 62], ['Shoulder', 57, 61, 63, 65, 67], ['Hem', 40, 44, 46, 48, 50]] },
+  pants: { name: 'Wide-Leg Pants', rows: [['Waist (half)', 33, 37, 39.5, 42, 44.5], ['Outseam', 99, 104, 106, 108, 110], ['Inseam', 70, 74, 75.5, 77, 78.5], ['Thigh', 32, 35, 36.5, 38, 39.5], ['Leg opening', 22, 24, 25, 26, 27]] },
+};
+
 // Social-Links
 const SOCIAL = {
   instagram: 'https://instagram.com/fivr.clothing',
@@ -33,7 +51,7 @@ const SOCIAL = {
 
 /* ========================================================================= */
 
-const LEAF = 'M0 0C-4-6-21-20-21-36C-21-47-14-54-6.5-54C-3-54-.5-51.5 0-48C.5-51.5 3-54 6.5-54C14-54 21-47 21-36C21-20 4-6 0 0Z';
+const LEAF = 'M0.8 -1.9C1.3 -2.2 1.8 -3.3 2.4 -4C2.9 -4.8 3.4 -5.5 3.9 -6.2C4.3 -6.9 4.8 -7.6 5.1 -8.4C5.3 -9.2 5.1 -10.2 5.3 -11.1C5.5 -11.9 6 -12.7 6.3 -13.4C6.7 -14.2 7 -15 7.4 -15.8C7.8 -16.6 8.1 -17.4 8.5 -18.1C8.9 -18.9 9.4 -19.6 9.9 -20.3C10.4 -21 10.9 -21.8 11.5 -22.4C12.1 -23.1 12.8 -23.8 13.4 -24.5C14 -25.1 14.6 -25.8 15.2 -26.5C15.8 -27.2 16.4 -27.9 17 -28.5C17.6 -29.2 18.1 -29.9 18.6 -30.6C19.2 -31.4 19.6 -32.1 20.1 -32.9C20.5 -33.6 20.9 -34.4 21.3 -35.1C21.6 -35.9 21.9 -36.7 22.2 -37.5C22.5 -38.4 22.7 -39.2 22.9 -40.1C23 -40.9 23.1 -41.9 23.1 -42.7C23.1 -43.6 23 -44.6 22.8 -45.4C22.6 -46.3 22.3 -47.1 21.9 -47.8C21.5 -48.6 21 -49.3 20.4 -50C19.8 -50.7 19.2 -51.4 18.5 -52C17.8 -52.6 17.1 -53 16.3 -53.4C15.5 -53.7 14.6 -53.8 13.7 -53.9C12.8 -54 11.9 -54 11 -53.9C10.1 -53.9 9.2 -53.8 8.4 -53.5C7.5 -53.3 6.8 -52.9 6 -52.5C5.2 -52.2 4.4 -51.8 3.6 -51.5C2.9 -51.1 2.2 -50.4 1.4 -50.2C0.6 -50 -0.4 -49.9 -1.2 -50.1C-2 -50.3 -2.7 -50.9 -3.5 -51.3C-4.3 -51.7 -5 -52.1 -5.8 -52.5C-6.6 -52.8 -7.4 -53.2 -8.2 -53.5C-9 -53.7 -9.9 -53.8 -10.8 -53.9C-11.7 -54 -12.7 -54.1 -13.6 -54C-14.4 -53.9 -15.3 -53.7 -16.1 -53.4C-16.9 -53.1 -17.7 -52.7 -18.4 -52.2C-19.1 -51.6 -19.7 -50.9 -20.3 -50.2C-20.9 -49.5 -21.5 -48.8 -21.9 -48.1C-22.3 -47.3 -22.7 -46.5 -22.9 -45.7C-23.1 -44.8 -23.2 -43.9 -23.2 -43C-23.2 -42.1 -23.1 -41.2 -23 -40.3C-22.8 -39.4 -22.7 -38.6 -22.4 -37.8C-22.2 -36.9 -21.8 -36.2 -21.4 -35.4C-21.1 -34.6 -20.7 -33.8 -20.3 -33.1C-19.8 -32.3 -19.4 -31.6 -18.9 -30.8C-18.4 -30.1 -17.8 -29.4 -17.3 -28.7C-16.7 -28 -16 -27.4 -15.4 -26.7C-14.8 -26 -14.3 -25.3 -13.6 -24.7C-13 -24 -12.3 -23.3 -11.7 -22.7C-11.1 -22 -10.6 -21.3 -10.1 -20.5C-9.6 -19.8 -9.1 -19.1 -8.7 -18.3C-8.3 -17.6 -8 -16.8 -7.6 -16C-7.2 -15.2 -6.8 -14.5 -6.5 -13.7C-6.1 -12.9 -5.7 -12.1 -5.5 -11.3C-5.2 -10.5 -5.3 -9.5 -5.1 -8.7C-4.9 -7.9 -4.5 -7.2 -4 -6.4C-3.6 -5.7 -3 -5 -2.5 -4.3C-2 -3.6 -1.5 -2.5 -0.9 -2.1C-0.4 -1.8 0.2 -1.6 0.8 -1.9Z';
 const SVGNS = 'http://www.w3.org/2000/svg';
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = (s, el = document) => el.querySelector(s);
@@ -249,16 +267,61 @@ document.addEventListener('click', (e) => {
   });
 })();
 
-/* ---------- E-Mail-Erinnerung ---------- */
+/* ---------- Größentabelle ---------- */
+(function sizeGuide() {
+  const root = $('[data-size-guide]');
+  if (!root) return;
+  const fmt = v => String(v).replace('.', ',');
+  const keys = Object.keys(SIZE_CHART);
+  root.innerHTML = `
+    <div class="sg-tabs" role="tablist" aria-label="Garment">${keys.map((k, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="sg-${k}">${SIZE_CHART[k].name}</button>`).join('')}</div>
+    ${keys.map((k, i) => `<div id="sg-${k}" role="tabpanel"${i ? ' hidden' : ''}><div class="sg-table-wrap"><table class="sg-table">
+      <thead><tr><th scope="col">cm</th>${GROESSEN.map(g => `<th scope="col">${g}</th>`).join('')}</tr></thead>
+      <tbody>${SIZE_CHART[k].rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map(v => `<td>${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div></div>`).join('')}
+    <p class="sg-note">Measured flat, in cm. Boxy, cropped hoodie and baggy wide-leg pants: true to size gives the intended fit.</p>
+    <p class="sg-note">Model (m) is 183 cm / 74 kg and wears M. Model (f) is 168 cm / 56 kg and wears S.</p>`;
+  const tabs = $$('[role="tab"]', root);
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', String(x === t)); $('#' + x.getAttribute('aria-controls'), root).hidden = x !== t; });
+  }));
+})();
+
+/* ---------- Farbe + Größe wählen, E-Mail-Erinnerung ---------- */
 (function remind() {
   const form = $('[data-remind]');
   if (!form) return;
   const err = $('#remind-err');
-  const clear = () => { form.classList.remove('has-error', 'has-consent-error'); err.textContent = ''; };
-  form.email.addEventListener('input', clear);
-  form.consent.addEventListener('change', clear);
+  const money = (c) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: c % 100 ? 2 : 0 }).format(c / 100);
+  $$('[data-price]').forEach(el => { el.textContent = money(PREIS_SET); });
 
-  const showSuccess = () => {
+  // Farbpunkte + Fotos je Farbe
+  const fotos = BILDER.farben || {};
+  const keys = Object.keys(FARBEN);
+  $('[data-swatches]').innerHTML = keys.map((k, i) =>
+    `<label class="swatch" style="--sw:${FARBEN[k].hex}"><input type="radio" name="colorway" value="${k}"${i === 0 ? ' checked' : ''}><span class="swatch__dot"></span><span class="swatch__name">${FARBEN[k].name}</span></label>`).join('');
+  const media = $('[data-preview]');
+  keys.forEach((k, i) => {
+    const img = makeImg(fotos[k], '(min-width: 960px) 44vw, 100vw', `FIVR. tracksuit set in ${FARBEN[k].name}, hoodie and pants`, i === 0);
+    if (!img) return;
+    img.dataset.color = k;
+    if (i === 0) img.classList.add('is-active');
+    media.insertBefore(img, media.firstChild);
+  });
+  const setColor = (k) => {
+    $$('img', media).forEach(img => img.classList.toggle('is-active', img.dataset.color === k));
+    $$('[data-color-name], [data-color-label], [data-gift-color]').forEach(el => { el.textContent = FARBEN[k].name; });
+  };
+  const sizeField = $('[data-size-field]');
+  const clear = () => { form.classList.remove('has-error', 'has-consent-error'); sizeField.classList.remove('has-error'); err.textContent = ''; };
+  form.addEventListener('change', (e) => {
+    if (e.target.name === 'colorway') setColor(e.target.value);
+    clear();
+  });
+  form.email.addEventListener('input', clear);
+
+  const showSuccess = (data) => {
+    if (data) $('[data-summary]').textContent = `Tracksuit Set · ${FARBEN[data.colorway].name} · ${data.size}`;
     form.hidden = true;
     const s = $('[data-success]');
     s.hidden = false;
@@ -269,15 +332,23 @@ document.addEventListener('click', (e) => {
     e.preventDefault();
     clear();
     const email = form.email.value.trim();
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
-      form.classList.add('has-error'); err.textContent = 'Enter a valid email address.'; form.email.focus(); return;
-    }
-    if (!form.consent.checked) {
-      form.classList.add('has-consent-error'); err.textContent = 'Bitte bestätige die Einwilligung (Häkchen setzen).'; return;
-    }
+    const size = (form.querySelector('input[name="size"]:checked') || {}).value || '';
+    if (!size) { sizeField.classList.add('has-error'); err.textContent = 'Pick your size.'; sizeField.scrollIntoView({ block: 'center', behavior: reduceMotion ? 'auto' : 'smooth' }); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { form.classList.add('has-error'); err.textContent = 'Enter a valid email address.'; form.email.focus(); return; }
+    if (!form.consent.checked) { form.classList.add('has-consent-error'); err.textContent = 'Bitte bestätige die Erinnerung per E-Mail (Häkchen setzen).'; return; }
     if (form._gotcha.value) { showSuccess(); return; } // Bot
 
-    const data = { email, source: 'teaser', consent: true, timestamp: new Date().toISOString() };
+    const data = {
+      email,
+      product: 'Tracksuit Set',
+      colorway: form.colorway.value,
+      size,
+      account: form.account.checked,       // möchte ein Kundenkonto (Einladung zum Shop-Start)
+      marketing: form.marketing.checked,   // E-Mails zu neuen Drops und Angeboten erlaubt
+      consent: true,
+      source: 'teaser',
+      timestamp: new Date().toISOString(),
+    };
     const btn = $('[data-submit]');
     btn.disabled = true;
     btn.classList.add('is-sending');
@@ -297,7 +368,7 @@ document.addEventListener('click', (e) => {
         const res = await fetch(FORM_ENDPOINT, { method: 'POST', headers, body });
         if (!res.ok) throw new Error('HTTP ' + res.status);
       }
-      showSuccess();
+      showSuccess(data);
     } catch (er) {
       console.warn('[FIVR.] Senden fehlgeschlagen:', er);
       err.textContent = 'Something went wrong. Check your connection and try again.';

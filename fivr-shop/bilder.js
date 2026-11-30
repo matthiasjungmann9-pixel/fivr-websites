@@ -34,6 +34,9 @@ window.FIVR_BILDER = {
     },
   },
 
+  // Shop: kleines Intro ganz oben (großes Foto hinter "Heavyweight Tracksuit"), darunter kommen die Produkte
+  shopIntro: 'img/street-black-solo',
+
   // Shop oben: Model im Tracksuit, Bild wechselt mit der gewählten Farbe
   // (am besten 4 Fotos mit gleichem Hintergrund und gleicher Pose)
   shopKonfigurator: {

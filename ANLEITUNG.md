@@ -2,7 +2,7 @@
 
 Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): ein paar Bilder, Kleeblatt-Animation, Countdown bis 12.12.2026 18:00, E-Mail-Erinnerung. Man kommt noch nicht in die Seite.
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): Countdown bis 12.12.2026 18:00, ein paar Bilder, Kleeblatt-Animation. Unter „Pick your fit“ wählt man Farbe und Größe des Tracksuit Sets (mit Preis und Gratis-Beanie-Hinweis), gibt die E-Mail an und kann optional ein Kundenkonto und E-Mails zu Drops/Angeboten wählen. Kein Kauf, kein Passwort.
 2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Countdown bis zur Shop-Eröffnung.
 3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
 
@@ -83,7 +83,8 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 | `PREORDER_URL` | Wohin es nach Ablauf geht. GitHub Pages: `'../fivr-prelaunch/'`, auf Strato die Domain. |
 | `PASSWORT` | Passwort für „Enter with password“ (führt vorab zur Vorbestellung). Einfacher Schutz, steht lesbar im Code. |
 | `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
-| `FORM_ENDPOINT` | Formspree-URL für die E-Mail-Erinnerung. Leer = Demo-Modus. |
+| `FORM_ENDPOINT` | Formspree-URL für die Anmeldungen (E-Mail, Farbe, Größe, Konto ja/nein, Angebote ja/nein). Leer = Demo-Modus. |
+| `PREIS_SET` | Preis, der bei der Auswahl steht (in Cent, 8900 = 89 €). |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 
 Bilder: `fivr-teaser/bilder.js` (Hintergrund, Sneak-Peek-Bilder, das verschwommene „geheime“ Bild).
@@ -95,7 +96,7 @@ Bilder: `fivr-teaser/bilder.js` (Hintergrund, Sneak-Peek-Bilder, das verschwomme
 | `TEASER_URL` | Adresse der Coming-soon-Seite. |
 | `DROP_DATE` | Countdown bis zur Shop-Eröffnung. Steht auf `2027-01-05T18:00:00+01:00`. |
 | `SHOP_URL` | Wohin „Enter the shop“ nach Ablauf führt. Danach ist das Vorbestell-Formular zu. |
-| `PREISE_ZEIGEN` | `false` = keine Preise auf der Seite, `true` = „Launch Price 89 €“ wird gezeigt. |
+| `PREISE_ZEIGEN` | `true` = „Launch Price 89 €“ wird gezeigt (Standard), `false` = keine Preise. |
 | `FORM_ENDPOINT` | Formspree-URL für die Vorbestellungen (Name, E-Mail, Teil, Farbe, Größe). Leer = Demo-Modus. |
 | `FORM_MODE` | `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
 | `SOCIAL` | Instagram- und TikTok-Links. |
@@ -105,6 +106,7 @@ Bilder: `fivr-teaser/bilder.js` (Hintergrund, Sneak-Peek-Bilder, das verschwomme
 | Konstante | Wofür |
 |---|---|
 | `PRICES`, `SET_SAVING` | Preise in Cent (8900 = 89 €). |
+| `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größentabellen je Kleidungsstück und welches Produkt welche Tabelle zeigt. Neues Produkt = neue Tabelle + Zeile. |
 | `SHIPPING_COST`, `FREE_SHIPPING_FROM`, `RETURN_DAYS` | 4,99 €, gratis ab 150 €, 14 Tage. |
 | `DELIVERY_TIME` | Lieferzeit, steht auf Platzhalter „2–4 working days“. |
 | `SOCIAL` | Instagram- und TikTok-Links. |

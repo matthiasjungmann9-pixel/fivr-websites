@@ -54,7 +54,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = (s) => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const wait = (ms) => new Promise(r => setTimeout(r, ms));
-const LEAF = 'M0 0C-4-6-21-20-21-36C-21-47-14-54-6.5-54C-3-54-.5-51.5 0-48C.5-51.5 3-54 6.5-54C14-54 21-47 21-36C21-20 4-6 0 0Z';
+const LEAF = 'M0.8 -1.9C1.3 -2.2 1.8 -3.3 2.4 -4C2.9 -4.8 3.4 -5.5 3.9 -6.2C4.3 -6.9 4.8 -7.6 5.1 -8.4C5.3 -9.2 5.1 -10.2 5.3 -11.1C5.5 -11.9 6 -12.7 6.3 -13.4C6.7 -14.2 7 -15 7.4 -15.8C7.8 -16.6 8.1 -17.4 8.5 -18.1C8.9 -18.9 9.4 -19.6 9.9 -20.3C10.4 -21 10.9 -21.8 11.5 -22.4C12.1 -23.1 12.8 -23.8 13.4 -24.5C14 -25.1 14.6 -25.8 15.2 -26.5C15.8 -27.2 16.4 -27.9 17 -28.5C17.6 -29.2 18.1 -29.9 18.6 -30.6C19.2 -31.4 19.6 -32.1 20.1 -32.9C20.5 -33.6 20.9 -34.4 21.3 -35.1C21.6 -35.9 21.9 -36.7 22.2 -37.5C22.5 -38.4 22.7 -39.2 22.9 -40.1C23 -40.9 23.1 -41.9 23.1 -42.7C23.1 -43.6 23 -44.6 22.8 -45.4C22.6 -46.3 22.3 -47.1 21.9 -47.8C21.5 -48.6 21 -49.3 20.4 -50C19.8 -50.7 19.2 -51.4 18.5 -52C17.8 -52.6 17.1 -53 16.3 -53.4C15.5 -53.7 14.6 -53.8 13.7 -53.9C12.8 -54 11.9 -54 11 -53.9C10.1 -53.9 9.2 -53.8 8.4 -53.5C7.5 -53.3 6.8 -52.9 6 -52.5C5.2 -52.2 4.4 -51.8 3.6 -51.5C2.9 -51.1 2.2 -50.4 1.4 -50.2C0.6 -50 -0.4 -49.9 -1.2 -50.1C-2 -50.3 -2.7 -50.9 -3.5 -51.3C-4.3 -51.7 -5 -52.1 -5.8 -52.5C-6.6 -52.8 -7.4 -53.2 -8.2 -53.5C-9 -53.7 -9.9 -53.8 -10.8 -53.9C-11.7 -54 -12.7 -54.1 -13.6 -54C-14.4 -53.9 -15.3 -53.7 -16.1 -53.4C-16.9 -53.1 -17.7 -52.7 -18.4 -52.2C-19.1 -51.6 -19.7 -50.9 -20.3 -50.2C-20.9 -49.5 -21.5 -48.8 -21.9 -48.1C-22.3 -47.3 -22.7 -46.5 -22.9 -45.7C-23.1 -44.8 -23.2 -43.9 -23.2 -43C-23.2 -42.1 -23.1 -41.2 -23 -40.3C-22.8 -39.4 -22.7 -38.6 -22.4 -37.8C-22.2 -36.9 -21.8 -36.2 -21.4 -35.4C-21.1 -34.6 -20.7 -33.8 -20.3 -33.1C-19.8 -32.3 -19.4 -31.6 -18.9 -30.8C-18.4 -30.1 -17.8 -29.4 -17.3 -28.7C-16.7 -28 -16 -27.4 -15.4 -26.7C-14.8 -26 -14.3 -25.3 -13.6 -24.7C-13 -24 -12.3 -23.3 -11.7 -22.7C-11.1 -22 -10.6 -21.3 -10.1 -20.5C-9.6 -19.8 -9.1 -19.1 -8.7 -18.3C-8.3 -17.6 -8 -16.8 -7.6 -16C-7.2 -15.2 -6.8 -14.5 -6.5 -13.7C-6.1 -12.9 -5.7 -12.1 -5.5 -11.3C-5.2 -10.5 -5.3 -9.5 -5.1 -8.7C-4.9 -7.9 -4.5 -7.2 -4 -6.4C-3.6 -5.7 -3 -5 -2.5 -4.3C-2 -3.6 -1.5 -2.5 -0.9 -2.1C-0.4 -1.8 0.2 -1.6 0.8 -1.9Z';
 
 /** Geldbetrag in Cent -> "89 €" / "19,99 €" */
 function money(cents, { forceDecimals = false } = {}) {
@@ -226,10 +226,16 @@ function beanieArt(color, cls = '') {
 }
 
 /* ---------- Größen ---------- */
+// Größentabellen: jede Tabelle gehört zu genau einem Kleidungsstück (Maße flach gemessen, in cm).
+// Neues Produkt mit eigenen Maßen = neue Tabelle hier + Eintrag in PRODUCT_SIZE_GUIDES.
 const SIZE_CHART = {
-  hoodie: [['Chest width', 51, 55, 58, 61, 64], ['Length', 61, 65, 67, 69, 71], ['Sleeve', 53, 56, 58, 60, 62], ['Shoulder', 57, 61, 63, 65, 67], ['Hem', 40, 44, 46, 48, 50]],
-  pants: [['Waist (half)', 33, 37, 39.5, 42, 44.5], ['Outseam', 99, 104, 106, 108, 110], ['Inseam', 70, 74, 75.5, 77, 78.5], ['Thigh', 32, 35, 36.5, 38, 39.5], ['Leg opening', 22, 24, 25, 26, 27]],
+  hoodie: { name: 'Zip Hoodie', fit: 'Boxy, cropped fit.',
+    rows: [['Chest width', 51, 55, 58, 61, 64], ['Length', 61, 65, 67, 69, 71], ['Sleeve', 53, 56, 58, 60, 62], ['Shoulder', 57, 61, 63, 65, 67], ['Hem', 40, 44, 46, 48, 50]] },
+  pants: { name: 'Wide-Leg Pants', fit: 'Baggy wide leg.',
+    rows: [['Waist (half)', 33, 37, 39.5, 42, 44.5], ['Outseam', 99, 104, 106, 108, 110], ['Inseam', 70, 74, 75.5, 77, 78.5], ['Thigh', 32, 35, 36.5, 38, 39.5], ['Leg opening', 22, 24, 25, 26, 27]] },
 };
+// Welche Tabellen auf welchem Produkt gezeigt werden (Produkt-Typ -> Tabellen). Beanie = One size, keine Tabelle.
+const PRODUCT_SIZE_GUIDES = { set: ['hoodie', 'pants'], hoodie: ['hoodie'], pants: ['pants'], beanie: [] };
 /** Kalibriert an den Models: 183 cm / 74 kg -> M, 168 cm / 56 kg -> S. Oversized = eine Größe größer. */
 function recommendSize(h, w, fit) {
   const score = (h - 150) * 0.6 + (w - 45) * 0.9;
@@ -409,28 +415,28 @@ function toast(msg) {
 
 /* ---------- Size Guide ---------- */
 let sizeGuideUse = null;
-function openSizeGuide(onUse = null, focusTab = 'hoodie') {
+/** Öffnet den Size Guide genau für dieses Produkt (type = 'set', 'hoodie', 'pants', ...). */
+function openSizeGuide(onUse = null, type = 'set', productName = '') {
   sizeGuideUse = onUse;
-  renderSizeGuide($('[data-size-guide-root]'), focusTab);
+  renderSizeGuide($('[data-size-guide-root]'), type);
+  $('#sg-title').textContent = productName ? `Size guide · ${productName}` : 'Size guide';
   openModal('size-guide');
 }
-document.addEventListener('click', (e) => { const b = e.target.closest('[data-size-guide]'); if (b) { e.preventDefault(); openSizeGuide(null); } });
 
-function renderSizeGuide(root, focusTab) {
+function renderSizeGuide(root, type) {
   const fmt = v => String(v).replace('.', ',');
   const table = (rows) => `<div class="sg-table-wrap"><table class="sg-table">
       <thead><tr><th scope="col">cm</th>${SIZES.map(s => `<th scope="col">${s}</th>`).join('')}</tr></thead>
       <tbody>${rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map((v, i) => `<td data-i="${i}">${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
-  const isPants = focusTab === 'pants';
+  const keys = (PRODUCT_SIZE_GUIDES[type] || []).filter(k => SIZE_CHART[k]);
+  const tabBar = keys.length > 1
+    ? `<div class="sg-tabs" role="tablist" aria-label="Garment">${keys.map((k, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="sg-${k}" id="tab-${k}">${SIZE_CHART[k].name}</button>`).join('')}</div>`
+    : '';
+  const panels = keys.map((k, i) => `<div id="sg-${k}"${keys.length > 1 ? ` role="tabpanel" aria-labelledby="tab-${k}"` : ''}${i ? ' hidden' : ''}>${keys.length === 1 ? `<p class="sg-name">${SIZE_CHART[k].name}</p>` : ''}${table(SIZE_CHART[k].rows)}</div>`).join('');
   root.innerHTML = `
-    <div class="sg-tabs" role="tablist" aria-label="Garment">
-      <button type="button" role="tab" aria-selected="${!isPants}" aria-controls="sg-hoodie" id="tab-hoodie">Zip hoodie</button>
-      <button type="button" role="tab" aria-selected="${isPants}" aria-controls="sg-pants" id="tab-pants">Pants</button>
-    </div>
-    <div id="sg-hoodie" role="tabpanel" aria-labelledby="tab-hoodie"${isPants ? ' hidden' : ''}>${table(SIZE_CHART.hoodie)}</div>
-    <div id="sg-pants" role="tabpanel" aria-labelledby="tab-pants"${isPants ? '' : ' hidden'}>${table(SIZE_CHART.pants)}</div>
-    <p class="sg-note">Measured flat, in cm. Boxy, cropped hoodie and wide-leg pants: true to size gives the intended fit.</p>
+    ${tabBar}${panels}
+    <p class="sg-note">Measured flat, in cm. ${keys.map(k => SIZE_CHART[k].fit).join(' ')} True to size gives the intended fit.</p>
     <div class="sg-models">
       <span>Model (m) is <b>183 cm / 74 kg</b> and wears <b>M</b>.</span>
       <span>Model (f) is <b>168 cm / 56 kg</b> and wears <b>S</b>.</span>
@@ -885,10 +891,11 @@ function mountParallax(imgs) {
 /* ---------- STARTMENÜ (erste Seite nach dem Intro) ---------- */
 const MENU_ITEMS = [
   { key: 'shop', href: '#/shop', title: 'Shop', sub: 'Tracksuit Set · 89 €' },
-  { key: 'lookbook', href: '#/lookbook', title: 'Lookbook', sub: 'Concrete & night lights' },
+  { key: 'lookbook', href: '#/lookbook', title: 'Lookbook', sub: 'Drop 01 in pictures' },
   { key: 'story', href: '#/story', title: 'Story', sub: 'Five leaves' },
-  { key: 'drop', href: '#/drop', title: 'Drop 01', sub: 'Four colorways' },
 ];
+// Kleine Rechtstext-Links unten im Startmenü
+const LANDING_LEGAL = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB'], ['widerruf', 'Widerruf'], ['versand', 'Versand']];
 
 function viewLanding() {
   const M = B.menue || {}, V = M.vorschau || {};
@@ -910,8 +917,16 @@ function viewLanding() {
         </a>`).join('')}
       </nav>
       <div class="landing__foot">
-        <p class="landing__claim">Seductive Success</p>
-        <p class="label">Drop 01 · ${new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(DROP_DATE))}</p>
+        <div class="landing__row">
+          <p class="landing__claim">Seductive Success</p>
+          <nav class="landing__social" aria-label="Social media">
+            <a href="${SOCIAL.instagram}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-ig"/></svg>Instagram</a>
+            <a href="${SOCIAL.tiktok}" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-tt"/></svg>TikTok</a>
+          </nav>
+        </div>
+        <nav class="landing__legal" aria-label="Rechtliches" lang="de">
+          ${LANDING_LEGAL.map(([k, n]) => `<a href="#/legal/${k}">${n}</a>`).join('')}
+        </nav>
       </div>
     </div>
   </section>`;
@@ -947,14 +962,23 @@ function viewShop(_, params) {
   const c0 = cfgState.color, set0 = byId(`set-${c0}`);
 
   const html = `<div class="shop-page">
-    <section class="cfg wrap" aria-labelledby="cfg-title" data-cfg>
+    <section class="shop-intro" aria-labelledby="shop-intro-t">
+      <div class="shop-intro__bg" aria-hidden="true">${pic(B.shopIntro || (B.farben.black || {}).street, { sizes: '100vw', lazy: false, high: true, alt: '' })}</div>
+      <div class="shop-intro__inner">
+        <p class="kicker reveal"><span class="dot"></span>Drop 01 · Five Leaf Clover</p>
+        <h1 id="shop-intro-t" class="shop-intro__t lines">${lines(['Heavyweight', 'Tracksuit'])}</h1>
+        <p class="shop-intro__s reveal">380 gsm French terry, four colorways. ${money(PRICES.set)} per set, beanie in your color included.</p>
+        <button type="button" class="shop-intro__go reveal" data-scroll-to="#shop-products">Scroll to shop <i aria-hidden="true"></i></button>
+      </div>
+    </section>
+    <section class="cfg wrap" id="shop-products" aria-labelledby="cfg-title" data-cfg>
       <div class="cfg__media">
         ${COLOR_KEYS.map(c => `<div class="cfg__img${c === c0 ? ' is-active' : ''}" data-cfg-img="${c}">${pic(cfgImg(c), { sizes: '(min-width: 960px) 52vw, 100vw', lazy: false, high: c === c0, alt: `Model wearing the FIVR. tracksuit set in ${COLORS[c].name}` })}</div>`).join('')}
         <span class="cfg__tag">Drop 01 · Launch Price</span>
       </div>
       <div class="cfg__panel">
         <p class="label">Tracksuit Set · 380 gsm</p>
-        <h1 id="cfg-title" class="cfg__name"><span data-cfg-name>${COLORS[c0].name}</span></h1>
+        <h2 id="cfg-title" class="cfg__name"><span data-cfg-name>${COLORS[c0].name}</span></h2>
         <div class="info__price">
           <span class="price">${money(set0.price)}</span>
           <span class="tag">Launch Price</span><span class="tag">Save ${money(SET_SAVING)}</span>
@@ -1009,6 +1033,8 @@ function viewShop(_, params) {
     title: 'Shop — FIVR.',
     html,
     mount() {
+      /* --- Intro: runter zu den Produkten --- */
+      $$('[data-scroll-to]').forEach(b => b.addEventListener('click', () => $(b.dataset.scrollTo).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' })));
       /* --- Konfigurator --- */
       const cfg = $('[data-cfg]');
       const setColor = (c) => {
@@ -1043,7 +1069,7 @@ function viewShop(_, params) {
       $('[data-cfg-sg]', cfg).addEventListener('click', () => openSizeGuide((s) => {
         const r = $(`input[name="cfg-size"][value="${s}"]`, cfg);
         if (r) { r.checked = true; cfgState.size = s; $('.size-err', cfg).textContent = ''; }
-      }));
+      }, 'set', 'Tracksuit Set'));
       $('[data-cfg-add]', cfg).addEventListener('click', () => {
         if (!cfgState.size) {
           const chips = $('.chips', cfg);
@@ -1187,7 +1213,7 @@ function viewProduct(m) {
         $$('[data-pdp-sg]', pdp).forEach(b => b.addEventListener('click', () => openSizeGuide((s) => {
           const r = $(`input[name="pdp-size"][value="${s}"]`, pdp);
           if (r) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
-        }, p.type === 'pants' ? 'pants' : 'hoodie')));
+        }, p.type, p.name)));
         // Farbe wechseln ohne Neuladen
         $$('[data-swatch]', pdp).forEach(a => a.addEventListener('click', (e) => {
           e.preventDefault();
@@ -1320,7 +1346,6 @@ function viewStory() {
         <p class="label reveal">Faith · Hope · Love · Luck · <span class="gold">Seductive Success</span></p>
         <p id="story-t" class="display-m lines">${lines(['The seductive', 'part of', 'success.'])}</p>
         <p class="lede reveal">The fifth leaf is rare, powerful, almost not allowed. It is the leaf you do not find. You grow it.</p>
-        <p class="lede reveal">Concrete, night lights &amp; FIVR.</p>
       </div>
       ${B.story ? `<figure class="media">${pic(B.story, { sizes: '(min-width: 960px) 50vw, 100vw' })}</figure>` : ''}
     </div>

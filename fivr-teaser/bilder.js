@@ -26,6 +26,14 @@ window.FIVR_BILDER = {
     'img/street-navy-duo',
   ],
 
+  // "Pick your fit": Foto je Farbe (wechselt mit der gewählten Farbe). Am besten helle Produktfotos.
+  farben: {
+    black:    'img/black-plain',
+    navy:     'img/navy-plain',
+    burgundy: 'img/burgundy-plain',
+    grey:     'img/grey-plain',
+  },
+
   // "Sneak peek": die kleinen Vorschau-Bilder (text = Beschriftung darunter)
   vorschau: [
     { bild: 'img/street-black-women', text: 'Black' },
