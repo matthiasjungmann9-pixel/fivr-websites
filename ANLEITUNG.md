@@ -88,7 +88,7 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 | `PASSWORT` | Passwort für „Enter with password“ (führt vorab zur Vorbestellung). Einfacher Schutz, steht lesbar im Code. |
 | `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
 | `FORM_ENDPOINT` | Adresse des Brevo-Formulars (`https://….sibforms.com/serve/…`) für die Anmeldungen. Leer = Formular öffentlich ausgeblendet, intern Demo-Modus. |
-| `FORM_MODE` | `'brevo'` für Brevo (Double-Opt-in), `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
+| `FORM_MODE` | `'brevo'` für Brevo, `'json'` für Formspree, `'form'` für klassische Formular-URLs. |
 | `BREVO_FELDER` | Welche Angabe in welches Brevo-Feld geht (`EMAIL`, `OPT_IN`, `MARKETING`). |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 
@@ -155,13 +155,14 @@ Den **Inhalt** von `strato-upload/` per FileZilla ins Hauptverzeichnis der Domai
 5. Am 12.12. **ab 0:00 Uhr** den Inhalt von `fivr-prelaunch/` hochladen (ersetzt den Teaser). Nicht früher, sonst schickt die Seite Besucher zum Teaser zurück, der dann nicht mehr da ist.
 6. Später kommt der Shop auf Shopify.
 
-## E-Mail-Anmeldung mit Brevo (geplant, Double-Opt-in)
+## E-Mail-Anmeldung mit Brevo (geplant, ohne Bestätigungslink)
 
 1. Bei brevo.com ein kostenloses Konto anlegen, Absender `support@fivr-clothing.com` bestätigen, Domain `fivr-clothing.com` authentifizieren (DNS-Einträge bei STRATO).
 2. Kontakt-Attribute anlegen: `MARKETING` (Ja/Nein), für die Vorbestellung zusätzlich `TEIL`, `FARBE`, `GROESSE` (Text) und `KONTO` (Ja/Nein).
-3. Listen „Coming soon“ und „Vorbestellung“, je ein Anmeldeformular mit Double-Opt-in (Bestätigungs-E-Mail) bauen.
+3. Listen „Coming soon“ und „Vorbestellung“, je ein Anmeldeformular mit **einfacher Bestätigung** (kein Double-Opt-in) und Begrüßungs-E-Mail bauen.
+   Hinweis: Ohne Double-Opt-in lässt sich schwer beweisen, dass sich der Inhaber der Adresse selbst angemeldet hat (Abmahnrisiko). So entschieden am 30.11.2026.
 4. Beim Formular „Teilen → HTML-Code“ die Adresse aus `action="https://….sibforms.com/serve/…"` in `FORM_ENDPOINT` eintragen, `FORM_MODE = 'brevo'` setzen.
    Coming soon: `fivr-teaser/app.js` (und `fivr-teaser/alt/app.js`), Vorbestellung: `fivr-prelaunch/app.js`.
-5. Mit einer eigenen Adresse testen: Bestätigungs-E-Mail kommt, Kontakt steht nach dem Klick in der Liste.
+5. Mit einer eigenen Adresse testen: Kontakt steht sofort in der Liste, die Begrüßungs-E-Mail kommt an.
 
 Die Seiten senden dabei nur an Brevo (kein eigener Server). Newsletter und Countdown-Mails werden in Brevo unter „Kampagnen“ verschickt.

@@ -62,13 +62,13 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
   `fivr-teaser/index.html`, `fivr-teaser/alt/index.html`, `fivr-prelaunch/index.html`, `LEGAL` in `fivr-shop/app.js`.
 - Betreiber bis 05.01.2027: Amir Sultani allein. Kleinunternehmer (§ 19 UStG), Preise mit Hinweis „Kein Ausweis der USt“.
 - E-Mail-Dienst wird **Brevo** (noch nicht verbunden; Code fertig: `FORM_MODE = 'brevo'` + `BREVO_FELDER` in den app.js). Solange `FORM_ENDPOINT` leer ist, werden die Formulare
-  **ausgeblendet** (kein vorgetäuschter Erfolg). Datenschutzerklärung beschreibt Brevo mit Double-Opt-in,
+  **ausgeblendet** (kein vorgetäuschter Erfolg). **Single-Opt-in** (Entscheidung des Betreibers am 30.11.2026 trotz Hinweis auf das Abmahnrisiko ohne Double-Opt-in): Häkchen + E-Mail = angemeldet, danach eine Begrüßungs-E-Mail mit Abmeldelink. Datenschutzerklärung beschreibt Brevo so,
   Speicherdauer 3 Monate nach Shop-Start (05.04.2027) ohne Werbe-Einwilligung, Übergabe der Vorbestellungen an Shopify.
   Die Datenschutzerklärung ist in Coming soon, altem Design und Vorbestellung **identisch** (bei Änderungen alle drei anpassen).
 - Shop-Vorschau und altes Design sind bis 05.01.2027 nur im **internen Bereich** erreichbar:
   https://fivr-clothing.com/intern/ (Passwort wie Editor, `intern-schutz.js`, noindex, Band „kein Verkauf“),
   Shop unter `/intern/shop/`, altes Design unter `/intern/coming-soon/alt/`. Gebaut von `build_intern()` in `strato-paket-bauen.py`.
-- Noch offen: AVV mit STRATO und Brevo im Kundenkonto abschließen, Brevo-Double-Opt-in einrichten,
+- Noch offen: AVV mit STRATO und Brevo im Kundenkonto abschließen, Brevo-Formulare (ohne Double-Opt-in) + Begrüßungs-E-Mail einrichten,
   Shop-Rechtstexte vor dem Shop-Start professionell erstellen lassen.
   Shop-Rechtstexte (AGB, Widerruf, Versand) vor dem Shop-Start professionell erstellen lassen.
 - Keine Cookies, kein Tracking einbauen (sonst wird ein Cookie-Banner nötig).

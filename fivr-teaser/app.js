@@ -366,7 +366,7 @@ function thanksAnim(box) {
         await new Promise(r => setTimeout(r, 700));
       } else {
         if (FORM_MODE === 'brevo') {
-          // Brevo-Formular (Double-Opt-in): Brevo speichert den Kontakt und schickt die Bestätigungs-E-Mail
+          // Brevo-Formular: Brevo speichert den Kontakt und schickt die Begrüßungs-E-Mail
           const body = new FormData();
           Object.entries(BREVO_FELDER).forEach(([k, feld]) => {
             const v = data[k];
