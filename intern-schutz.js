@@ -10,7 +10,7 @@
   var PASSWORT = 'fivredit';                 // gleiches Passwort wie im Bearbeitungsmodus
   var KEY = 'fivr_intern';
   var ok = false;
-  try { ok = sessionStorage.getItem(KEY) === '1'; } catch (e) { /* privater Modus */ }
+  try { ok = sessionStorage.getItem(KEY) === '1' || localStorage.getItem(KEY) === '1'; } catch (e) { /* privater Modus */ }
 
   var css = '#fivr-intern-band{position:fixed;z-index:2147483000;left:0;right:0;bottom:0;padding:8px 12px;background:#c2a46b;color:#141210;font:600 12px/1.3 system-ui,sans-serif;text-align:center;letter-spacing:.04em}'
     + '#fivr-intern-band a{display:inline;margin:0 0 0 10px;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;text-decoration:underline}'
@@ -41,7 +41,7 @@
     f.addEventListener('submit', function (e) {
       e.preventDefault();
       if (i.value.trim().toLowerCase() === PASSWORT) {
-        try { sessionStorage.setItem(KEY, '1'); localStorage.setItem('fivr_zugang', '1'); } catch (er) { /* egal */ }
+        try { sessionStorage.setItem(KEY, '1'); localStorage.setItem(KEY, '1'); localStorage.setItem('fivr_zugang', '1'); } catch (er) { /* egal */ }
         g.remove();
       } else { g.querySelector('[data-err]').textContent = 'Falsches Passwort.'; i.select(); }
     });

@@ -381,7 +381,17 @@ if (sgRoot) {
 (function preorder() {
   const form = $('[data-preorder]');
   if (!form) return;
-  if (!FORM_ENDPOINT) {
+  // Interne Vorschau (nach Passwort im internen Bereich): Formulare wie gewohnt im Demo-Modus zeigen
+  let vorschau = false;
+  try { vorschau = localStorage.getItem('fivr_intern') === '1' || sessionStorage.getItem('fivr_intern') === '1'; } catch (e) { /* privat */ }
+  if (!FORM_ENDPOINT && vorschau) {
+    const demo = document.createElement('p');
+    demo.className = 'demo-note';
+    demo.lang = 'de';
+    demo.textContent = 'Interne Vorschau: Formular im Demo-Modus, es wird nichts gespeichert oder verschickt.';
+    form.appendChild(demo);
+  }
+  if (!FORM_ENDPOINT && !vorschau) {
     // Noch kein E-Mail-Dienst verbunden: Formular NICHT anzeigen (sonst würde "Erfolg" vorgetäuscht,
     // obwohl nichts gespeichert wird). Erscheint automatisch, sobald FORM_ENDPOINT eingetragen ist.
     form.hidden = true;

@@ -684,3 +684,5 @@ body.has-sheet { overflow: hidden; }
 .facts__note b { font-size: 13px; font-weight: 400; color: var(--muted); }
 
 .form-soon { margin-top: clamp(28px, 4vh, 44px); padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
+
+.demo-note { margin: 4px 0 0; padding: 8px 12px; border-radius: 10px; background: rgba(194,164,107,.14); color: #c2a46b; font-size: 12.5px; line-height: 1.4; }
