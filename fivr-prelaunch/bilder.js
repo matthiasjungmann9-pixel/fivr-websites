@@ -22,22 +22,22 @@
 window.FIVR_BILDER = {
 
   // Großes Bild ganz oben (Hero)
-  hero: 'img/street-black-solo',
+  hero: 'img/bg-wall',
 
   // Vorschaubild im Wartelisten-Formular, je nach gewählter Farbe
   vorschau: {
-    black:    'img/black-plain',
-    navy:     'img/navy-plain',
-    burgundy: 'img/burgundy-plain',
-    grey:     'img/grey-plain',
+    black:    'img/eigene/99dfe0da-9bab-4060-b7ef-49272e5c46b1-p6fck.jpg',
+    navy:     'img/eigene/img-0620-p92ig.jpg',
+    burgundy: 'img/eigene/img-0621-pc0pa.jpg',
+    grey:     'img/eigene/img-0622-pfqzc.jpg',
   },
 
   // Bilder im Bereich "Drop 01" (4 Stück, in dieser Reihenfolge)
   //   1 = groß links, 2 = oben Mitte, 3 = unten Mitte, 4 = unten rechts
   teaser: [
-    'img/street-black-women',
-    'img/burgundy-plain',
-    'img/street-kiosk-trio',
+    'img/eigene/3b787f99-4440-41ed-ab2b-3d3fb88b584b-p0wxz.jpg',
+    'img/eigene/img-0578-pgwue.jpg',
+    'img/eigene/a8201d55-212e-431d-bdb5-18872f578394-phgrb.jpg',
     'img/street-navy-duo',
   ],
 
