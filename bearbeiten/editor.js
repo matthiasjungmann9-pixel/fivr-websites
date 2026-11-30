@@ -38,7 +38,7 @@ const SITES = {
     },
   },
   'fivr-shop': {
-    name: 'Shop', url: 'https://github.com/matthiasjungmann9-pixel/fivr-websites/tree/main/fivr-shop', leer: true, // bis 05.01.2027 nicht öffentlich
+    name: 'Shop', url: '../intern/shop/', leer: true, // interner Bereich, bis 05.01.2027 nicht öffentlich
     sections: {
       menue: ['Startmenü', 'Hintergrund und die Vorschaubilder, die am Desktop beim Drüberfahren über einen Menüpunkt erscheinen. „Drop 01“ ist nicht mehr im Menü, das Bild dort wird nicht gezeigt.'],
       shopIntro: ['Shop: Intro oben', 'Großes Foto ganz oben auf der Shop-Seite, hinter „Heavyweight Tracksuit“. Darunter kommen die Produkte.'],
@@ -268,7 +268,8 @@ function previewUrl(site, ref) {
   if (!ref) return '';
   const p = S.previews.get(site + '|' + ref);
   if (p) return p;
-  return `../${site}/${isFile(ref) ? ref : ref + '-800.webp'}`;
+  const basis = site === 'fivr-shop' ? '../intern/shop' : `../${site}`;   // Shop liegt im internen Bereich
+  return `${basis}/${isFile(ref) ? ref : ref + '-800.webp'}`;
 }
 function rawUrl(site, ref) {
   return `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${site}/${isFile(ref) ? ref : ref + '-800.webp'}`;

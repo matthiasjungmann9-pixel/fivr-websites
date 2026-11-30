@@ -69,13 +69,49 @@ def build_main(out):
 
 def seo_files(out):
     """robots.txt und sitemap.xml für Google."""
-    open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: https://{DOMAIN}/sitemap.xml\n')
+    open(os.path.join(out, 'robots.txt'), 'w').write(f'User-agent: *\nDisallow: /intern/\nDisallow: /bearbeiten/\nAllow: /\n\nSitemap: https://{DOMAIN}/sitemap.xml\n')
     open(os.path.join(out, 'sitemap.xml'), 'w').write(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         f'  <url><loc>https://{DOMAIN}/</loc></url>\n'
         f'  <url><loc>https://{DOMAIN}/vorbestellung/</loc></url>\n'
         '</urlset>\n')
+
+
+def build_intern(out):
+    """Interner Bereich /intern/: Übersicht, Shop-Vorschau, altes Design. Passwort + noindex + Band „kein Verkauf“."""
+    base = os.path.join(out, 'intern')
+    shutil.copytree(os.path.join(ROOT, 'fivr-shop'), os.path.join(base, 'shop'))
+    shutil.copytree(os.path.join(ROOT, 'fivr-teaser'), os.path.join(base, 'coming-soon'))   # enthält alt/
+    schutz = open(os.path.join(ROOT, 'intern-schutz.js'), encoding='utf-8').read()
+    open(os.path.join(base, 'intern-schutz.js'), 'w', encoding='utf-8').write(schutz)
+
+    t = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    links = {
+        'href="fivr-teaser/"': 'href="../"',
+        'href="fivr-teaser/alt/"': 'href="coming-soon/alt/"',
+        'href="fivr-prelaunch/"': 'href="../vorbestellung/"',
+        'href="fivr-shop/"': 'href="shop/"',
+        'href="bearbeiten/"': 'href="../bearbeiten/"',
+    }
+    for a, b in links.items():
+        t = t.replace(a, b)
+    t = t.replace('url("fivr-shop/', 'url("shop/').replace('href="fivr-shop/favicon.svg"', 'href="shop/favicon.svg"')
+    t = t.replace('<title>FIVR. Websites</title>', '<title>FIVR. intern</title>')
+    open(os.path.join(base, 'index.html'), 'w', encoding='utf-8').write(t)
+
+    # Schutz + noindex in alle Seiten des internen Bereichs
+    for root, _, names in os.walk(base):
+        for n in names:
+            if n != 'index.html':
+                continue
+            f = os.path.join(root, n)
+            rel = os.path.relpath(os.path.join(base, 'intern-schutz.js'), root).replace(os.sep, '/')
+            h = open(f, encoding='utf-8').read()
+            h = re.sub(r'\s*<meta name="robots"[^>]*>', '', h)
+            h = re.sub(r'\s*<link rel="canonical"[^>]*>', '', h)
+            h = h.replace('<head>', f'<head>\n  <meta name="robots" content="noindex, nofollow">\n  <script src="{rel}"></script>', 1)
+            open(f, 'w', encoding='utf-8').write(h)
 
 
 def build_pages():
@@ -89,7 +125,8 @@ def build_pages():
     OEFFENTLICH = ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch']
     for d in OEFFENTLICH:
         shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d), ignore=shutil.ignore_patterns('alt') if d == 'fivr-teaser' else None)
-    # Übersicht aller Links nach /uebersicht/
+    build_intern(out)
+    # Übersicht aller Links nach /uebersicht/ (alte Adresse, leitet jetzt nach /intern/ weiter)
     t = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     t = re.sub(r'(href|src|url\()="?(fivr-|bearbeiten)', lambda m: m.group(0).replace(m.group(2), '../' + m.group(2), 1), t)
     t = t.replace('url("fivr-shop/', 'url("../fivr-shop/')
@@ -98,7 +135,10 @@ def build_pages():
     t = re.sub(r'\s*<a href="\.\./fivr-(teaser/alt|shop)/"[^>]*>.*?</a>', '', t)
     t = t.replace('url("../fivr-shop/', 'url("../fivr-teaser/').replace('href="../fivr-shop/favicon.svg"', 'href="../fivr-teaser/favicon.svg"')
     os.makedirs(os.path.join(out, 'uebersicht'), exist_ok=True)
-    open(os.path.join(out, 'uebersicht', 'index.html'), 'w', encoding='utf-8').write(t)
+    open(os.path.join(out, 'uebersicht', 'index.html'), 'w', encoding='utf-8').write(
+        '<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex">'
+        '<meta http-equiv="refresh" content="0; url=../intern/"><title>FIVR. intern</title>'
+        '<a href="../intern/">Weiter zur internen Übersicht</a>')
     # Arbeits- und Doppelseiten nicht bei Google anzeigen (nur / und /vorbestellung/ sollen gefunden werden)
     for d in OEFFENTLICH:
         for base, _, names in os.walk(os.path.join(out, d)):

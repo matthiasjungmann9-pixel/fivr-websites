@@ -65,8 +65,9 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
   **ausgeblendet** (kein vorgetäuschter Erfolg). Datenschutzerklärung beschreibt Brevo mit Double-Opt-in,
   Speicherdauer 3 Monate nach Shop-Start (05.04.2027) ohne Werbe-Einwilligung, Übergabe der Vorbestellungen an Shopify.
   Die Datenschutzerklärung ist in Coming soon, altem Design und Vorbestellung **identisch** (bei Änderungen alle drei anpassen).
-- Shop-Vorschau (`fivr-shop/`) und altes Design (`fivr-teaser/alt/`) sind bis 05.01.2027 **nicht öffentlich**
-  (`OEFFENTLICH` in `strato-paket-bauen.py`).
+- Shop-Vorschau und altes Design sind bis 05.01.2027 nur im **internen Bereich** erreichbar:
+  https://fivr-clothing.com/intern/ (Passwort wie Editor, `intern-schutz.js`, noindex, Band „kein Verkauf“),
+  Shop unter `/intern/shop/`, altes Design unter `/intern/coming-soon/alt/`. Gebaut von `build_intern()` in `strato-paket-bauen.py`.
 - Noch offen: AVV mit STRATO und Brevo im Kundenkonto abschließen, Brevo-Double-Opt-in einrichten,
   Shop-Rechtstexte vor dem Shop-Start professionell erstellen lassen.
   Shop-Rechtstexte (AGB, Widerruf, Versand) vor dem Shop-Start professionell erstellen lassen.

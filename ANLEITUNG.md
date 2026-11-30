@@ -128,7 +128,8 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 Die Website liegt auf GitHub Pages, die Domain bei Strato zeigt per DNS dorthin. Jede Änderung auf `main` (auch aus dem Bearbeitungsmodus) ist nach 1–2 Minuten auf fivr-clothing.com live:
 - https://fivr-clothing.com/ = Coming soon
 - https://fivr-clothing.com/vorbestellung/ = Vorbestellung
-- https://fivr-clothing.com/uebersicht/ = alle Links (Shop, Editor, altes Design)
+- https://fivr-clothing.com/intern/ = interne Übersicht mit Passwort (Shop-Vorschau, altes Design, Vorbestellung, Editor)
+- https://fivr-clothing.com/bearbeiten/ = Bearbeitungsmodus
 
 Einmalige Einrichtung:
 1. GitHub → Repository → **Settings → Pages**: Source **„GitHub Actions“**, Custom domain **fivr-clothing.com**, später „Enforce HTTPS“ anhaken.
