@@ -415,3 +415,5 @@ body.has-sheet { overflow: hidden; }
   .ty__leaf { animation: none; opacity: 1; }
   .ty__spin, .ty__ring, .ty__spark { animation: none; }
 }
+
+.spam-tip { margin: 0; padding: 0 6px; font: 400 11px/1.5 var(--f-mono); letter-spacing: .02em; color: var(--muted); }

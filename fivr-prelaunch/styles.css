@@ -706,3 +706,5 @@ body.has-sheet { overflow: hidden; }
   .ty__spin, .ty__ring, .ty__spark { animation: none; }
 }
 .ty--links { margin: 0 0 -4px -8px; width: 112px; height: 112px; }
+
+.spam-tip { margin: 0; padding: 0 6px; font: 400 11px/1.5 var(--f-mono); letter-spacing: .02em; color: var(--muted); }

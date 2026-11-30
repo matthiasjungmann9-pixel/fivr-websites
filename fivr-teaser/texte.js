@@ -17,6 +17,7 @@ window.FIVR_TEXTE = {
     knopf:      'Notify me',
     bald:       "Email sign-up opens soon. Follow @fivr.clothing so you don't miss it.",
     fertigTitel: 'Thank you.',
+    spamHinweis: 'Tip: our welcome email may land in your spam folder.',
     bestaetigen: 'A welcome email is on its way. Not there? Check your spam folder.',
     fertigText:  'We\'ll email you when Pre-Launch opens on 12/12/26.',
     offen:       'Pre-Launch is open',
