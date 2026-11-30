@@ -152,30 +152,44 @@ mark.addEventListener('click', () => { turns += 1; applySpin(); });
     if (img) $('.card__img', f).prepend(img);
     track.appendChild(f); cards.push(f);
   }
-  $('[data-peek-n]').textContent = `${pad(cards.length)} pictures`;
+  $('[data-peek-n]').textContent = pad(cards.length);
 
-  // Startposition je Bild: abwechselnd von links/rechts, unterschiedlich gedreht
-  const FROM = [[-60, 70, -14], [60, 110, 12], [-40, 140, 9], [70, 60, -10], [-70, 120, 16], [40, 90, -12]];
-  cards.forEach((c, i) => {
-    const [x, y, r] = FROM[i % FROM.length];
-    c.style.setProperty('--fx', `${x * 0.6}vw`);
-    c.style.setProperty('--fy', `${y}px`);
-    c.style.setProperty('--fr', `${r}deg`);
+  // Zähler + Pfeile (PC)
+  const counter = $('[data-peek-i]'), prev = $('[data-peek-prev]'), next = $('[data-peek-next]');
+  const step = () => (cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth);
+  const update = () => {
+    const i = Math.round(track.scrollLeft / step());
+    counter.textContent = pad(Math.min(cards.length, i + 1));
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft > track.scrollWidth - track.clientWidth - 4;
+  };
+  let t = false;
+  track.addEventListener('scroll', () => { if (!t) { t = true; requestAnimationFrame(() => { update(); t = false; }); } }, { passive: true });
+  prev.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduceMotion ? 'auto' : 'smooth' }));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
   });
+  window.addEventListener('resize', update);
+  update();
 
+  // Einfliegen: beim ersten Anzeigen kommen die Bilder nacheinander von rechts, leicht gedreht
+  cards.forEach((c, i) => {
+    c.style.setProperty('--fx', `${40 + i * 6}vw`);
+    c.style.setProperty('--fy', `${i % 2 ? 50 : 20}px`);
+    c.style.setProperty('--fr', `${i % 2 ? -7 : 8}deg`);
+    c.style.setProperty('--fd', `${i * 0.11}s`);
+  });
   if (reduceMotion || !('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('is-in')); return; }
-  // Was gleichzeitig sichtbar wird, fliegt kurz nacheinander ein
-  let batch = 0, batchTimer = null;
-  const io = new IntersectionObserver((entries) => {
-    entries.filter(e => e.isIntersecting).forEach(e => {
-      e.target.style.setProperty('--fd', `${batch * 0.12}s`);
-      e.target.classList.add('is-in');
-      io.unobserve(e.target);
-      batch++;
-      clearTimeout(batchTimer); batchTimer = setTimeout(() => { batch = 0; }, 150);
-    });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
-  cards.forEach(c => io.observe(c));
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    cards.forEach(c => c.classList.add('is-in'));
+    // danach beim Wischen keine Verzögerung mehr
+    setTimeout(() => cards.forEach(c => c.style.setProperty('--fd', '0s')), 2000);
+    io.disconnect();
+  }, { threshold: 0.25 });
+  io.observe(track);
 })();
 
 /* ---------- Einblenden beim Scrollen ---------- */

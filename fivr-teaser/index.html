@@ -129,13 +129,18 @@
     <a class="hint" href="#peek" data-hint><span>Scroll</span><i aria-hidden="true"></i></a>
   </section>
 
-  <!-- 2. Sneak peek: Bilder fliegen beim Runterscrollen ein -->
+  <!-- 2. Sneak peek: nach links/rechts wischen, Bilder fliegen beim ersten Anzeigen ein -->
   <section class="peek" id="peek" aria-labelledby="peek-title" data-peek>
     <div class="peek__head">
       <h2 id="peek-title" class="label">Sneak peek</h2>
-      <span class="peek__count" data-peek-n>06</span>
+      <div class="peek__nav">
+        <span class="peek__count"><b data-peek-i>01</b> / <span data-peek-n>06</span></span>
+        <button type="button" class="peek__btn" data-peek-prev aria-label="Previous picture"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button type="button" class="peek__btn" data-peek-next aria-label="Next picture"><svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
+      </div>
     </div>
-    <div class="peek__grid" data-track></div>
+    <div class="peek__grid" data-track tabindex="0" aria-label="Sneak peek pictures, swipe left or right"></div>
+    <p class="peek__swipe" aria-hidden="true">Swipe <span>←</span> <span>→</span></p>
   </section>
 
   <!-- 4. Socials -->

@@ -24,7 +24,7 @@ const SITES = {
   'fivr-teaser': {
     name: 'Coming soon', url: '../fivr-teaser/', leer: true,
     sections: {
-      vorschau: ['Sneak peek', 'Diese Bilder fliegen beim Runterscrollen ein (2 Spalten am Handy, 3 am PC). Das Textfeld ist die Beschriftung (z. B. die Farbe).'],
+      vorschau: ['Sneak peek', 'Diese Bilder kann man nach links und rechts wischen. Beim ersten Anzeigen fliegen sie ein. Das Textfeld ist die Beschriftung (z. B. die Farbe).'],
       geheim: ['Geheimes Bild', 'Das letzte Bild im Sneak peek: stark verschwommen, mit „Locked – Revealed 12.12.“'],
     },
   },

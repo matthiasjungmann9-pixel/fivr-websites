@@ -122,12 +122,34 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .hint i::after { content: ""; position: absolute; left: 0; top: -40%; width: 1px; height: 40%; background: var(--gold); animation: fall 2.2s var(--ease-io) infinite; }
 @keyframes fall { to { top: 100%; } }
 
-/* ---------- 2. Sneak peek (Bilder fliegen ein) ---------- */
-.peek { max-width: 1200px; margin: 0 auto; padding: clamp(56px, 10vh, 110px) var(--gutter) clamp(40px, 8vh, 90px); }
-.peek__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: clamp(18px, 3vh, 28px); }
-.peek__count { font: 500 12px/1 var(--f-mono); letter-spacing: .12em; color: var(--muted); }
-.peek__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 2vw, 22px); }
-@media (min-width: 900px) { .peek__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* ---------- 2. Sneak peek (wischen, Bilder fliegen ein) ---------- */
+.peek { padding: clamp(56px, 10vh, 110px) 0 clamp(40px, 8vh, 90px); }
+.peek__head { max-width: 1200px; margin: 0 auto clamp(16px, 3vh, 26px); padding: 0 var(--gutter); display: flex; justify-content: space-between; align-items: center; }
+.peek__nav { display: flex; align-items: center; gap: 8px; }
+.peek__count { margin-right: 6px; font: 500 12px/1 var(--f-mono); letter-spacing: .12em; color: var(--muted); }
+.peek__count b { font-weight: 500; color: var(--text); }
+.peek__btn { width: 44px; height: 44px; display: none; place-items: center; border-radius: 50%; border: 1px solid var(--line); color: var(--text); transition: border-color .3s, opacity .3s; }
+.peek__btn:hover { border-color: var(--text); }
+.peek__btn:disabled { opacity: .3; cursor: default; border-color: var(--line); }
+.peek__btn svg { width: 18px; height: 18px; }
+.peek__btn[data-peek-prev] svg { transform: rotate(180deg); }
+@media (hover: hover) and (pointer: fine) { .peek__btn { display: grid; } }
+
+/* Wisch-Leiste: Bilder rasten mittig ein */
+.peek__grid {
+  display: flex; gap: clamp(10px, 2vw, 20px);
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none;
+  padding: 8px max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter))) 14px;
+  scroll-padding-inline: max(var(--gutter), calc((100vw - 1200px) / 2 + var(--gutter)));
+  -webkit-overflow-scrolling: touch; outline: none;
+}
+.peek__grid::-webkit-scrollbar { display: none; }
+.peek__grid .card { flex: 0 0 min(72vw, 360px); scroll-snap-align: start; }
+.peek__swipe { margin-top: 10px; text-align: center; font: 500 10.5px/1 var(--f-mono); letter-spacing: .24em; text-transform: uppercase; color: var(--muted); }
+.peek__swipe span { display: inline-block; animation: nudge 1.8s var(--ease-io) infinite; }
+.peek__swipe span:first-child { animation-direction: reverse; }
+@keyframes nudge { 50% { transform: translateX(4px); } }
+@media (hover: hover) and (pointer: fine) { .peek__swipe { display: none; } }
 
 .card { margin: 0; }
 .card__fly { display: grid; gap: 10px; }
@@ -137,7 +159,7 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .card__cap b { font-weight: 500; color: var(--text); }
 
 /* Einfliegen: jedes Bild kommt aus einer anderen Richtung, leicht gedreht, und landet mit kleinem Federn */
-.card__fly { opacity: 0; transform: translate3d(var(--fx, 0), var(--fy, 90px), 0) rotate(var(--fr, 0deg)) scale(.86); }
+.card__fly { opacity: 0; transform: translate3d(var(--fx, 40vw), var(--fy, 40px), 0) rotate(var(--fr, 6deg)) scale(.86); }
 .card.is-in .card__fly { opacity: 1; transform: none; transition: opacity .7s var(--ease) var(--fd, 0s), transform 1.15s var(--spring) var(--fd, 0s); }
 .card.is-in .card__img img { transform: scale(1); }
 @media (hover: hover) {
