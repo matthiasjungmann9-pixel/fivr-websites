@@ -6,7 +6,7 @@
 
 // Ab wann diese Seite offen ist (Drop 01). Vorher werden Besucher zur Teaser-Seite geschickt.
 // Vorher reinkommen: auf der Teaser-Seite "Enter with password" (Passwort steht in fivr-teaser/app.js).
-const OPEN_DATE = '2026-12-12T18:00:00+01:00';
+const OPEN_DATE = '2026-12-12T00:00:00+01:00';
 
 // Adresse der Teaser-Seite (Stufe 1, "Coming soon").
 const TEASER_URL = '../fivr-teaser/';

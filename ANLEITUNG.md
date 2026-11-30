@@ -2,7 +2,7 @@
 
 Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00 und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen fliegen die Sneak-Peek-Bilder ein, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 0:00 Uhr und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen fliegen die Sneak-Peek-Bilder ein, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
 2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Optional: E-Mails zu Drops/Angeboten und Kundenkonto (Einladung zum Shop-Start). Countdown bis zur Shop-Eröffnung.
 3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
 
@@ -80,7 +80,7 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 ### Coming soon – ganz oben in `fivr-teaser/app.js`
 | Konstante | Wofür |
 |---|---|
-| `DROP_DATE` | Countdown-Ziel. Steht auf `2026-12-12T18:00:00+01:00` (18:00 Berlin). |
+| `DROP_DATE` | Countdown-Ziel. Steht auf `2026-12-12T00:00:00+01:00` (0:00 Uhr Berlin). |
 | `PREORDER_URL` | Wohin es nach Ablauf geht. GitHub Pages: `'../fivr-prelaunch/'`, auf Strato die Domain. |
 | `PASSWORT` | Passwort für „Enter with password“ (führt vorab zur Vorbestellung). Einfacher Schutz, steht lesbar im Code. |
 | `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
@@ -92,7 +92,7 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 ### Vorbestellung – ganz oben in `fivr-prelaunch/app.js`
 | Konstante | Wofür |
 |---|---|
-| `OPEN_DATE` | Ab wann die Seite offen ist (12.12.2026 18:00). Vorher geht es zum Teaser. |
+| `OPEN_DATE` | Ab wann die Seite offen ist (12.12.2026 0:00 Uhr). Vorher geht es zum Teaser. |
 | `TEASER_URL` | Adresse der Coming-soon-Seite. |
 | `DROP_DATE` | Countdown bis zur Shop-Eröffnung. Steht auf `2027-01-05T18:00:00+01:00`. |
 | `SHOP_URL` | Wohin „Enter the shop“ nach Ablauf führt. Danach ist das Vorbestell-Formular zu. |
@@ -124,7 +124,7 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 
 Im Ordner `FIVR-Websites` ausführen: `python strato-paket-bauen.py`. Das erzeugt `strato-upload/` und `FIVR-Strato-Upload.zip`:
 - Hauptverzeichnis = Coming soon (neues Design)
-- `/vorbestellung/` = Vorbestellung (vor dem 12.12. 18:00 nur mit Passwort, danach leitet Coming soon automatisch dorthin)
+- `/vorbestellung/` = Vorbestellung (vor dem 12.12. 0:00 Uhr nur mit Passwort, danach leitet Coming soon automatisch dorthin)
 
 Den **Inhalt** von `strato-upload/` per FileZilla ins Hauptverzeichnis der Domain fivr-clothing.com laden. Nach Änderungen (z. B. neue Bilder, Formular-Link) das Skript neu ausführen und wieder hochladen.
 
@@ -134,7 +134,7 @@ Den **Inhalt** von `strato-upload/` per FileZilla ins Hauptverzeichnis der Domai
 2. Die URL in `fivr-prelaunch/app.js` bei `FORM_ENDPOINT` eintragen (für den Shop zusätzlich bei `NEWSLETTER_ENDPOINT`). In Formspree die eigene Domain als erlaubte Domain eintragen.
 3. Im Strato-Kundenbereich unter „Hosting“ die SFTP-Zugangsdaten nachsehen und mit FileZilla verbinden.
 4. Am 01.12. den **Inhalt** von `fivr-teaser/` (index.html, styles.css, app.js, bilder.js, favicon.svg, img/, fonts/) ins Hauptverzeichnis der Domain hochladen. Vorher in `fivr-teaser/app.js` `PREORDER_URL` auf die Domain setzen.
-5. Am 12.12. **ab 18:00** den Inhalt von `fivr-prelaunch/` hochladen (ersetzt den Teaser). Nicht früher, sonst schickt die Seite Besucher zum Teaser zurück, der dann nicht mehr da ist.
+5. Am 12.12. **ab 0:00 Uhr** den Inhalt von `fivr-prelaunch/` hochladen (ersetzt den Teaser). Nicht früher, sonst schickt die Seite Besucher zum Teaser zurück, der dann nicht mehr da ist.
 6. Später kommt der Shop auf Shopify.
 
 Alternative zu Formspree: Brevo oder Mailchimp mit eigenem Formular-URL und `FORM_MODE = 'form'`. Deren Formulare erwarten aber eigene Feldnamen (z. B. `EMAIL`), die Feldnamen im `data`-Objekt in `app.js` müssen dann angepasst werden. Formspree funktioniert ohne Änderung.
