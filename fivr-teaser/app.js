@@ -14,6 +14,10 @@ const PREORDER_URL = '../fivr-prelaunch/';
 // true = Besucher werden nach Ablauf des Countdowns automatisch zur Vorbestell-Seite geschickt.
 const AUTO_WEITERLEITEN = true;
 
+// Passwort für "Enter with password": wer es kennt, kommt schon vorher auf die Vorbestell-Seite.
+// Groß-/Kleinschreibung egal. Hinweis: Das ist ein einfacher Schutz, kein echter (steht im Code).
+const PASSWORT = 'fivrtest';
+
 // Formular-Endpoint für die E-Mail-Erinnerung (z. B. Formspree: 'https://formspree.io/f/DEINE_ID').
 // Leer lassen = Demo-Modus (zeigt Erfolg, sendet nichts).
 const FORM_ENDPOINT = '';
@@ -219,6 +223,31 @@ document.addEventListener('click', (e) => {
   const t = e.target.closest('[data-open]');
   if (t) { e.preventDefault(); openSheet(t.dataset.open); }
 });
+
+/* ---------- Passwort ---------- */
+(function passwort() {
+  const dlg = $('#passwort');
+  const form = $('[data-pw]');
+  if (!dlg || !form) return;
+  const input = form.pw, err = $('#pw-err');
+  dlg.addEventListener('close', () => { form.classList.remove('has-error'); err.textContent = ''; input.value = ''; });
+  new MutationObserver(() => { if (dlg.open) setTimeout(() => input.focus(), 60); }).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+  input.addEventListener('input', () => { form.classList.remove('has-error'); err.textContent = ''; });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (input.value.trim().toLowerCase() === PASSWORT.toLowerCase()) {
+      // Zugang merken, damit die Vorbestell-Seite nicht zurück zum Teaser schickt
+      try { localStorage.setItem('fivr_zugang', '1'); } catch (er) { /* privat */ }
+      try { sessionStorage.setItem('fivr_zugang', '1'); } catch (er) { /* privat */ }
+      location.assign(PREORDER_URL);
+      return;
+    }
+    form.classList.remove('has-error'); void form.offsetWidth;
+    form.classList.add('has-error');
+    err.textContent = 'Wrong password.';
+    input.select();
+  });
+})();
 
 /* ---------- E-Mail-Erinnerung ---------- */
 (function remind() {

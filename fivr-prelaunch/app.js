@@ -5,7 +5,7 @@
    ========================================================================= */
 
 // Ab wann diese Seite offen ist (Drop 01). Vorher werden Besucher zur Teaser-Seite geschickt.
-// Selbst ansehen geht trotzdem: Adresse mit ?vorschau am Ende öffnen.
+// Vorher reinkommen: auf der Teaser-Seite "Enter with password" (Passwort steht in fivr-teaser/app.js).
 const OPEN_DATE = '2026-12-12T18:00:00+01:00';
 
 // Adresse der Teaser-Seite (Stufe 1, "Coming soon").
@@ -39,14 +39,12 @@ const WAITLIST_COUNT = null;
 
 /* ========================================================================= */
 
-// Vor dem Drop: zur Teaser-Seite. "?vorschau" in der Adresse = trotzdem ansehen.
+// Vor dem Drop: zur Teaser-Seite. Wer dort das Passwort eingegeben hat, darf rein.
 (function gate() {
-  let preview = /[?&]vorschau/.test(location.search);
-  try {
-    if (preview) sessionStorage.setItem('fivr_vorschau', '1');
-    else preview = sessionStorage.getItem('fivr_vorschau') === '1';
-  } catch (e) { /* privater Modus */ }
-  if (!preview && Date.now() < new Date(OPEN_DATE).getTime()) location.replace(TEASER_URL);
+  let zugang = false;
+  try { zugang = localStorage.getItem('fivr_zugang') === '1'; } catch (e) { /* privater Modus */ }
+  try { zugang = zugang || sessionStorage.getItem('fivr_zugang') === '1'; } catch (e) { /* privater Modus */ }
+  if (!zugang && Date.now() < new Date(OPEN_DATE).getTime()) location.replace(TEASER_URL);
 })();
 
 // Preise ein- oder ausblenden

@@ -8,12 +8,12 @@ Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Bui
 
 Die Seiten schalten sich nach Datum selbst um:
 - Teaser: nach Ablauf des Countdowns erscheint „Drop 01 is open – Enter“ und Besucher werden zur Vorbestellung geschickt.
-- Vorbestellung: vor dem 12.12. landet man automatisch auf dem Teaser. **Selbst ansehen:** Adresse mit `?vorschau` am Ende öffnen, z. B. `…/fivr-prelaunch/?vorschau`.
+- Vorbestellung: vor dem 12.12. landet man automatisch auf dem Teaser. **Vorher reinkommen:** auf der Coming-soon-Seite unten „Enter with password“ antippen und das Passwort eingeben (`PASSWORT` in `fivr-teaser/app.js`). Das Gerät merkt sich den Zugang.
 
 ## Links (für Handy, iPad, zum Teilen)
 
 - Coming soon: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-teaser/
-- Vorbestellung (Vorschau): https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-prelaunch/?vorschau
+- Vorbestellung: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-prelaunch/ (vor dem 12.12. nur mit Passwort)
 - Shop: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-shop/
 - Übersicht: https://matthiasjungmann9-pixel.github.io/fivr-websites/
 - Repository (Code): https://github.com/matthiasjungmann9-pixel/fivr-websites
@@ -67,6 +67,7 @@ Ausnahme: das Vorschaubild für WhatsApp/Instagram-Links (`og:image` in `index.h
 |---|---|
 | `DROP_DATE` | Countdown-Ziel. Steht auf `2026-12-12T18:00:00+01:00` (18:00 Berlin). |
 | `PREORDER_URL` | Wohin es nach Ablauf geht. GitHub Pages: `'../fivr-prelaunch/'`, auf Strato die Domain. |
+| `PASSWORT` | Passwort für „Enter with password“ (führt vorab zur Vorbestellung). Einfacher Schutz, steht lesbar im Code. |
 | `AUTO_WEITERLEITEN` | `true` = nach Ablauf automatisch zur Vorbestellung. |
 | `FORM_ENDPOINT` | Formspree-URL für die E-Mail-Erinnerung. Leer = Demo-Modus. |
 | `SOCIAL` | Instagram- und TikTok-Links. |
