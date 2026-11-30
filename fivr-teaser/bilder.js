@@ -20,7 +20,7 @@
 
 window.FIVR_BILDER = {
 
-  // "Sneak peek": diese Bilder gleiten beim Runterscrollen seitlich durch (text = Beschriftung)
+  // "Sneak peek": diese Bilder fliegen beim Runterscrollen ein (text = Beschriftung)
   vorschau: [
     { bild: 'img/street-black-solo',  text: 'Black' },
     { bild: 'img/street-navy-solo',   text: 'Navy' },

@@ -129,64 +129,53 @@ mark.addEventListener('click', () => { turns += 1; applySpin(); });
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 })();
 
-/* ---------- 2. Sneak peek ---------- */
+/* ---------- 2. Sneak peek: Bilder fliegen ein ---------- */
 (function peek() {
-  const sec = $('[data-peek]'), track = $('[data-track]');
-  if (!sec || !track) return;
+  const track = $('[data-track]');
+  if (!track) return;
   const items = (BILDER.vorschau || []).filter(x => x && x.bild);
   const pad = n => String(n).padStart(2, '0');
   const cards = [];
   items.forEach((it, i) => {
     const f = document.createElement('figure');
     f.className = 'card';
-    f.innerHTML = `<div class="card__img"></div><figcaption class="card__cap"><span>${pad(i + 1)}</span><b>${it.text || ''}</b></figcaption>`;
-    const img = makeImg(it.bild, '(min-width: 960px) 40vw, 80vw', `FIVR. Drop 01 sneak peek${it.text ? ', ' + it.text : ''}`, i < 2);
+    f.innerHTML = `<div class="card__fly"><div class="card__img"></div><figcaption class="card__cap"><span>${pad(i + 1)}</span><b>${it.text || ''}</b></figcaption></div>`;
+    const img = makeImg(it.bild, '(min-width: 900px) 33vw, 50vw', `FIVR. Drop 01 sneak peek${it.text ? ', ' + it.text : ''}`);
     if (img) $('.card__img', f).appendChild(img);
     track.appendChild(f); cards.push(f);
   });
   if (BILDER.geheim) {
     const f = document.createElement('figure');
     f.className = 'card card--locked';
-    f.innerHTML = `<div class="card__img"><div class="card__lock"><svg aria-hidden="true"><use href="#clover"/></svg><b>Locked</b><span>Revealed ${dateShort}</span></div></div><figcaption class="card__cap"><span>${pad(cards.length + 1)}</span><b>???</b></figcaption>`;
-    const img = makeImg(BILDER.geheim, '(min-width: 960px) 40vw, 80vw', '');
+    f.innerHTML = `<div class="card__fly"><div class="card__img"><div class="card__lock"><svg aria-hidden="true"><use href="#clover"/></svg><b>Locked</b><span>Revealed ${dateShort}</span></div></div><figcaption class="card__cap"><span>${pad(cards.length + 1)}</span><b>???</b></figcaption></div>`;
+    const img = makeImg(BILDER.geheim, '(min-width: 900px) 33vw, 50vw', '');
     if (img) $('.card__img', f).prepend(img);
     track.appendChild(f); cards.push(f);
   }
-  const n = cards.length;
-  sec.style.setProperty('--n', Math.max(n - 1, 1));
-  $('[data-peek-n]').textContent = pad(n);
-  const counter = $('[data-peek-i]'), bar = $('[data-peek-bar]');
+  $('[data-peek-n]').textContent = `${pad(cards.length)} pictures`;
 
-  if (reduceMotion || !n) { document.body.classList.add('no-pin'); return; }
+  // Startposition je Bild: abwechselnd von links/rechts, unterschiedlich gedreht
+  const FROM = [[-60, 70, -14], [60, 110, 12], [-40, 140, 9], [70, 60, -10], [-70, 120, 16], [40, 90, -12]];
+  cards.forEach((c, i) => {
+    const [x, y, r] = FROM[i % FROM.length];
+    c.style.setProperty('--fx', `${x * 0.6}vw`);
+    c.style.setProperty('--fy', `${y}px`);
+    c.style.setProperty('--fr', `${r}deg`);
+  });
 
-  let ticking = false, last = -1;
-  const update = () => {
-    const vw = window.innerWidth;
-    const r = sec.getBoundingClientRect();
-    const total = sec.offsetHeight - window.innerHeight;
-    const p = clamp(-r.top / total, 0, 1);
-    const max = Math.max(0, track.scrollWidth - vw);
-    track.style.transform = `translate3d(${(-p * max).toFixed(1)}px, 0, 0)`;
-    bar.style.transform = `scaleX(${p.toFixed(4)})`;
-    let best = 0, bestD = Infinity;
-    cards.forEach((c, i) => {
-      const cr = c.getBoundingClientRect();
-      const d = (cr.left + cr.width / 2 - vw / 2) / vw;   // -1 … 1: Abstand zur Bildschirmmitte
-      const a = Math.min(Math.abs(d), 1);
-      const box = c.firstElementChild;
-      box.style.transform = `scale(${(1 - a * 0.1).toFixed(3)}) rotate(${(d * 3).toFixed(2)}deg)`;
-      box.style.setProperty('--zoom', (1.04 + a * 0.12).toFixed(3));
-      c.style.opacity = (1 - a * 0.55).toFixed(3);
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = i; }
+  if (reduceMotion || !('IntersectionObserver' in window)) { cards.forEach(c => c.classList.add('is-in')); return; }
+  // Was gleichzeitig sichtbar wird, fliegt kurz nacheinander ein
+  let batch = 0, batchTimer = null;
+  const io = new IntersectionObserver((entries) => {
+    entries.filter(e => e.isIntersecting).forEach(e => {
+      e.target.style.setProperty('--fd', `${batch * 0.12}s`);
+      e.target.classList.add('is-in');
+      io.unobserve(e.target);
+      batch++;
+      clearTimeout(batchTimer); batchTimer = setTimeout(() => { batch = 0; }, 150);
     });
-    if (best !== last) { counter.textContent = pad(best + 1); last = best; }
-    ticking = false;
-  };
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-  window.addEventListener('scroll', req, { passive: true });
-  window.addEventListener('resize', req);
-  window.addEventListener('load', req);
-  update();
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.15 });
+  cards.forEach(c => io.observe(c));
 })();
 
 /* ---------- Einblenden beim Scrollen ---------- */

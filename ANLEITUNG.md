@@ -2,7 +2,7 @@
 
 Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00 und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen gleiten die Sneak-Peek-Bilder seitlich durch, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00 und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen fliegen die Sneak-Peek-Bilder ein, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
 2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Optional: E-Mails zu Drops/Angeboten und Kundenkonto (Einladung zum Shop-Start). Countdown bis zur Shop-Eröffnung.
 3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
 
