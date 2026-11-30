@@ -97,6 +97,20 @@ function buildClover(svg) {
   }
 }
 
+/* ---------- Danke-Animation nach dem Absenden ----------
+   Die fünf Blätter fliegen von außen zum Kleeblatt zusammen, es rastet mit einer Fünftel-Drehung ein,
+   ein feiner goldener Ring und Funken gehen nach außen. */
+function thanksAnim(box) {
+  if (!box) return;
+  const blaetter = [0, 1, 2, 3, 4].map(i =>
+    `<g transform="rotate(${i * 72})"><path class="ty__leaf" style="--i:${i}" d="${LEAF}"/></g>`).join('');
+  const funken = Array.from({ length: 10 }, (_, i) =>
+    `<g transform="rotate(${i * 36 + 18})"><line class="ty__spark" style="--i:${i % 2}" x1="0" y1="-50" x2="0" y2="-58"/></g>`).join('');
+  box.innerHTML = `<svg viewBox="-80 -80 160 160" aria-hidden="true">
+    <circle class="ty__ring" r="46"/>${funken}
+    <g class="ty__spin">${blaetter}</g></svg>`;
+}
+
 /* ---------- Bilder aus bilder.js einsetzen ---------- */
 /**
  * 'img/name'          -> optimierte Version (img/name-800.webp + img/name-1600.webp)
@@ -449,7 +463,7 @@ if (sgRoot) {
     if (data) $('[data-summary]').textContent = [pieces[data.piece][0], names[data.colorway], data.size].join(' · ');
     form.hidden = true;
     const s = $('[data-success]');
-    buildClover($('[data-clover-pop]', s));
+    thanksAnim($('[data-thanks]', s));
     s.hidden = false;
     s.focus({ preventScroll: true });
     s.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });

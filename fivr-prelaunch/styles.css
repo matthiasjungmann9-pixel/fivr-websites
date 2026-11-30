@@ -685,3 +685,24 @@ body.has-sheet { overflow: hidden; }
 
 .form-soon { margin-top: clamp(28px, 4vh, 44px); padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; color: var(--muted); }
 
+
+/* ---------- Danke-Animation ---------- */
+.ty { width: 132px; height: 132px; margin: 0 auto -6px; }
+.ty svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.ty__leaf { fill: var(--text); opacity: 0; transform-origin: 0 0;
+  animation: ty-leaf .9s calc(var(--i) * .09s) cubic-bezier(.3, 1.35, .45, 1) forwards; }
+.ty__spin { transform-origin: 0 0; animation: ty-spin 1.1s .85s cubic-bezier(.65, 0, .35, 1) both; }
+.ty__ring { fill: none; stroke: var(--gold); stroke-width: 1.2; opacity: 0; transform-origin: 0 0;
+  animation: ty-ring 1.2s 1.35s cubic-bezier(.2, .7, .1, 1) forwards; }
+.ty__spark { stroke: var(--gold); stroke-width: 2; stroke-linecap: round; opacity: 0;
+  animation: ty-spark .9s calc(1.4s + var(--i) * .08s) cubic-bezier(.2, .7, .1, 1) forwards; }
+@keyframes ty-leaf { from { opacity: 0; transform: translateY(-46px) rotate(-35deg) scale(.35); } 35% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes ty-spin { from { transform: rotate(-72deg) scale(.92); } 60% { transform: rotate(6deg) scale(1.04); } to { transform: none; } }
+@keyframes ty-ring { from { opacity: .9; transform: scale(.55); } to { opacity: 0; transform: scale(1.5); } }
+@keyframes ty-spark { from { opacity: 1; transform: translateY(6px); } to { opacity: 0; transform: translateY(-16px); } }
+.ty__spark { transform-origin: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .ty__leaf { animation: none; opacity: 1; }
+  .ty__spin, .ty__ring, .ty__spark { animation: none; }
+}
+.ty--links { margin: 0 0 -4px -8px; width: 112px; height: 112px; }

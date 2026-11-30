@@ -298,6 +298,20 @@ document.addEventListener('click', (e) => {
   });
 })();
 
+/* ---------- Danke-Animation nach dem Absenden ----------
+   Die fünf Blätter fliegen von außen zum Kleeblatt zusammen, es rastet mit einer Fünftel-Drehung ein,
+   ein feiner goldener Ring und Funken gehen nach außen. */
+function thanksAnim(box) {
+  if (!box) return;
+  const blaetter = [0, 1, 2, 3, 4].map(i =>
+    `<g transform="rotate(${i * 72})"><path class="ty__leaf" style="--i:${i}" d="${LEAF}"/></g>`).join('');
+  const funken = Array.from({ length: 10 }, (_, i) =>
+    `<g transform="rotate(${i * 36 + 18})"><line class="ty__spark" style="--i:${i % 2}" x1="0" y1="-50" x2="0" y2="-58"/></g>`).join('');
+  box.innerHTML = `<svg viewBox="-80 -80 160 160" aria-hidden="true">
+    <circle class="ty__ring" r="46"/>${funken}
+    <g class="ty__spin">${blaetter}</g></svg>`;
+}
+
 /* ---------- E-Mail-Anmeldung ---------- */
 (function remind() {
   const form = $('[data-remind]');
@@ -321,7 +335,7 @@ document.addEventListener('click', (e) => {
   form.email.addEventListener('input', clear);
 
   const showSuccess = () => {
-    buildClover($('[data-clover-done]'));
+    thanksAnim($('[data-thanks]'));
     form.hidden = true;
     const s = $('[data-success]');
     s.hidden = false;
