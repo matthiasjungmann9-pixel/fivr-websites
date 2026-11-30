@@ -1436,14 +1436,14 @@ const LEGAL_NAV = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], [
 const LEGAL = {
   impressum: { title: 'Impressum', html: `
     <h2>Angaben gemäß § 5 DDG</h2>
-    <p>[Vorname Nachname]<br>FIVR. Clothing<br>[Straße Hausnummer]<br>[PLZ Ort]<br>Deutschland</p>
+    <p>Amir Sultani<br>FIVR. Clothing<br>Professor-Rippel-Straße 59<br>55765 Birkenfeld<br>Deutschland</p>
     <h2>Kontakt</h2>
-    <p>E-Mail: [E-Mail]<br>Telefon: [Telefonnummer]</p>
+    <p>E-Mail: <a href="mailto:support@fivr-clothing.com">support@fivr-clothing.com</a><br>Telefon: +49 1556 2121502</p>
     <h2>Umsatzsteuer</h2>
     <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr., falls vorhanden]</p>
     <p>[Alternativ bei Kleinunternehmerregelung: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Dann im Shop "Incl. VAT" entfernen.]</p>
     <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
-    <p>[Vorname Nachname], [Straße Hausnummer], [PLZ Ort]</p>
+    <p>Amir Sultani, Professor-Rippel-Straße 59, 55765 Birkenfeld</p>
     <h2>Verbraucherstreitbeilegung</h2>
     <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h2>Haftung für Links</h2>
@@ -1451,9 +1451,9 @@ const LEGAL = {
 
   datenschutz: { title: 'Datenschutzerklärung', html: `
     <h2>1. Verantwortlicher</h2>
-    <p>[Vorname Nachname], FIVR. Clothing, [Straße Hausnummer], [PLZ Ort], E-Mail: [E-Mail]</p>
+    <p>Amir Sultani, FIVR. Clothing, Professor-Rippel-Straße 59, 55765 Birkenfeld, E-Mail: <a href="mailto:support@fivr-clothing.com">support@fivr-clothing.com</a></p>
     <h2>2. Hosting und Server-Logfiles</h2>
-    <p>Diese Website wird bei [Hosting-Anbieter, z. B. STRATO AG, Berlin] gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser, Betriebssystem, Referrer). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Die Logfiles werden nach [Anzahl] Tagen gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.</p>
+    <p>Diese Website wird bei STRATO AG, Otto-Ostrowski-Straße 7, 10249 Berlin gehostet. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser, Betriebssystem, Referrer). Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Die Logfiles werden nur so lange gespeichert, wie es dafür nötig ist, und danach gelöscht. Mit dem Hoster besteht ein Vertrag zur Auftragsverarbeitung.</p>
     <h2>3. Warenkorb und Abstimmung (lokaler Speicher)</h2>
     <p>Dein Warenkorb und deine Stimme bei "Next Colorways" werden ausschließlich im lokalen Speicher deines Browsers (localStorage) abgelegt und nicht an uns übertragen. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst die Daten jederzeit über die Browsereinstellungen löschen. Es werden keine Cookies gesetzt.</p>
     <h2>4. Bestellungen</h2>
@@ -1469,11 +1469,11 @@ const LEGAL = {
     <p>Wir verlinken auf Instagram und TikTok. Es handelt sich um einfache Links; Daten werden erst übertragen, wenn du den Link anklickst.</p>
     <h2>9. Deine Rechte</h2>
     <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO) sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
-    <p>Stand: [Datum]</p>` },
+    <p>Stand: 30.11.2026</p>` },
 
   agb: { title: 'Allgemeine Geschäftsbedingungen', html: `
     <h2>§ 1 Geltungsbereich</h2>
-    <p>Diese AGB gelten für alle Bestellungen über den Online-Shop FIVR. ([Domain]) zwischen [Vorname Nachname], FIVR. Clothing, [Straße Hausnummer], [PLZ Ort] (nachfolgend "wir") und Verbrauchern (§ 13 BGB).</p>
+    <p>Diese AGB gelten für alle Bestellungen über den Online-Shop FIVR. (fivr-clothing.com) zwischen Amir Sultani, FIVR. Clothing, Professor-Rippel-Straße 59, 55765 Birkenfeld (nachfolgend "wir") und Verbrauchern (§ 13 BGB).</p>
     <h2>§ 2 Vertragsschluss</h2>
     <p>Die Darstellung der Produkte im Shop ist kein rechtlich bindendes Angebot, sondern eine Aufforderung zur Bestellung. Mit Klick auf den Button "[zahlungspflichtig bestellen]" gibst du eine verbindliche Bestellung ab. Wir bestätigen den Eingang per E-Mail; der Vertrag kommt mit unserer Auftragsbestätigung oder dem Versand der Ware zustande.</p>
     <p>[Hinweis Minderjährige: Bestellungen von Minderjährigen nur mit Zustimmung der Erziehungsberechtigten. Regelung rechtlich prüfen lassen.]</p>
@@ -1495,7 +1495,7 @@ const LEGAL = {
     <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
     <h2>§ 11 Schlussbestimmungen</h2>
     <p>Es gilt deutsches Recht unter Ausschluss des UN-Kaufrechts. Bei Verbrauchern gilt diese Rechtswahl nur, soweit dadurch nicht zwingende Verbraucherschutzvorschriften des Staates ihres gewöhnlichen Aufenthalts entzogen werden.</p>
-    <p>Stand: [Datum]</p>` },
+    <p>Stand: 30.11.2026</p>` },
 
   widerruf: { title: 'Widerrufsbelehrung', html: `
     <div class="legal__box">
@@ -1514,7 +1514,7 @@ const LEGAL = {
     </div>
     <h2>Widerrufsrecht</h2>
     <p>Du hast das Recht, binnen vierzehn Tagen ohne Angabe von Gründen diesen Vertrag zu widerrufen. Die Widerrufsfrist beträgt vierzehn Tage ab dem Tag, an dem du oder ein von dir benannter Dritter, der nicht der Beförderer ist, die letzte Ware in Besitz genommen hast bzw. hat.</p>
-    <p>Um dein Widerrufsrecht auszuüben, musst du uns ([Vorname Nachname], FIVR. Clothing, [Straße Hausnummer], [PLZ Ort], E-Mail: [E-Mail], Telefon: [Telefonnummer]) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das beigefügte Muster-Widerrufsformular oder die Widerrufsfunktion oben verwenden, was jedoch nicht vorgeschrieben ist.</p>
+    <p>Um dein Widerrufsrecht auszuüben, musst du uns (Amir Sultani, FIVR. Clothing, Professor-Rippel-Straße 59, 55765 Birkenfeld, E-Mail: <a href="mailto:support@fivr-clothing.com">support@fivr-clothing.com</a>, Telefon: +49 1556 2121502) mittels einer eindeutigen Erklärung (z. B. ein mit der Post versandter Brief oder eine E-Mail) über deinen Entschluss, diesen Vertrag zu widerrufen, informieren. Du kannst dafür das beigefügte Muster-Widerrufsformular oder die Widerrufsfunktion oben verwenden, was jedoch nicht vorgeschrieben ist.</p>
     <p>Zur Wahrung der Widerrufsfrist reicht es aus, dass du die Mitteilung über die Ausübung des Widerrufsrechts vor Ablauf der Widerrufsfrist absendest.</p>
     <h2>Folgen des Widerrufs</h2>
     <p>Wenn du diesen Vertrag widerrufst, haben wir dir alle Zahlungen, die wir von dir erhalten haben, einschließlich der Lieferkosten (mit Ausnahme der zusätzlichen Kosten, die sich daraus ergeben, dass du eine andere Art der Lieferung als die von uns angebotene, günstigste Standardlieferung gewählt hast), unverzüglich und spätestens binnen vierzehn Tagen ab dem Tag zurückzuzahlen, an dem die Mitteilung über deinen Widerruf dieses Vertrags bei uns eingegangen ist. Für diese Rückzahlung verwenden wir dasselbe Zahlungsmittel, das du bei der ursprünglichen Transaktion eingesetzt hast, es sei denn, mit dir wurde ausdrücklich etwas anderes vereinbart; in keinem Fall werden dir wegen dieser Rückzahlung Entgelte berechnet.</p>
@@ -1524,7 +1524,7 @@ const LEGAL = {
     <p>Du musst für einen etwaigen Wertverlust der Waren nur aufkommen, wenn dieser Wertverlust auf einen zur Prüfung der Beschaffenheit, Eigenschaften und Funktionsweise der Waren nicht notwendigen Umgang mit ihnen zurückzuführen ist.</p>
     <h2>Muster-Widerrufsformular</h2>
     <p>(Wenn du den Vertrag widerrufen willst, dann fülle bitte dieses Formular aus und sende es zurück.)</p>
-    <p>An [Vorname Nachname], FIVR. Clothing, [Straße Hausnummer], [PLZ Ort], E-Mail: [E-Mail]:</p>
+    <p>An Amir Sultani, FIVR. Clothing, Professor-Rippel-Straße 59, 55765 Birkenfeld, E-Mail: <a href="mailto:support@fivr-clothing.com">support@fivr-clothing.com</a>:</p>
     <p>Hiermit widerrufe(n) ich/wir (*) den von mir/uns (*) abgeschlossenen Vertrag über den Kauf der folgenden Waren (*)<br>Bestellt am (*)/erhalten am (*)<br>Name des/der Verbraucher(s)<br>Anschrift des/der Verbraucher(s)<br>Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier)<br>Datum</p>
     <p>(*) Unzutreffendes streichen.</p>` },
 

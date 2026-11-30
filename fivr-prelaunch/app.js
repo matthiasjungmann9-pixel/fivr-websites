@@ -15,7 +15,7 @@ const TEASER_URL = '../fivr-teaser/';
 const DROP_DATE = '2027-01-05T18:00:00+01:00';
 
 // Wohin der Button nach Ablauf des Countdowns führt (Adresse des Shops).
-const SHOP_URL = 'https://fivr-clothing.de';
+const SHOP_URL = 'https://fivr-clothing.com';
 
 // Preise anzeigen? false = keine Preise (Vorbestellung ohne Preis), true = "Launch Price 89 €" sichtbar.
 const PREISE_ZEIGEN = true;

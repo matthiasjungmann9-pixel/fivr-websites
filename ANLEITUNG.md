@@ -120,6 +120,14 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 - Rechtstexte: alle `[Platzhalter]` ausfüllen. Teaser und Vorbestellung: jeweils in `index.html` (Impressum, Datenschutz). Shop: im `LEGAL`-Objekt in `app.js`.
 - Rechtstexte sind Muster. Vor dem Livegang rechtlich prüfen lassen.
 
+## Strato: fertiges Upload-Paket
+
+Im Ordner `FIVR-Websites` ausführen: `python strato-paket-bauen.py`. Das erzeugt `strato-upload/` und `FIVR-Strato-Upload.zip`:
+- Hauptverzeichnis = Coming soon (neues Design)
+- `/vorbestellung/` = Vorbestellung (vor dem 12.12. 18:00 nur mit Passwort, danach leitet Coming soon automatisch dorthin)
+
+Den **Inhalt** von `strato-upload/` per FileZilla ins Hauptverzeichnis der Domain fivr-clothing.com laden. Nach Änderungen (z. B. neue Bilder, Formular-Link) das Skript neu ausführen und wieder hochladen.
+
 ## Formspree-Endpoint holen und auf Strato hochladen
 
 1. Auf formspree.io kostenlos registrieren, „New Form“ anlegen, die URL `https://formspree.io/f/xxxxxxx` kopieren.
