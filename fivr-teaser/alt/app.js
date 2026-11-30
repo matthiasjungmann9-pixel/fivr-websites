@@ -26,7 +26,7 @@ const FORM_ENDPOINT = '';
 const FORM_MODE = 'json';
 
 // Umschalter unten rechts zwischen neuem und altem Design. false = ausblenden (z. B. zum echten Start).
-const DESIGN_UMSCHALTER = true;
+const DESIGN_UMSCHALTER = false;
 
 // Social-Links
 const SOCIAL = {
