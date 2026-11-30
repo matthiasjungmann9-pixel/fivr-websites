@@ -23,14 +23,14 @@ const PREISE_ZEIGEN = true;
 // Formular-Endpoint für die Vorbestellungen (z. B. Formspree).
 // Leer lassen = Demo-Modus (zeigt Erfolg, sendet nichts, Hinweis in der Konsole).
 // Formspree:  'https://formspree.io/f/DEINE_ID'
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://ed8cd1ec.sibforms.com/serve/MUIFAC_nMt3DPrkuySYKO8yNerrSBkRn0d1TG7Ab6rR3kA6hlOfQIpCSHUxA9RWzAE9MyXbP2vhAjVfv0cOHzZmBJHdCwgLQiviJEHHvW1M6hZqTMRYCcPCSsU3OhbNAEqceHRixc0UXK6DZI_jvDxEGsUxHxkgPQtAhWUUfT4ZYmV1EnrK1ssW5BQ3MVYvF5CBtZtekkgxQOSAUvA==';   // Brevo-Formular „Vorbestellung“ (Liste #4)
 
 // 'json' = Formspree & die meisten APIs | 'form' = klassischer Formular-POST | 'brevo' = Brevo-Formular
-const FORM_MODE = 'json';
+const FORM_MODE = 'brevo';
 
 // Nur für FORM_MODE 'brevo' (FORM_ENDPOINT = Adresse des Brevo-Formulars, ...sibforms.com/serve/...).
 // Links unser Feld, rechts der Feldname im Brevo-Formular. Feld nicht im Brevo-Formular = Zeile egal, Brevo ignoriert es.
-const BREVO_FELDER = { email: 'EMAIL', name: 'FIRSTNAME', piece: 'TEIL', colorway: 'FARBE', size: 'GROESSE', marketing: 'MARKETING', account: 'KONTO', consent: 'OPT_IN' };
+const BREVO_FELDER = { email: 'EMAIL', name: 'VORNAME', teil: 'TEIL', farbe: 'FARBE', size: 'GROESSE', marketing: 'MARKETING', account: 'KONTO' };
 
 // Social-Links
 const SOCIAL = {
@@ -492,6 +492,8 @@ if (sgRoot) {
       email,
       piece: form.piece.value,
       colorway: form.colorway.value,
+      teil: pieces[form.piece.value][0],        // lesbar für die Brevo-Liste, z. B. „Set“
+      farbe: names[form.colorway.value],        // z. B. „Navy“
       size,
       marketing: form.marketing.checked,   // E-Mails zu neuen Drops und Angeboten erlaubt
       account: form.account.checked,       // möchte ein Kundenkonto (Einladung zum Shop-Start)
@@ -517,7 +519,7 @@ if (sgRoot) {
             else if (v !== false && v != null && v !== '') body.append(feld, String(v));
           });
           body.append('email_address_check', '');   // Bot-Schutz von Brevo, muss leer sein
-          body.append('locale', 'en');
+          body.append('locale', 'de');
           const res = await fetch(FORM_ENDPOINT + (FORM_ENDPOINT.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body });
           const out = await res.json().catch(() => ({}));
           if (!res.ok || out.success === false) throw new Error('Brevo: ' + (out.message || ('HTTP ' + res.status)));

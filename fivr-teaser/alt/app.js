@@ -20,14 +20,14 @@ const PASSWORT = 'fivrtest';
 
 // Formular-Endpoint für die E-Mail-Erinnerung (z. B. Formspree: 'https://formspree.io/f/DEINE_ID').
 // Leer lassen = Demo-Modus (zeigt Erfolg, sendet nichts).
-const FORM_ENDPOINT = '';
+const FORM_ENDPOINT = 'https://ed8cd1ec.sibforms.com/serve/MUIFADAV-GkJviRQpX38rF_YU6Ih9smGrV0UipxrbwxkyS_41hCK_Uo_GrwmfAyYs16SFtM88EUnK93vgIBM-eKb1xMxI-QnDuUlggJFIFbMTve8OOj1iIegkwcKhtQZqou8GlcWy0oG-5-Qs3jahx762QLF32-W2DVvzu_ATfPD_3WauqkhrGPLZ7ihodwb9jDHfdlge_ba_h5Q2Q==';   // Brevo-Formular „Coming soon“ (Liste #3)
 
 // 'json' = Formspree & die meisten APIs | 'form' = klassischer Formular-POST | 'brevo' = Brevo-Formular
-const FORM_MODE = 'json';
+const FORM_MODE = 'brevo';
 
 // Nur für FORM_MODE 'brevo' (FORM_ENDPOINT = Adresse des Brevo-Formulars, ...sibforms.com/serve/...).
 // Links unser Feld, rechts der Feldname im Brevo-Formular. Feld nicht im Brevo-Formular = Zeile egal, Brevo ignoriert es.
-const BREVO_FELDER = { email: 'EMAIL', consent: 'OPT_IN', marketing: 'MARKETING' };
+const BREVO_FELDER = { email: 'EMAIL' };   // MARKETING ergänzen, sobald das Brevo-Formular das Feld hat: marketing: 'MARKETING'
 
 // Umschalter unten rechts zwischen neuem und altem Design. false = ausblenden (z. B. zum echten Start).
 const DESIGN_UMSCHALTER = false;
@@ -315,7 +315,7 @@ document.addEventListener('click', (e) => {
             else if (v !== false && v != null && v !== '') body.append(feld, String(v));
           });
           body.append('email_address_check', '');   // Bot-Schutz von Brevo, muss leer sein
-          body.append('locale', 'en');
+          body.append('locale', 'de');
           const res = await fetch(FORM_ENDPOINT + (FORM_ENDPOINT.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body });
           const out = await res.json().catch(() => ({}));
           if (!res.ok || out.success === false) throw new Error('Brevo: ' + (out.message || ('HTTP ' + res.status)));
