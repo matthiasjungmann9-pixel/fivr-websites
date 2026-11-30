@@ -5,3 +5,7 @@ neue-bilder/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Exporte für Gemini (nicht ins Repository)
+produktbilder-fuer-gemini/
+FIVR-Produktbilder.zip
