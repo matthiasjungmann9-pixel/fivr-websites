@@ -13,6 +13,7 @@ Die Seiten schalten sich nach Datum selbst um:
 ## Links (für Handy, iPad, zum Teilen)
 
 - Coming soon: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-teaser/
+- Coming soon, altes Design: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-teaser/alt/ (Umschalter „New / Old“ unten rechts auf beiden Seiten; ausblenden mit `DESIGN_UMSCHALTER = false` in `fivr-teaser/app.js` und `fivr-teaser/alt/app.js`)
 - Vorbestellung: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-prelaunch/ (vor dem 12.12. nur mit Passwort)
 - Shop: https://matthiasjungmann9-pixel.github.io/fivr-websites/fivr-shop/
 - Übersicht: https://matthiasjungmann9-pixel.github.io/fivr-websites/

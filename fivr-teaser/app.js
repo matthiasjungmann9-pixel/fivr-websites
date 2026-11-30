@@ -43,6 +43,9 @@ const SIZE_CHART = {
   pants: { name: 'Wide-Leg Pants', rows: [['Waist (half)', 33, 37, 39.5, 42, 44.5], ['Outseam', 99, 104, 106, 108, 110], ['Inseam', 70, 74, 75.5, 77, 78.5], ['Thigh', 32, 35, 36.5, 38, 39.5], ['Leg opening', 22, 24, 25, 26, 27]] },
 };
 
+// Umschalter unten rechts zwischen neuem und altem Design. false = ausblenden (z. B. zum echten Start).
+const DESIGN_UMSCHALTER = true;
+
 // Social-Links
 const SOCIAL = {
   instagram: 'https://instagram.com/fivr.clothing',
@@ -384,3 +387,5 @@ document.addEventListener('click', (e) => {
     }
   });
 })();
+
+if (!DESIGN_UMSCHALTER) document.querySelectorAll('[data-design-switch]').forEach(el => el.remove());
