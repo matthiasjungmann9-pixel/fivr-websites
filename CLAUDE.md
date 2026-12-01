@@ -69,7 +69,7 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 - Shop-Vorschau und altes Design sind bis 05.01.2027 nur im **internen Bereich** erreichbar:
   https://fivr-clothing.com/intern/ (Passwort wie Editor, `intern-schutz.js`, noindex, Band „kein Verkauf“),
   Shop unter `/intern/shop/`, altes Design unter `/intern/coming-soon/alt/`. Gebaut von `build_intern()` in `strato-paket-bauen.py`.
-- **Tägliche Anmeldeliste:** Geplante Aufgabe holt jeden Morgen mit `werkzeuge/brevo_liste.py` die Brevo-Listen und veröffentlicht sie
+- **Anmeldeliste:** Geplante Aufgaben („FIVR Anmeldeliste“ 7:42 Uhr mit Push, „FIVR Anmeldeliste tagsüber“ 9–23 Uhr alle 2 Std. ohne Push) holen mit `werkzeuge/brevo_liste.py` die Brevo-Listen und veröffentlicht sie
   im privaten Artifact „FIVR. Anmeldungen“ (https://claude.ai/artifact/HNpAr68NY4sqtw7NygEeSA, Seite `werkzeuge/anmeldungen/index.html`, Daten als `data.json`).
   Brevo-API-Schlüssel nur als Network secret der Cloud-Umgebung „fivr-websites“ (Host api.brevo.com, Header `api-key`), nie im Repo.
   **Echte Kontaktdaten nie ins Repository schreiben** (öffentlich!), `werkzeuge/anmeldungen/beispiel.json` enthält nur example.com-Beispiele.

@@ -169,7 +169,7 @@ Die Seiten senden dabei nur an Brevo (kein eigener Server). Newsletter und Count
 
 ## Tägliche Liste der Anmeldungen
 
-Jeden Morgen holt Claude automatisch die Anmeldungen aus Brevo und aktualisiert die private Seite
+Jeden Morgen um 7:42 Uhr (mit Push-Nachricht) und tagsüber alle 2 Stunden (9–23 Uhr) holt Claude automatisch die Anmeldungen aus Brevo und aktualisiert die private Seite
 **„FIVR. Anmeldungen“**: https://claude.ai/artifact/HNpAr68NY4sqtw7NygEeSA
 (Zahlen, Anmeldungen pro Tag, Vorbestellungen nach Farbe und Größe, durchsuchbare Liste).
 
