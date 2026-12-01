@@ -1,0 +1,223 @@
+{
+ "stand": "2026-12-01T06:42:00+00:00",
+ "beispiel": true,
+ "comingSoon": [
+  {
+   "email": "beispiel14@example.com",
+   "datum": "2026-12-01T06:06:13+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel09@example.com",
+   "datum": "2026-12-01T02:17:37+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel04@example.com",
+   "datum": "2026-11-30T20:57:15+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel23@example.com",
+   "datum": "2026-11-29T05:44:38+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel19@example.com",
+   "datum": "2026-11-28T09:53:38+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel15@example.com",
+   "datum": "2026-11-28T08:19:21+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel10@example.com",
+   "datum": "2026-11-27T08:47:38+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel17@example.com",
+   "datum": "2026-11-27T05:29:36+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel22@example.com",
+   "datum": "2026-11-26T05:20:24+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel07@example.com",
+   "datum": "2026-11-24T17:05:34+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel18@example.com",
+   "datum": "2026-11-23T17:31:15+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel08@example.com",
+   "datum": "2026-11-23T15:59:46+00:00",
+   "marketing": false,
+   "abgemeldet": true
+  },
+  {
+   "email": "beispiel13@example.com",
+   "datum": "2026-11-22T15:14:09+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel01@example.com",
+   "datum": "2026-11-22T13:24:18+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel20@example.com",
+   "datum": "2026-11-21T14:38:39+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel03@example.com",
+   "datum": "2026-11-20T22:05:38+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel11@example.com",
+   "datum": "2026-11-20T13:24:58+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel02@example.com",
+   "datum": "2026-11-20T03:30:53+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel12@example.com",
+   "datum": "2026-11-20T02:51:30+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel21@example.com",
+   "datum": "2026-11-18T18:24:10+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel06@example.com",
+   "datum": "2026-11-18T15:59:50+00:00",
+   "marketing": true,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel05@example.com",
+   "datum": "2026-11-18T01:43:55+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  },
+  {
+   "email": "beispiel16@example.com",
+   "datum": "2026-11-17T12:36:23+00:00",
+   "marketing": false,
+   "abgemeldet": false
+  }
+ ],
+ "vorbestellung": [
+  {
+   "vorname": "Noah (Beispiel)",
+   "email": "vorbestellung6@example.com",
+   "teil": "Set",
+   "farbe": "Black",
+   "groesse": "XL",
+   "marketing": false,
+   "konto": true,
+   "datum": "2026-11-30T23:58:16+00:00",
+   "abgemeldet": false
+  },
+  {
+   "vorname": "Lena (Beispiel)",
+   "email": "vorbestellung1@example.com",
+   "teil": "Set",
+   "farbe": "Grey",
+   "groesse": "XL",
+   "marketing": true,
+   "konto": false,
+   "datum": "2026-11-29T11:18:15+00:00",
+   "abgemeldet": false
+  },
+  {
+   "vorname": "Mia (Beispiel)",
+   "email": "vorbestellung3@example.com",
+   "teil": "Hoodie",
+   "farbe": "Burgundy",
+   "groesse": "L",
+   "marketing": false,
+   "konto": true,
+   "datum": "2026-11-29T09:13:32+00:00",
+   "abgemeldet": false
+  },
+  {
+   "vorname": "Jonas (Beispiel)",
+   "email": "vorbestellung2@example.com",
+   "teil": "Set",
+   "farbe": "Navy",
+   "groesse": "M",
+   "marketing": false,
+   "konto": false,
+   "datum": "2026-11-29T06:02:34+00:00",
+   "abgemeldet": false
+  },
+  {
+   "vorname": "Emma (Beispiel)",
+   "email": "vorbestellung7@example.com",
+   "teil": "Hoodie",
+   "farbe": "Burgundy",
+   "groesse": "M",
+   "marketing": false,
+   "konto": false,
+   "datum": "2026-11-26T17:52:26+00:00",
+   "abgemeldet": false
+  },
+  {
+   "vorname": "Sara (Beispiel)",
+   "email": "vorbestellung5@example.com",
+   "teil": "Pants",
+   "farbe": "Navy",
+   "groesse": "L",
+   "marketing": false,
+   "konto": true,
+   "datum": "2026-11-26T13:15:56+00:00",
+   "abgemeldet": false
+  },
+  {
+   "vorname": "Elias (Beispiel)",
+   "email": "vorbestellung4@example.com",
+   "teil": "Set",
+   "farbe": "Black",
+   "groesse": "M",
+   "marketing": false,
+   "konto": true,
+   "datum": "2026-11-25T10:17:08+00:00",
+   "abgemeldet": false
+  }
+ ]
+}

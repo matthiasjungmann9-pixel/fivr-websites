@@ -1,0 +1,184 @@
+<meta charset="utf-8">
+<title>FIVR. Anmeldungen</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the operator's daily look at who signed up
+   IDEA the brand's own dark site turned into a back-office ledger
+   PICTURE sign-ups per day for 14 days, stacked by list, newest day lit
+   COLOUR brand ground #0e0e10, off-white ink, gold only for the new / pre-orders
+   TYPE Anton for title and big figures, Inter Tight for text, JetBrains Mono for numbers
+   LAYOUT laptop: title + figures across, chart full width, matrix beside nothing, list below; phone: stacked */
+:root{color-scheme:dark;--bg:#0e0e10;--panel:#16161a;--line:#2a2a2e;--ink:#ecebe6;--mute:#9a99a0;--gold:#c2a46b;--red:#d98a8e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:44px;height:44px;fill:var(--ink);flex:none}
+h1{margin:0;font:400 clamp(34px,5vw,52px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
+.stand{margin:4px 0 0;color:var(--mute);font-size:14px}
+.note{margin:18px 0 0;padding:10px 14px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
+.kpi{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+.kpi b{display:block;font:400 clamp(34px,5vw,46px)/1 Anton,Impact,sans-serif}
+.kpi span{display:block;margin-top:6px;color:var(--mute);font-size:14px}
+.kpi.gold b{color:var(--gold)}
+h2{margin:0 0 4px;font:600 20px/1.25 "Inter Tight",sans-serif}
+.sub{margin:0 0 16px;color:var(--mute);font-size:14px}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:220px;padding-top:22px;border-bottom:1px solid var(--line)}
+.day{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
+.day i{display:block;border-radius:4px 4px 0 0;background:#55545a}
+.day i.v{background:var(--gold);border-radius:0}
+.day i.v:first-child{border-radius:4px 4px 0 0}
+.day.today i{background:var(--ink)}
+.day.today i.v{background:var(--gold)}
+.day em{position:absolute;left:0;right:0;text-align:center;font:500 13px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--ink)}
+.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin-top:6px;color:var(--mute);font:400 12px/1.2 "JetBrains Mono",monospace;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;color:var(--mute);font-size:14px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--c)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td.n,th.n{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx td.n{position:relative}
+.mx td.n span{position:relative}
+.mx td.n::before{content:"";position:absolute;inset:3px;border-radius:6px;background:var(--gold);opacity:var(--o,0)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
+.tab{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:500 15px "Inter Tight",sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:16px "Inter Tight",sans-serif}
+.mail{overflow-wrap:anywhere}
+.new{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold);color:#141210;font-size:12px;font-weight:600}
+.off{color:var(--red)}
+.empty{padding:22px 0;color:var(--mute)}
+.yes{color:var(--ink)}.no{color:var(--mute)}
+@media(max-width:600px){
+ table{font-size:13px}th,td{padding:6px 4px}
+ .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
+ .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
+ .stack td::before{content:attr(data-l);color:var(--mute)}
+ .days span:nth-child(even){visibility:hidden}
+ .chart,.days{gap:3px}
+}
+</style>
+
+<header class="band"><div class="wrap">
+  <div class="head">
+    <div class="brand">
+      <svg viewBox="-60 -60 120 120" aria-hidden="true" id="mark"></svg>
+      <div><h1>Anmeldungen</h1><p class="stand" id="stand">Lade …</p></div>
+    </div>
+  </div>
+  <p class="note" id="note" hidden>Beispieldaten: So sieht die Liste aus. Ab dem ersten täglichen Abruf aus Brevo stehen hier die echten Anmeldungen.</p>
+  <div class="kpis" id="kpis"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap grid2">
+  <div>
+    <h2 id="chartTitle">Anmeldungen pro Tag</h2>
+    <p class="sub">Letzte 14 Tage, nach dem Tag der Anmeldung</p>
+    <div class="chart" id="chart"></div>
+    <div class="days" id="days"></div>
+    <div class="legend"><span style="--c:#55545a">Coming soon</span><span style="--c:var(--gold)">Vorbestellung</span></div>
+  </div>
+  <div>
+    <h2>Vorbestellungen nach Farbe und Größe</h2>
+    <p class="sub">Hilft bei der Planung der Stückzahlen</p>
+    <div class="scroll"><table class="mx" id="mx"></table></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="tools">
+    <button class="tab" id="t-cs" aria-pressed="true">Coming soon</button>
+    <button class="tab" id="t-vb" aria-pressed="false">Vorbestellung</button>
+    <label for="q" style="position:absolute;left:-9999px">Suchen</label>
+    <input type="search" id="q" placeholder="Suchen (E-Mail, Name, Farbe …)">
+  </div>
+  <div class="scroll"><table class="stack" id="list"></table></div>
+</div></section>
+
+<script>
+{
+const LEAF = 'M0.8 -1.9C1.3 -2.2 1.8 -3.3 2.4 -4C2.9 -4.8 3.4 -5.5 3.9 -6.2C4.3 -6.9 4.8 -7.6 5.1 -8.4C5.3 -9.2 5.1 -10.2 5.3 -11.1C5.5 -11.9 6 -12.7 6.3 -13.4C6.7 -14.2 7 -15 7.4 -15.8C7.8 -16.6 8.1 -17.4 8.5 -18.1C8.9 -18.9 9.4 -19.6 9.9 -20.3C10.4 -21 10.9 -21.8 11.5 -22.4C12.1 -23.1 12.8 -23.8 13.4 -24.5C14 -25.1 14.6 -25.8 15.2 -26.5C15.8 -27.2 16.4 -27.9 17 -28.5C17.6 -29.2 18.1 -29.9 18.6 -30.6C19.2 -31.4 19.6 -32.1 20.1 -32.9C20.5 -33.6 20.9 -34.4 21.3 -35.1C21.6 -35.9 21.9 -36.7 22.2 -37.5C22.5 -38.4 22.7 -39.2 22.9 -40.1C23 -40.9 23.1 -41.9 23.1 -42.7C23.1 -43.6 23 -44.6 22.8 -45.4C22.6 -46.3 22.3 -47.1 21.9 -47.8C21.5 -48.6 21 -49.3 20.4 -50C19.8 -50.7 19.2 -51.4 18.5 -52C17.8 -52.6 17.1 -53 16.3 -53.4C15.5 -53.7 14.6 -53.8 13.7 -53.9C12.8 -54 11.9 -54 11 -53.9C10.1 -53.9 9.2 -53.8 8.4 -53.5C7.5 -53.3 6.8 -52.9 6 -52.5C5.2 -52.2 4.4 -51.8 3.6 -51.5C2.9 -51.1 2.2 -50.4 1.4 -50.2C0.6 -50 -0.4 -49.9 -1.2 -50.1C-2 -50.3 -2.7 -50.9 -3.5 -51.3C-4.3 -51.7 -5 -52.1 -5.8 -52.5C-6.6 -52.8 -7.4 -53.2 -8.2 -53.5C-9 -53.7 -9.9 -53.8 -10.8 -53.9C-11.7 -54 -12.7 -54.1 -13.6 -54C-14.4 -53.9 -15.3 -53.7 -16.1 -53.4C-16.9 -53.1 -17.7 -52.7 -18.4 -52.2C-19.1 -51.6 -19.7 -50.9 -20.3 -50.2C-20.9 -49.5 -21.5 -48.8 -21.9 -48.1C-22.3 -47.3 -22.7 -46.5 -22.9 -45.7C-23.1 -44.8 -23.2 -43.9 -23.2 -43C-23.2 -42.1 -23.1 -41.2 -23 -40.3C-22.8 -39.4 -22.7 -38.6 -22.4 -37.8C-22.2 -36.9 -21.8 -36.2 -21.4 -35.4C-21.1 -34.6 -20.7 -33.8 -20.3 -33.1C-19.8 -32.3 -19.4 -31.6 -18.9 -30.8C-18.4 -30.1 -17.8 -29.4 -17.3 -28.7C-16.7 -28 -16 -27.4 -15.4 -26.7C-14.8 -26 -14.3 -25.3 -13.6 -24.7C-13 -24 -12.3 -23.3 -11.7 -22.7C-11.1 -22 -10.6 -21.3 -10.1 -20.5C-9.6 -19.8 -9.1 -19.1 -8.7 -18.3C-8.3 -17.6 -8 -16.8 -7.6 -16C-7.2 -15.2 -6.8 -14.5 -6.5 -13.7C-6.1 -12.9 -5.7 -12.1 -5.5 -11.3C-5.2 -10.5 -5.3 -9.5 -5.1 -8.7C-4.9 -7.9 -4.5 -7.2 -4 -6.4C-3.6 -5.7 -3 -5 -2.5 -4.3C-2 -3.6 -1.5 -2.5 -0.9 -2.1C-0.4 -1.8 0.2 -1.6 0.8 -1.9Z';
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+$('mark').innerHTML = [0,1,2,3,4].map(i => `<path d="${LEAF}" transform="rotate(${i*72})"/>`).join('');
+const fmt = d => new Date(d).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const dayKey = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
+let D = null, tab = 'cs';
+
+function render() {
+  const stand = new Date(D.stand), seit = stand - 864e5;
+  const cs = D.comingSoon, vb = D.vorbestellung;
+  const aktiv = cs.filter(c => !c.abgemeldet);
+  const neu = x => new Date(x.datum) >= seit;
+  $('stand').textContent = 'Stand ' + fmt(D.stand) + ' Uhr';
+  $('note').hidden = !D.beispiel;
+  const k = [
+    [aktiv.length, 'Coming soon angemeldet'],
+    [cs.filter(neu).length + vb.filter(neu).length, 'neu in den letzten 24 Std.', 'gold'],
+    [vb.length, 'Vorbestellungen'],
+    [aktiv.filter(c => c.marketing).length + vb.filter(c => c.marketing && !c.abgemeldet).length, 'dürfen Werbung bekommen'],
+  ];
+  $('kpis').innerHTML = k.map(([n, t, c]) => `<div class="kpi ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('');
+
+  // 14 Tage
+  const tage = [];
+  for (let i = 13; i >= 0; i--) tage.push(dayKey(stand - i * 864e5));
+  const zaehl = (arr, t) => arr.filter(x => dayKey(x.datum) === t).length;
+  const werte = tage.map(t => [zaehl(cs, t), zaehl(vb, t)]);
+  const max = Math.max(1, ...werte.map(([a, b]) => a + b));
+  $('chart').innerHTML = werte.map(([a, b], i) => {
+    const h = (a + b) / max * 100;
+    return `<div class="day ${i === 13 ? 'today' : ''}" title="${tage[i]}: ${a} Coming soon, ${b} Vorbestellung">
+      ${a + b ? `<em style="bottom:calc(${h}% + 4px)">${a + b}</em>` : ''}
+      ${b ? `<i class="v" style="height:${b / max * 100}%"></i>` : ''}${a ? `<i style="height:${a / max * 100}%"></i>` : ''}</div>`;
+  }).join('');
+  $('days').innerHTML = tage.map(t => `<span>${t.slice(8)}.${t.slice(5, 7)}</span>`).join('');
+  $('chartTitle').textContent = `${werte.reduce((s, [a, b]) => s + a + b, 0)} Anmeldungen in 14 Tagen`;
+
+  // Farbe x Größe
+  const farben = ['Black', 'Navy', 'Burgundy', 'Grey'], groessen = ['XS', 'S', 'M', 'L', 'XL'];
+  const n = (f, g) => vb.filter(x => x.farbe === f && x.groesse === g).length;
+  const mmax = Math.max(1, ...farben.flatMap(f => groessen.map(g => n(f, g))));
+  $('mx').innerHTML = `<thead><tr><th>Farbe</th>${groessen.map(g => `<th class="n">${g}</th>`).join('')}<th class="n">Summe</th></tr></thead><tbody>` +
+    farben.map(f => `<tr><td>${f}</td>${groessen.map(g => { const v = n(f, g); return `<td class="n" style="--o:${v ? .15 + .55 * v / mmax : 0}"><span>${v || '·'}</span></td>`; }).join('')}<td class="n">${vb.filter(x => x.farbe === f).length}</td></tr>`).join('') + '</tbody>';
+  liste();
+}
+
+function liste() {
+  const q = $('q').value.trim().toLowerCase();
+  const seit = new Date(D.stand) - 864e5;
+  const treffer = x => !q || Object.values(x).join(' ').toLowerCase().includes(q);
+  const neuTag = x => new Date(x.datum) >= seit ? '<span class="new">neu</span>' : '';
+  const jn = v => v ? '<span class="yes">ja</span>' : '<span class="no">nein</span>';
+  let head, rows;
+  if (tab === 'cs') {
+    head = ['E-Mail', 'Angemeldet', 'Werbung', 'Status'];
+    rows = D.comingSoon.filter(treffer).map(x => [esc(x.email) + neuTag(x), fmt(x.datum), jn(x.marketing), x.abgemeldet ? '<span class="off">abgemeldet</span>' : 'aktiv']);
+  } else {
+    head = ['Vorname', 'E-Mail', 'Teil', 'Farbe', 'Größe', 'Werbung', 'Konto', 'Datum'];
+    rows = D.vorbestellung.filter(treffer).map(x => [esc(x.vorname) + neuTag(x), esc(x.email), esc(x.teil), esc(x.farbe), esc(x.groesse), jn(x.marketing), jn(x.konto), fmt(x.datum)]);
+  }
+  $('list').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+    (rows.length ? rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}" class="${head[i] === 'E-Mail' ? 'mail' : ''}">${c}</td>`).join('')}</tr>`).join('')
+      : `<tr><td class="empty" colspan="${head.length}">${q ? 'Nichts gefunden.' : 'Noch keine Anmeldungen.'}</td></tr>`) + '</tbody>';
+}
+
+const setTab = t => { tab = t; $('t-cs').setAttribute('aria-pressed', t === 'cs'); $('t-vb').setAttribute('aria-pressed', t === 'vb'); liste(); };
+$('t-cs').addEventListener('click', () => setTab('cs'));
+$('t-vb').addEventListener('click', () => setTab('vb'));
+$('q').addEventListener('input', () => D && liste());
+
+fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => { D = d; render(); })
+  .catch(() => { $('stand').textContent = 'Die Daten konnten nicht geladen werden.'; });
+}
+</script>

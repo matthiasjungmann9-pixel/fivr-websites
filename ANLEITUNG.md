@@ -166,3 +166,14 @@ Den **Inhalt** von `strato-upload/` per FileZilla ins Hauptverzeichnis der Domai
 5. Mit einer eigenen Adresse testen: Kontakt steht sofort in der Liste, die Begrüßungs-E-Mail kommt an.
 
 Die Seiten senden dabei nur an Brevo (kein eigener Server). Newsletter und Countdown-Mails werden in Brevo unter „Kampagnen“ verschickt.
+
+## Tägliche Liste der Anmeldungen
+
+Jeden Morgen holt Claude automatisch die Anmeldungen aus Brevo und aktualisiert die private Seite
+**„FIVR. Anmeldungen“**: https://claude.ai/artifact/HNpAr68NY4sqtw7NygEeSA
+(Zahlen, Anmeldungen pro Tag, Vorbestellungen nach Farbe und Größe, durchsuchbare Liste).
+
+Dafür muss einmal der Brevo-API-Schlüssel in der Cloud-Umgebung „fivr-websites“ hinterlegt sein
+(claude.ai/code → Umgebung bearbeiten → Network secrets: Host `api.brevo.com`, Header `api-key`, Wert = Schlüssel).
+Technik: `werkzeuge/brevo_liste.py` (holt die Daten), `werkzeuge/anmeldungen/index.html` (die Seite).
+Echte Kontaktdaten kommen nie ins Repository.
