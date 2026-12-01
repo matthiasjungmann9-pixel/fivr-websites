@@ -1,7 +1,9 @@
 # FIVR. – Regeln für Claude
 
 Diese Datei liest Claude bei jeder neuen Sitzung automatisch. Sie hält fest, wie an diesem Projekt gearbeitet wird.
-Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusammenfassung (z. B. für einen neuen Account) in `UEBERGABE.md`.
+Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusammenfassung in `UEBERGABE.md`.
+**Neuer Account / Einrichtung:** Sagt der Nutzer, er ist in einem neuen Claude-Account, gib zuerst die Checkliste aus
+`UEBERGABE.md` Abschnitt 0 aus und geh sie Schritt für Schritt mit ihm durch.
 
 ## Wer und was
 

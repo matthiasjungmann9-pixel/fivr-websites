@@ -6,19 +6,40 @@ Die festen Arbeitsregeln stehen in `CLAUDE.md`, die Bedienung für Menschen in `
 
 ---
 
-## 0. So startest du im neuen Account
+## 0. Neuer Account: Einrichtung
 
-1. GitHub mit dem neuen Claude-Account verbinden und das Repository `matthiasjungmann9-pixel/fivr-websites` freigeben.
-2. Eine Cloud-Umgebung anlegen (z. B. „fivr-websites“) mit erlaubten Hosts:
-   `fivr-clothing.com`, `ed8cd1ec.sibforms.com`, `api.brevo.com`.
-3. Den Brevo-API-Schlüssel dort als **Network secret** eintragen: Host `api.brevo.com`, Header **`api-key`**, **ohne Präfix**,
-   Schlüssel beginnt mit `xkeysib-` (nicht `xsmtpsib-`). Nie in den Chat schreiben.
-4. Ersten Chat mit diesem Text starten:
+### Anweisung an Claude (im neuen Account)
+
+Wenn der Nutzer sagt, dass er in einem **neuen Account** ist oder die **Einrichtung** machen will:
+gib ihm **zuerst die Checkliste unten** aus, auf Deutsch, Schritt für Schritt, in einfachen Worten.
+Geh die Schritte **einzeln** mit ihm durch (nach jedem Schritt kurz bestätigen lassen), prüfe selbst, was du prüfen kannst
+(z. B. ob das Repository da ist, ob `python3 werkzeuge/brevo_liste.py` funktioniert), und mach dann mit Abschnitt 7 weiter.
+Lass dir **nie** Schlüssel oder Passwörter in den Chat schreiben, sondern verweise auf die Einstellungen der Umgebung.
+
+### Checkliste für den Nutzer
+
+1. **Claude Code öffnen:** im neuen Account claude.ai/code (oder die Claude-App) öffnen.
+2. **GitHub verbinden:** in den Einstellungen bei „Connectors“/„GitHub“ dein GitHub-Konto verbinden und die
+   **Claude GitHub App** für das Repository `matthiasjungmann9-pixel/fivr-websites` erlauben.
+3. **Umgebung anlegen:** neue Cloud-Umgebung, Name z. B. `fivr-websites`, Netzwerk „eingeschränkt“ mit diesen erlaubten Hosts:
+   `fivr-clothing.com`, `ed8cd1ec.sibforms.com`, `api.brevo.com`. Repository `fivr-websites` hinzufügen.
+4. **Brevo-Schlüssel:** in Brevo → oben rechts dein Name → „SMTP & API“ → Reiter „API-Schlüssel“ → neuen Schlüssel erstellen
+   (beginnt mit `xkeysib-`). In der Umgebung unter **Network secrets** eintragen: Host `api.brevo.com`, Header **`api-key`**,
+   **kein Präfix**, Wert = Schlüssel. Den alten Schlüssel danach in Brevo löschen.
+5. **Neue Sitzung starten** in dieser Umgebung (Schlüssel gelten erst in neuen Sitzungen) und den Starttext unten senden.
+6. **Bearbeitungsmodus** (fivr-clothing.com/bearbeiten/, Passwort `fivredit`): auf jedem Gerät einmal einen GitHub-Schlüssel
+   eintragen (github.com/settings/personal-access-tokens → nur Repository `fivr-websites`, **Contents: Read and write**).
+7. **Anmeldeliste neu einrichten lassen** (Claude macht das, Abschnitt 7) und den neuen Link an die zwei Prüfer geben.
+8. **Im alten Account** die geplanten Aufgaben „FIVR Anmeldeliste“ und „FIVR Anmeldeliste tagsüber“ abschalten.
+9. Optional für Hilfe per **Bildschirmsteuerung** (Brevo, STRATO): Claude-Desktop-App am PC, dort „Computer use“ einschalten,
+   und die Chrome-Erweiterung „Claude in Chrome“ installieren.
+
+### Starttext für den ersten Chat
 
 ```
-Lies CLAUDE.md, ANLEITUNG.md und UEBERGABE.md im Repository fivr-websites. Das ist meine Streetwear-Marke FIVR.
-Antworte mir auf Deutsch, kurz und ohne Fachchinesisch. Ich arbeite oft vom iPad.
-Richte als Erstes die Anmeldeliste neu ein (Abschnitt 7 in UEBERGABE.md).
+Ich bin in einem neuen Claude-Account. Lies CLAUDE.md, ANLEITUNG.md und UEBERGABE.md im Repository fivr-websites.
+Das ist meine Streetwear-Marke FIVR. Antworte auf Deutsch, kurz und ohne Fachchinesisch, ich arbeite oft vom iPad.
+Gib mir zuerst die Einrichtungs-Checkliste aus UEBERGABE.md Abschnitt 0 und geh sie Schritt für Schritt mit mir durch.
 ```
 
 ---
