@@ -73,6 +73,9 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
   im privaten Artifact „FIVR. Anmeldungen“ (https://claude.ai/artifact/HNpAr68NY4sqtw7NygEeSA, Seite `werkzeuge/anmeldungen/index.html`, Daten als `data.json`).
   Brevo-API-Schlüssel nur als Network secret der Cloud-Umgebung „fivr-websites“ (Host api.brevo.com, Header `api-key`), nie im Repo.
   **Echte Kontaktdaten nie ins Repository schreiben** (öffentlich!), `werkzeuge/anmeldungen/beispiel.json` enthält nur example.com-Beispiele.
+- **QR-Code:** `werkzeuge/qr/fivr-qr.svg/.png` zeigt auf `https://fivr-clothing.com/?von=qr` (gebaut mit `werkzeuge/qr/qr_bauen.py`).
+  Die Seiten lesen `?von=` (Konstante `QUELLE` in den app.js) und schicken es nur bei der Anmeldung mit (Brevo-Attribut `QUELLE`,
+  angelegt). Kein Besucherzähler, kein Tracking. In `BREVO_FELDER` `quelle: 'QUELLE'` erst ergänzen, wenn die Brevo-Formulare das Feld haben.
 - Noch offen: AVV mit STRATO und Brevo im Kundenkonto abschließen, eigene Begrüßungs-E-Mail gestalten,
   Shop-Rechtstexte vor dem Shop-Start professionell erstellen lassen.
   Shop-Rechtstexte (AGB, Widerruf, Versand) vor dem Shop-Start professionell erstellen lassen.

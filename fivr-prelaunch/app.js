@@ -31,6 +31,10 @@ const FORM_MODE = 'brevo';
 // Nur für FORM_MODE 'brevo' (FORM_ENDPOINT = Adresse des Brevo-Formulars, ...sibforms.com/serve/...).
 // Links unser Feld, rechts der Feldname im Brevo-Formular. Feld nicht im Brevo-Formular = Zeile egal, Brevo ignoriert es.
 const BREVO_FELDER = { email: 'EMAIL', name: 'VORNAME', teil: 'TEIL', farbe: 'FARBE', size: 'GROESSE', marketing: 'MARKETING', account: 'KONTO' };
+// Sobald die Brevo-Formulare ein Feld QUELLE haben, oben ergänzen: quelle: 'QUELLE'
+
+// Woher kommt der Besuch? z. B. QR-Code: fivr-clothing.com/?von=qr  (wird nur bei der Anmeldung mitgeschickt, kein Tracking)
+const QUELLE = (new URLSearchParams(location.search).get('von') || '').replace(/[^\w-]/g, '').slice(0, 30);
 
 // Social-Links
 const SOCIAL = {
@@ -488,6 +492,7 @@ if (sgRoot) {
 
     const data = {
       type: 'preorder',
+      quelle: QUELLE,
       name,
       email,
       piece: form.piece.value,

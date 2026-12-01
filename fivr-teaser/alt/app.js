@@ -28,6 +28,10 @@ const FORM_MODE = 'brevo';
 // Nur für FORM_MODE 'brevo' (FORM_ENDPOINT = Adresse des Brevo-Formulars, ...sibforms.com/serve/...).
 // Links unser Feld, rechts der Feldname im Brevo-Formular. Feld nicht im Brevo-Formular = Zeile egal, Brevo ignoriert es.
 const BREVO_FELDER = { email: 'EMAIL' };   // MARKETING ergänzen, sobald das Brevo-Formular das Feld hat: marketing: 'MARKETING'
+// Sobald die Brevo-Formulare ein Feld QUELLE haben, oben ergänzen: quelle: 'QUELLE'
+
+// Woher kommt der Besuch? z. B. QR-Code: fivr-clothing.com/?von=qr  (wird nur bei der Anmeldung mitgeschickt, kein Tracking)
+const QUELLE = (new URLSearchParams(location.search).get('von') || '').replace(/[^\w-]/g, '').slice(0, 30);
 
 // Umschalter unten rechts zwischen neuem und altem Design. false = ausblenden (z. B. zum echten Start).
 const DESIGN_UMSCHALTER = false;
@@ -297,7 +301,7 @@ document.addEventListener('click', (e) => {
     }
     if (form._gotcha.value) { showSuccess(); return; } // Bot
 
-    const data = { email, marketing: form.marketing.checked, source: 'teaser', consent: true, timestamp: new Date().toISOString() };
+    const data = { email, marketing: form.marketing.checked, source: 'teaser', quelle: QUELLE, consent: true, timestamp: new Date().toISOString() };
     const btn = $('[data-submit]');
     btn.disabled = true;
     btn.classList.add('is-sending');

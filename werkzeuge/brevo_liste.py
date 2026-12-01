@@ -46,6 +46,7 @@ def main(ziel):
             'email': c.get('email', ''),
             'datum': c.get('createdAt', ''),
             'marketing': ja((c.get('attributes') or {}).get('MARKETING')),
+            'quelle': (c.get('attributes') or {}).get('QUELLE', ''),
             'abgemeldet': bool(c.get('emailBlacklisted')),
         } for c in roh['comingSoon']],
         'vorbestellung': [{
@@ -57,6 +58,7 @@ def main(ziel):
             'marketing': ja((c.get('attributes') or {}).get('MARKETING')),
             'konto': ja((c.get('attributes') or {}).get('KONTO')),
             'datum': c.get('createdAt', ''),
+            'quelle': (c.get('attributes') or {}).get('QUELLE', ''),
             'abgemeldet': bool(c.get('emailBlacklisted')),
         } for c in roh['vorbestellung']],
     }

@@ -127,6 +127,7 @@ function render() {
     [cs.filter(neu).length + vb.filter(neu).length, 'neu in den letzten 24 Std.', 'gold'],
     [vb.length, 'Vorbestellungen'],
     [aktiv.filter(c => c.marketing).length + vb.filter(c => c.marketing && !c.abgemeldet).length, 'dürfen Werbung bekommen'],
+    [cs.filter(c => c.quelle === 'qr').length + vb.filter(c => c.quelle === 'qr').length, 'über den QR-Code'],
   ];
   $('kpis').innerHTML = k.map(([n, t, c]) => `<div class="kpi ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('');
 
@@ -160,13 +161,14 @@ function liste() {
   const treffer = x => !q || Object.values(x).join(' ').toLowerCase().includes(q);
   const neuTag = x => new Date(x.datum) >= seit ? '<span class="new">neu</span>' : '';
   const jn = v => v ? '<span class="yes">ja</span>' : '<span class="no">nein</span>';
+  const quelle = x => x.quelle === 'qr' ? '<span class="yes">QR-Code</span>' : x.quelle ? esc(x.quelle) : '<span class="no">direkt</span>';
   let head, rows;
   if (tab === 'cs') {
-    head = ['E-Mail', 'Angemeldet', 'Werbung', 'Status'];
-    rows = D.comingSoon.filter(treffer).map(x => [esc(x.email) + neuTag(x), fmt(x.datum), jn(x.marketing), x.abgemeldet ? '<span class="off">abgemeldet</span>' : 'aktiv']);
+    head = ['E-Mail', 'Angemeldet', 'Werbung', 'Quelle', 'Status'];
+    rows = D.comingSoon.filter(treffer).map(x => [esc(x.email) + neuTag(x), fmt(x.datum), jn(x.marketing), quelle(x), x.abgemeldet ? '<span class="off">abgemeldet</span>' : 'aktiv']);
   } else {
-    head = ['Vorname', 'E-Mail', 'Teil', 'Farbe', 'Größe', 'Werbung', 'Konto', 'Datum'];
-    rows = D.vorbestellung.filter(treffer).map(x => [esc(x.vorname) + neuTag(x), esc(x.email), esc(x.teil), esc(x.farbe), esc(x.groesse), jn(x.marketing), jn(x.konto), fmt(x.datum)]);
+    head = ['Vorname', 'E-Mail', 'Teil', 'Farbe', 'Größe', 'Werbung', 'Konto', 'Quelle', 'Datum'];
+    rows = D.vorbestellung.filter(treffer).map(x => [esc(x.vorname) + neuTag(x), esc(x.email), esc(x.teil), esc(x.farbe), esc(x.groesse), jn(x.marketing), jn(x.konto), quelle(x), fmt(x.datum)]);
   }
   $('list').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
     (rows.length ? rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}" class="${head[i] === 'E-Mail' ? 'mail' : ''}">${c}</td>`).join('')}</tr>`).join('')

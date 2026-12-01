@@ -6,139 +6,162 @@
    "email": "beispiel14@example.com",
    "datum": "2026-12-01T06:06:13+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel09@example.com",
    "datum": "2026-12-01T02:17:37+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "email": "beispiel04@example.com",
    "datum": "2026-11-30T20:57:15+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel23@example.com",
    "datum": "2026-11-29T05:44:38+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel19@example.com",
    "datum": "2026-11-28T09:53:38+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel15@example.com",
    "datum": "2026-11-28T08:19:21+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "email": "beispiel10@example.com",
    "datum": "2026-11-27T08:47:38+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel17@example.com",
    "datum": "2026-11-27T05:29:36+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel22@example.com",
    "datum": "2026-11-26T05:20:24+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel07@example.com",
    "datum": "2026-11-24T17:05:34+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "email": "beispiel18@example.com",
    "datum": "2026-11-23T17:31:15+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel08@example.com",
    "datum": "2026-11-23T15:59:46+00:00",
    "marketing": false,
-   "abgemeldet": true
+   "abgemeldet": true,
+   "quelle": ""
   },
   {
    "email": "beispiel13@example.com",
    "datum": "2026-11-22T15:14:09+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel01@example.com",
    "datum": "2026-11-22T13:24:18+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "email": "beispiel20@example.com",
    "datum": "2026-11-21T14:38:39+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel03@example.com",
    "datum": "2026-11-20T22:05:38+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel11@example.com",
    "datum": "2026-11-20T13:24:58+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel02@example.com",
    "datum": "2026-11-20T03:30:53+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "email": "beispiel12@example.com",
    "datum": "2026-11-20T02:51:30+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel21@example.com",
    "datum": "2026-11-18T18:24:10+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel06@example.com",
    "datum": "2026-11-18T15:59:50+00:00",
    "marketing": true,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "email": "beispiel05@example.com",
    "datum": "2026-11-18T01:43:55+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "email": "beispiel16@example.com",
    "datum": "2026-11-17T12:36:23+00:00",
    "marketing": false,
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   }
  ],
  "vorbestellung": [
@@ -151,7 +174,8 @@
    "marketing": false,
    "konto": true,
    "datum": "2026-11-30T23:58:16+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "vorname": "Lena (Beispiel)",
@@ -162,7 +186,8 @@
    "marketing": true,
    "konto": false,
    "datum": "2026-11-29T11:18:15+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "vorname": "Mia (Beispiel)",
@@ -173,7 +198,8 @@
    "marketing": false,
    "konto": true,
    "datum": "2026-11-29T09:13:32+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": "qr"
   },
   {
    "vorname": "Jonas (Beispiel)",
@@ -184,7 +210,8 @@
    "marketing": false,
    "konto": false,
    "datum": "2026-11-29T06:02:34+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "vorname": "Emma (Beispiel)",
@@ -195,7 +222,8 @@
    "marketing": false,
    "konto": false,
    "datum": "2026-11-26T17:52:26+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "vorname": "Sara (Beispiel)",
@@ -206,7 +234,8 @@
    "marketing": false,
    "konto": true,
    "datum": "2026-11-26T13:15:56+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   },
   {
    "vorname": "Elias (Beispiel)",
@@ -217,7 +246,8 @@
    "marketing": false,
    "konto": true,
    "datum": "2026-11-25T10:17:08+00:00",
-   "abgemeldet": false
+   "abgemeldet": false,
+   "quelle": ""
   }
  ]
 }

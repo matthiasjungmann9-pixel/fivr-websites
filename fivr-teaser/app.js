@@ -28,6 +28,11 @@ const FORM_MODE = 'brevo';
 // Nur für FORM_MODE 'brevo' (FORM_ENDPOINT = Adresse des Brevo-Formulars, ...sibforms.com/serve/...).
 // Links unser Feld, rechts der Feldname im Brevo-Formular. Feld nicht im Brevo-Formular = Zeile egal, Brevo ignoriert es.
 const BREVO_FELDER = { email: 'EMAIL' };   // MARKETING ergänzen, sobald das Brevo-Formular das Feld hat: marketing: 'MARKETING'
+// Sobald die Brevo-Formulare ein Feld QUELLE haben, oben ergänzen: quelle: 'QUELLE'
+
+// Woher kommt der Besuch? z. B. QR-Code: fivr-clothing.com/?von=qr  (wird nur bei der Anmeldung mitgeschickt, kein Tracking)
+const QUELLE = (new URLSearchParams(location.search).get('von') || '').replace(/[^\w-]/g, '').slice(0, 30);
+const PREORDER_ZIEL = PREORDER_URL + (QUELLE ? (PREORDER_URL.includes('?') ? '&' : '?') + 'von=' + QUELLE : '');
 
 // Umschalter unten rechts zwischen neuem und altem Design. false = ausblenden (z. B. zum echten Start).
 const DESIGN_UMSCHALTER = false;
@@ -52,7 +57,7 @@ const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
 // Schon offen beim Laden? Direkt weiter zur Vorbestell-Seite.
 if (AUTO_WEITERLEITEN && isOpen() && !/[?&]vorschau/.test(location.search)) {
-  location.replace(PREORDER_URL);
+  location.replace(PREORDER_ZIEL);
 }
 
 /** Fünfblättriges Kleeblatt (Original-Logo) in ein <svg> bauen. */
@@ -107,7 +112,7 @@ function applyTexte(datum) {
 if (txt('socials.instagramLink')) SOCIAL.instagram = txt('socials.instagramLink');
 if (txt('socials.tiktokLink')) SOCIAL.tiktok = txt('socials.tiktokLink');
 $$('[data-social]').forEach(a => { a.href = SOCIAL[a.dataset.social] || '#'; });
-$$('[data-enter]').forEach(a => { a.href = PREORDER_URL; });
+$$('[data-enter]').forEach(a => { a.href = PREORDER_ZIEL; });
 const berlin = (opts) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', ...opts }).format(drop);
 const dateShort = berlin({ day: '2-digit', month: '2-digit', year: 'numeric' });
 $$('[data-date-short]').forEach(el => { el.textContent = dateShort; });
@@ -240,7 +245,7 @@ mark.addEventListener('click', () => { turns += 1; applySpin(); });
     clearInterval(timer);
     $('[data-soon]').hidden = true;
     $('[data-open-now]').hidden = false;
-    if (AUTO_WEITERLEITEN && !/[?&]vorschau/.test(location.search)) setTimeout(() => location.assign(PREORDER_URL), 2500);
+    if (AUTO_WEITERLEITEN && !/[?&]vorschau/.test(location.search)) setTimeout(() => location.assign(PREORDER_ZIEL), 2500);
   };
   const tick = () => {
     const diff = drop.getTime() - Date.now();
@@ -288,7 +293,7 @@ document.addEventListener('click', (e) => {
     if (input.value.trim().toLowerCase() === PASSWORT.toLowerCase()) {
       try { localStorage.setItem('fivr_zugang', '1'); } catch (er) { /* privat */ }
       try { sessionStorage.setItem('fivr_zugang', '1'); } catch (er) { /* privat */ }
-      location.assign(PREORDER_URL);
+      location.assign(PREORDER_ZIEL);
       return;
     }
     form.classList.remove('has-error'); void form.offsetWidth;
@@ -355,6 +360,7 @@ function thanksAnim(box) {
       marketing: form.marketing.checked,   // E-Mails zu neuen Drops und Angeboten erlaubt
       consent: true,
       source: 'teaser',
+      quelle: QUELLE,                     // z. B. 'qr', wenn über den QR-Code gekommen
       timestamp: new Date().toISOString(),
     };
     const btn = $('[data-submit]');

@@ -177,3 +177,10 @@ Dafür muss einmal der Brevo-API-Schlüssel in der Cloud-Umgebung „fivr-websit
 (claude.ai/code → Umgebung bearbeiten → Network secrets: Host `api.brevo.com`, Header `api-key`, Wert = Schlüssel).
 Technik: `werkzeuge/brevo_liste.py` (holt die Daten), `werkzeuge/anmeldungen/index.html` (die Seite).
 Echte Kontaktdaten kommen nie ins Repository.
+
+## QR-Code
+
+`werkzeuge/qr/fivr-qr.png` (zum Drucken, 2048 px) und `fivr-qr.svg` (beliebig groß) führen zu `fivr-clothing.com/?von=qr`.
+Wer sich darüber anmeldet, steht in der Anmeldeliste mit Quelle „QR-Code“. Neuer QR für eine andere Quelle (z. B. Flyer):
+`python3 werkzeuge/qr/qr_bauen.py "https://fivr-clothing.com/?von=flyer" werkzeuge/qr/flyer.svg` (braucht `pip install segno`).
+Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-Banner nötig).
