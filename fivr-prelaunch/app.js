@@ -289,55 +289,78 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- Größentabelle + Größenrechner ---------- */
-const SIZES = ['XS', 'S', 'M', 'L', 'XL'];
-const SIZE_CHART = {
-  hoodie: [
-    ['Chest width', 51, 55, 58, 61, 64],
-    ['Length', 61, 65, 67, 69, 71],
-    ['Sleeve', 53, 56, 58, 60, 62],
-    ['Shoulder', 57, 61, 63, 65, 67],
-    ['Hem', 40, 44, 46, 48, 50],
-  ],
-  pants: [
-    ['Waist (half)', 33, 37, 39.5, 42, 44.5],
-    ['Outseam', 99, 104, 106, 108, 110],
-    ['Inseam', 70, 74, 75.5, 77, 78.5],
-    ['Thigh', 32, 35, 36.5, 38, 39.5],
-    ['Leg opening', 22, 24, 25, 26, 27],
-  ],
-};
+const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL']; // muss zu SIZE_CHART passen
+/*
+ * Größentabelle (Size Chart des Herstellers, gilt für das Set).
+ * Pro Größe: Körpergröße und Gewicht als Bereich [von, bis], dazu die Maße des Hoodies flach gemessen in cm.
+ * Ändern: nur hier die Zahlen anpassen, Tabelle und Größenrechner richten sich automatisch danach.
+ */
+const SIZE_CHART = [
+  //        Größe   Körper cm    Gewicht kg  Brust Schulter Ärmel Länge
+  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67 },
+  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69 },
+  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71 },
+  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73 },
+  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75 },
+  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77 },
+];
+// Spalten der Tabelle. body = Körpermaße (gelten für jedes Teil), sonst Maße des Hoodies.
+const SIZE_COLUMNS = [
+  { key: 'height', label: 'Height', unit: 'cm', body: true },
+  { key: 'weight', label: 'Weight', unit: 'kg', body: true },
+  { key: 'chest', label: 'Chest', unit: 'cm' },
+  { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
+  { key: 'sleeve', label: 'Sleeve', unit: 'cm' },
+  { key: 'length', label: 'Length', unit: 'cm' },
+];
 
 /**
- * Größenempfehlung. Kalibriert an den Models:
- * 183 cm / 74 kg -> M, 168 cm / 56 kg -> S. Oversized = eine Größe größer.
+ * Größenempfehlung direkt aus SIZE_CHART:
+ * 1. Größe nach Körpergröße und Größe nach Gewicht getrennt bestimmen (Grenzwert gehört zur kleineren Größe).
+ * 2. Gleich -> diese Größe. Eine Größe Unterschied -> die größere ("zwischen zwei Größen nimm die größere").
+ *    Mehr als eine Größe Unterschied -> nach Gewicht (Weite), bei sehr großen, schlanken Menschen höchstens
+ *    eine Größe unter der Größe nach Körpergröße (damit Ärmel und Länge passen).
+ * 3. Oversized = eine Größe größer, höchstens die größte Größe.
  */
-function recommendSize(heightCm, weightKg, fit) {
-  const score = (heightCm - 150) * 0.6 + (weightKg - 45) * 0.9;
-  let i = score < 14 ? 0 : score < 33 ? 1 : score < 52 ? 2 : score < 68 ? 3 : 4;
+function sizeIndexFor(value, key) {
+  const i = SIZE_CHART.findIndex(r => value <= r[key][1]);
+  return i === -1 ? SIZE_CHART.length - 1 : i;
+}
+function recommendSize(h, w, fit) {
+  const last = SIZE_CHART.length - 1;
+  const hi = sizeIndexFor(h, 'height'), wi = sizeIndexFor(w, 'weight');
+  let i = Math.abs(hi - wi) <= 1 ? Math.max(hi, wi) : Math.max(wi, hi - 1);
   let capped = false;
-  if (fit === 'oversized') { if (i < 4) i += 1; else capped = true; }
-  return { size: SIZES[i], index: i, capped };
+  if (fit === 'oversized') { if (i < last) i += 1; else capped = true; }
+  const over = h > SIZE_CHART[last].height[1] || w > SIZE_CHART[last].weight[1];
+  return { size: SIZES[i], index: i, capped, over, byHeight: SIZES[hi], byWeight: SIZES[wi] };
+}
+/** Erklärtext zur Empfehlung (Englisch, wie die Website). */
+function recommendText(h, w, fit, r) {
+  const big = SIZES[SIZES.length - 1];
+  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the chest and length in the chart.`;
+  const d = Math.abs(SIZES.indexOf(r.byHeight) - SIZES.indexOf(r.byWeight));
+  const why = d === 0 ? `Your height and weight both match <b>${r.byHeight}</b>.`
+    : `Your height matches <b>${r.byHeight}</b>, your weight <b>${r.byWeight}</b>. `
+      + (d === 1 ? 'Between two sizes we go with the roomier one.'
+        : SIZES.indexOf(r.byWeight) > SIZES.indexOf(r.byHeight) ? 'We go by your weight, so it sits comfortably around the body.'
+        : 'We go by your build and keep enough length in body and sleeves.');
+  return `${why} We recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
+}
+/** Größentabelle als HTML. bodyOnly = nur Körpergröße/Gewicht (z. B. für die Pants). */
+function sizeTableHtml(bodyOnly = false) {
+  const cols = SIZE_COLUMNS.filter(c => !bodyOnly || c.body);
+  const cell = (r, c) => Array.isArray(r[c.key]) ? `${r[c.key][0]}–${r[c.key][1]}` : r[c.key];
+  return `<div class="sg-table-wrap"><table class="sg-table">
+      <thead><tr><th scope="col">Size</th>${cols.map(c => `<th scope="col">${c.label}<small>${c.unit}</small></th>`).join('')}</tr></thead>
+      <tbody>${SIZE_CHART.map((r, i) => `<tr data-i="${i}"><th scope="row">${r.size}</th>${cols.map(c => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</tbody>
+    </table></div>`;
 }
 
 function renderSizeGuide(root, onUse) {
-  const fmt = v => String(v).replace('.', ',');
-  const table = (rows) => `
-    <div class="sg-table-wrap"><table class="sg-table">
-      <thead><tr><th scope="col">cm</th>${SIZES.map(s => `<th scope="col">${s}</th>`).join('')}</tr></thead>
-      <tbody>${rows.map(r => `<tr><td>${r[0]}</td>${r.slice(1).map((v, i) => `<td data-i="${i}">${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody>
-    </table></div>`;
   root.innerHTML = `
-    <div class="sg-tabs" role="tablist" aria-label="Garment">
-      <button type="button" role="tab" aria-selected="true" aria-controls="sg-hoodie" id="tab-hoodie">Zip hoodie</button>
-      <button type="button" role="tab" aria-selected="false" aria-controls="sg-pants" id="tab-pants">Pants</button>
-    </div>
-    <div id="sg-hoodie" role="tabpanel" aria-labelledby="tab-hoodie">${table(SIZE_CHART.hoodie)}</div>
-    <div id="sg-pants" role="tabpanel" aria-labelledby="tab-pants" hidden>${table(SIZE_CHART.pants)}</div>
-    <p class="sg-note">Measured flat, in cm. Boxy, cropped hoodie and wide-leg pants: true to size gives the intended fit.</p>
-    <div class="sg-models">
-      <span>Model (m) is <b>183 cm / 74 kg</b> and wears <b>M</b>.</span>
-      <span>Model (f) is <b>168 cm / 56 kg</b> and wears <b>S</b>.</span>
-    </div>
+    ${sizeTableHtml()}
+    <p class="sg-note">Hoodie measured flat, in cm. Tolerance 1–3 cm. Pants: pick the same size as your hoodie.</p>
     <form class="calc" novalidate>
       <h3 class="calc__title">Find your size</h3>
       <div class="calc__row">
@@ -357,12 +380,6 @@ function renderSizeGuide(root, onUse) {
       </div>
     </form>`;
 
-  // Tabs
-  const tabs = $$('[role="tab"]', root);
-  tabs.forEach(t => t.addEventListener('click', () => {
-    tabs.forEach(x => { x.setAttribute('aria-selected', String(x === t)); $('#' + x.getAttribute('aria-controls'), root).hidden = x !== t; });
-  }));
-
   // Rechner
   const form = $('.calc', root);
   let current = null;
@@ -380,11 +397,9 @@ function renderSizeGuide(root, onUse) {
     const r = recommendSize(h, w, fit);
     current = r.size;
     $('[data-calc-size]', root).textContent = r.size;
-    $('[data-calc-text]', root).innerHTML = r.capped
-      ? `<b>XL</b> is our largest size. With the boxy cut it already sits roomy, so you get the oversized look.`
-      : `For <b>${h} cm / ${w} kg</b> we recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
+    $('[data-calc-text]', root).innerHTML = recommendText(h, w, fit, r);
     $('[data-calc-result]', root).hidden = false;
-    $$('td[data-i]', root).forEach(td => td.classList.toggle('is-hit', Number(td.dataset.i) === r.index));
+    $$('tr[data-i]', root).forEach(tr => tr.classList.toggle('is-hit', Number(tr.dataset.i) === r.index));
   });
   const use = $('[data-calc-use]', root);
   if (use) use.addEventListener('click', () => { if (current) onUse(current); });

@@ -112,7 +112,7 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 | Konstante | Wofür |
 |---|---|
 | `PRICES`, `SET_SAVING` | Preise in Cent (8900 = 89 €). |
-| `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größentabellen je Kleidungsstück und welches Produkt welche Tabelle zeigt. Neues Produkt = neue Tabelle + Zeile. |
+| `SIZES`, `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größen S–3XL und die Größentabelle (Körpergröße, Gewicht, Hoodie-Maße). Der Größenrechner empfiehlt direkt aus `SIZE_CHART`. `PRODUCT_SIZE_GUIDES`: ganze Tabelle (`full`) oder nur Körpergröße/Gewicht (`body`, Pants). Gleiche Tabelle steht in `fivr-prelaunch/app.js`, bei Änderungen beide anpassen. |
 | `SHIPPING_COST`, `FREE_SHIPPING_FROM`, `RETURN_DAYS` | 4,99 €, gratis ab 150 €, 14 Tage. |
 | `DELIVERY_TIME` | Lieferzeit, steht auf Platzhalter „2–4 working days“. |
 | `SOCIAL` | Instagram- und TikTok-Links. |

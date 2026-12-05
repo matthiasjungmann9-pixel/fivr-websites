@@ -367,7 +367,7 @@ body.is-ready .hero__title .line:nth-child(2) > span { transition-delay: .1s; }
 .swatch:has(input:checked)::after { border-color: var(--text); transform: none; }
 .swatch:has(input:focus-visible)::after { border-color: var(--gold); }
 
-.chips { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; }
+.chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
 .chip { position: relative; }
 .chip span {
   display: grid; place-items: center; height: 50px;
@@ -576,7 +576,9 @@ body.has-sheet { overflow: hidden; }
 .sg-table tr:last-child td { border-bottom: 0; }
 .sg-table th { font: 500 11px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
 .sg-table td:first-child, .sg-table th:first-child { text-align: left; color: var(--muted); }
-.sg-table td.is-hit { color: var(--gold); }
+.sg-table tr.is-hit th, .sg-table tr.is-hit td { color: var(--gold); }
+.sg-table th small { display: block; margin-top: 4px; font-size: 9px; letter-spacing: .08em; text-transform: none; opacity: .7; }
+.sg-table tbody th { font: 500 13px/1 var(--f-mono); color: var(--text); background: none; text-align: left; }
 .sg-note { margin-top: 12px; font-size: 13px; color: var(--muted); }
 .sg-models { display: grid; gap: 8px; margin-top: 18px; padding: 16px 18px; border-radius: var(--r-md); background: var(--bg); font-size: 14px; color: var(--muted); }
 .sg-models b { color: var(--text); font-weight: 500; }
@@ -673,6 +675,12 @@ body.has-sheet { overflow: hidden; }
 .link::after { content: ""; position: absolute; inset: -12px -8px; }
 .check__txt .link::after { inset: -10px -6px; }
 @media (max-width: 400px) {
+  .chips { grid-template-columns: repeat(3, 1fr); }
+  .sg-table.sg-table { font-size: 12px; }
+  .sg-table.sg-table th, .sg-table.sg-table td { padding: 10px 4px; }
+  .sg-table.sg-table th { font-size: 9px; letter-spacing: .02em; }
+  .sg-table.sg-table tbody th { font-size: 12px; }
+  .sg-table.sg-table th:first-child, .sg-table.sg-table td:first-child { padding-left: 10px; }
   .sg-table { font-size: 13px; }
   .sg-table th, .sg-table td { padding: 10px 6px; }
   .sg-table th { letter-spacing: .06em; }

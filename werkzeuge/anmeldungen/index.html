@@ -147,7 +147,8 @@ function render() {
   $('chartTitle').textContent = `${werte.reduce((s, [a, b]) => s + a + b, 0)} Anmeldungen in 14 Tagen`;
 
   // Farbe x Größe
-  const farben = ['Black', 'Navy', 'Burgundy', 'Grey'], groessen = ['XS', 'S', 'M', 'L', 'XL'];
+  const farben = ['Black', 'Navy', 'Burgundy', 'Grey'], groessen = ['S', 'M', 'L', 'XL', '2XL', '3XL'];
+  if (vb.some(x => x.groesse === 'XS')) groessen.unshift('XS'); // alte Anmeldungen vor der neuen Größentabelle
   const n = (f, g) => vb.filter(x => x.farbe === f && x.groesse === g).length;
   const mmax = Math.max(1, ...farben.flatMap(f => groessen.map(g => n(f, g))));
   $('mx').innerHTML = `<thead><tr><th>Farbe</th>${groessen.map(g => `<th class="n">${g}</th>`).join('')}<th class="n">Summe</th></tr></thead><tbody>` +
