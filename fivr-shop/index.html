@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>FIVR. — Seductive Success · Drop 01</title>
-  <meta name="description" content="FIVR. Five Leaf Clover. Drop 01: heavyweight 380 gsm tracksuit in Black, Navy, Burgundy and Grey. Launch Price 89 €. Beanie free with every set.">
+  <meta name="description" content="FIVR. Five Leaf Clover. Drop 01: heavyweight 420 gsm French terry tracksuit in Black, Navy, Burgundy and Grey. Limited edition. Beanie free with every set.">
   <meta name="theme-color" content="#0e0e10">
 
   <!-- Open Graph / Twitter. Bei eigener Domain (Strato) hier die neue Adresse eintragen -->
@@ -108,6 +108,40 @@
   </div>
 </dialog>
 
+<!-- Seitliches Menü (ab dem Verkaufsstart, NEW_NAV_FROM in app.js) -->
+<dialog class="sidenav" id="sidenav" aria-label="Menu">
+  <div class="sidenav__top">
+    <a class="logo" href="#/"><svg class="logo__clover" aria-hidden="true"><use href="#clover"/></svg><span class="logo__word">FIVR.</span></a>
+    <button class="icon-btn" type="button" data-close aria-label="Close menu"><svg><use href="#i-close"/></svg></button>
+  </div>
+  <div class="sidenav__body">
+    <nav class="sidenav__main" aria-label="Navigation">
+      <p class="label">Navigation</p>
+      <a href="#/shop">Shop</a>
+      <a href="#/lookbook">Lookbook</a>
+      <a href="#/story">Our Story</a>
+    </nav>
+    <nav class="sidenav__group" aria-label="Service">
+      <p class="label">Service</p>
+      <a href="#/support">Support</a>
+      <a href="#/contact">Contact</a>
+      <a href="#/shipping">Shipping info</a>
+      <a href="#/faq">FAQ</a>
+    </nav>
+    <nav class="sidenav__group" aria-label="Rechtliches" lang="de">
+      <p class="label">Rechtliches</p>
+      <a href="#/legal/impressum">Impressum</a>
+      <a href="#/legal/datenschutz">Datenschutz</a>
+      <a href="#/legal/agb">AGB</a>
+      <a href="#/legal/widerruf">Widerrufsbelehrung</a>
+    </nav>
+  </div>
+  <div class="sidenav__foot">
+    <a href="#" data-social="instagram" target="_blank" rel="noopener" aria-label="Instagram"><svg aria-hidden="true"><use href="#i-ig"/></svg></a>
+    <a href="#" data-social="tiktok" target="_blank" rel="noopener" aria-label="TikTok"><svg aria-hidden="true"><use href="#i-tt"/></svg></a>
+  </div>
+</dialog>
+
 <!-- Inhalt: wird vom Router (app.js) gerendert -->
 <main id="view" class="view" tabindex="-1"></main>
 
@@ -136,7 +170,9 @@
         <p class="label">FIVR.</p>
         <a href="#/story">Story</a>
         <a href="#/lookbook">Lookbook</a>
-        <a href="#/legal/versand">Shipping &amp; Returns</a>
+        <a href="#/shipping">Shipping</a>
+        <a href="#/faq">FAQ</a>
+        <a href="#/support">Support</a>
       </nav>
       <nav class="foot__col" aria-label="Rechtliches" lang="de">
         <p class="label">Rechtliches</p>
@@ -185,6 +221,7 @@
     <svg class="co-clover" aria-hidden="true"><use href="#clover"/></svg>
     <p class="co-lead">Checkout opens with Drop 01 on <span data-drop-date>05.01.2027</span>.</p>
     <p class="co-sub">Your cart is saved on this device. Come back when the drop is live.</p>
+    <p class="co-sub" data-co-ship></p>
     <button class="btn btn--ghost btn--block" type="button" data-close>Keep browsing</button>
   </div>
 </dialog>

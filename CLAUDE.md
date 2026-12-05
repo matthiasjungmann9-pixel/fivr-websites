@@ -8,8 +8,10 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
 ## Wer und was
 
 - **Marke:** FIVR. – Streetwear, Five Leaf Clover, Claim „SEDUCTIVE SUCCESS“.
-- **Produkt Drop 01:** Heavyweight Tracksuit (380 gsm) in Black, Navy, Burgundy, Grey.
-  Set 89 €, Zip Hoodie 59 €, Wide-Leg Pants 39 €, Beanie 19,99 € (gratis zu jedem Set, in der Farbe des Sets).
+- **Produkt Drop 01:** Heavyweight Tracksuit (420 gsm French terry cotton) in Black, Navy, Burgundy, Grey. Limitierte Edition (keine erfundenen Stückzahlen).
+  Set 89,99 € (Drop-01-Preis, danach regulär 104,99 €, **nicht durchgestrichen**, weil nie verlangt), Zip Hoodie 44,99 €, Wide-Leg Pants 34,99 €,
+  Beanie 19,99 € (gratis zu jedem Set, in der Farbe des Sets). Preise stehen in den `texte.js`. Größen S–3XL (XS offen).
+  Versand: 20–30 Tage, DHL/Hermes/DPD, Rabattcode bei mehr als 10 Tagen Verspätung. Preise mit „Endpreis zzgl. Versand. Gemäß § 19 UStG …“.
 - **Domain:** fivr-clothing.com (Domain + E-Mail bei STRATO, Paket „SmartWebsite Basic“ = Baukasten, **kein SFTP**).
   Die Website selbst liegt auf **GitHub Pages** (Domain zeigt per DNS auf GitHub). E-Mail support@fivr-clothing.com.
 - **Der Nutzer** schreibt Deutsch, arbeitet oft vom iPad und möchte **einfache, klare Erklärungen ohne Fachchinesisch**.
@@ -17,12 +19,14 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
 
 ## Die drei Stufen (nicht vermischen)
 
-1. `fivr-teaser/` – **Coming soon**, online ab 01.12.2026. Logo, Countdown bis **12.12.2026 0:00 Uhr** (Berlin),
+1. `fivr-teaser/` – **Coming soon**, online ab 01.12.2026. Logo, Countdown bis **12.12.2026 18:00 Uhr** (Berlin),
    direkt darunter **nur E-Mail-Anmeldung**. Unten Sneak-Peek-Bilder (wischbar) und Instagram/TikTok.
    **Keine** Farb-/Größenwahl, **kein** Design-Umschalter. Altes Design liegt nur zum Vergleich in `fivr-teaser/alt/`.
-2. `fivr-prelaunch/` – **Vorbestellung** ab 12.12.2026 0:00 Uhr: Teil, Farbe, Größe wählen, **ohne Bezahlen**, mit Preis.
+2. `fivr-prelaunch/` – **Vorbestellung** ab 12.12.2026 18:00 Uhr: Teil, Farbe, Größe wählen, **ohne Bezahlen**, mit Preis.
    Vorher nur mit Passwort (Schloss-Symbol auf Coming soon, `PASSWORT` in `fivr-teaser/app.js`).
-3. `fivr-shop/` – **Shop**, später auf Shopify, mit Preisen und Bezahlung.
+3. `fivr-shop/` – **Shop**, ab **05.01.2027 18:00 Uhr**, später auf Shopify. Checkout vorher gesperrt. Ab dann Hamburger-Menü links
+   (Navigation / Service / Rechtliches), Service-Seiten `#/support`, `#/contact`, `#/shipping`, `#/faq`.
+   Shop-Übersicht zeigt nur Produktfotos (kein Model, kein Hover-Wechsel), Produktseite mit Galerie (wischen, Pfeile, Punkte).
 
 Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `main`) und `index.html` (Übersicht aller Links).
 
@@ -31,7 +35,7 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 - Reines HTML/CSS/JS, **keine Build-Tools, keine Frameworks, keine externen CDNs**. Schriften lokal in `fonts/`.
 - Einstellungen stehen als Konstanten **ganz oben in der jeweiligen `app.js`** (Datum, Links, Formular-Endpoints, Preise).
 - **Texte und Preise über `texte.js`** der jeweiligen Seite (`window.FIVR_TEXTE`, im Editor unter „Texte & Preise“). Im HTML mit
-  `data-t="gruppe.feld"` verknüpft, Preise in Euro als Text ('89', '19,99'). „Save …“ im Shop wird exakt berechnet.
+  `data-t="gruppe.feld"` verknüpft, Preise in Euro als Text ('89', '19,99'). Ersparnis Drop 01 = `setRegulaer` − `set`, exakt berechnet.
   Rechtstexte und Einwilligungs-Häkchen bewusst **nicht** in texte.js.
 - **Alle Bilder nur über `bilder.js`** der jeweiligen Seite. Pfad ohne Endung = WebP-Paar `name-800.webp` + `name-1600.webp`,
   mit Endung = Datei so verwenden. Neue Bildstellen auch in `bearbeiten/editor.js` (SITES) eintragen.

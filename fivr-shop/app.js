@@ -4,8 +4,18 @@
    EINSTELLUNGEN — hier anpassen
    ========================================================================= */
 
-// Drop-Datum (für Hinweise im Demo-Checkout). Europe/Berlin, Januar = +01:00.
+// Offizieller Verkaufsstart Drop 01. Europe/Berlin, Januar = +01:00.
+// Vorher: Checkout gesperrt (Hinweis-Dialog), egal welcher CHECKOUT_MODE eingestellt ist.
 const DROP_DATE = '2027-01-05T18:00:00+01:00';
+const isLive = () => Date.now() >= new Date(DROP_DATE).getTime();
+
+// Neue Navigation (Hamburger-Menü links mit Navigation / Service / Rechtliches) ab dem Verkaufsstart.
+// In der internen Vorschau (/intern/shop/) und beim Testen ist sie immer an, damit man sie vorher sieht.
+const NEW_NAV_FROM = DROP_DATE;
+
+// Support-Kontakt (steht auch im Impressum)
+const SUPPORT_EMAIL = 'support@fivr-clothing.com';
+const SUPPORT_PHONE = '+49 1556 2121502';
 
 // Preise in CENT (8900 = 89,00 €). Keine Streichpreise, kein Fake-Sale.
 // Preise stehen in texte.js (im Bearbeitungsmodus änderbar). Hier nur Ersatzwerte in CENT, falls texte.js fehlt.
@@ -13,14 +23,27 @@ const T_ = window.FIVR_TEXTE || {};
 const euroToCent = (v, fb) => { const n = parseFloat(String(v ?? '').replace(',', '.')); return isFinite(n) && n >= 0 ? Math.round(n * 100) : fb; };
 const tP = T_.preise || {};
 const PRICES = { set: euroToCent(tP.set, 8900), hoodie: euroToCent(tP.hoodie, 5900), pants: euroToCent(tP.pants, 3900), beanie: euroToCent(tP.beanie, 1999) };
-// "Save …" beim Set: exakt Einzelpreise minus Set-Preis (keine gerundeten oder erfundenen Werte)
-const SET_SAVING = Math.max(0, PRICES.hoodie + PRICES.pants + PRICES.beanie - PRICES.set);
+// Regulärer Set-Preis NACH Drop 01 (texte.js: preise.setRegulaer). 0 / leer = kein Hinweis.
+// Bewusst NICHT durchgestrichen: Der Preis wurde vorher nie verlangt, ist also kein „vorheriger Preis“ (§ 11 PAngV).
+// Angezeigt als Einführungspreis: „Regular price after Drop 01: 104,99 € · You save 15,00 €“.
+const SET_REGULAR = euroToCent(tP.setRegulaer, 0);
+const DROP_SAVING = SET_REGULAR > PRICES.set ? SET_REGULAR - PRICES.set : 0;
 
 // Versand & Retoure
 const SHIPPING_COST = euroToCent((T_.versand || {}).kosten, 499);          // 4,99 € innerhalb Deutschlands
 const FREE_SHIPPING_FROM = euroToCent((T_.versand || {}).gratisAb, 15000); // gratis ab 150 €
 const RETURN_DAYS = 14;
-const DELIVERY_TIME = ((T_.versand || {}).lieferzeit || '').trim() || '2–4 working days'; // TODO: echte Lieferzeit (auch in Rechtstexten)
+const DELIVERY_TIME = ((T_.versand || {}).lieferzeit || '').trim() || '20–30 days';   // auch in AGB/Versand (unten, LEGAL)
+const CARRIERS = 'DHL, Hermes or DPD';
+const DELAY_DAYS = 10;   // mehr als X Tage über der Lieferzeit = Rabattcode als Entschuldigung
+const SHIP_INFO = [
+  `Estimated delivery time: ${DELIVERY_TIME}.`,
+  `We ship with ${CARRIERS}, depending on your area and availability.`,
+  `If your order arrives more than ${DELAY_DAYS} days later than the stated delivery time, you get a free discount code for your next order as an apology.`,
+];
+// Pflichtangabe Preis (Kleinunternehmer): Endpreis, keine Umsatzsteuer, plus Versand
+const TAX_NOTE = '<span lang="de">Endpreis zzgl. <a href="#/shipping">Versand</a>. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.</span>';
+const LIMITED_NOTE = 'Drop 01 is a limited edition. Quantities are limited.';
 
 // Social-Links
 const SOCIAL = {
@@ -161,18 +184,18 @@ const COLORS = {
 const TYPES = {
   set: {
     name: 'Tracksuit Set', cat: 'sets', sizes: SIZES,
-    copy: 'Heavyweight 380 gsm. Boxy zip hoodie, wide-leg pants. Five leaves on the back. Zero luck involved.',
-    details: ['380 gsm French terry cotton', 'Rib cuffs and hem, min. 500 gsm', 'Clover with embroidered edge, printed fill', 'Zip hoodie: boxy, cropped, kangaroo pocket, panel seams', 'Pants: baggy wide leg, knee panels, back pocket', '"FIVR." on chest and left thigh, clover on back and right leg', '"Seductive Success" embroidery, lower back'],
+    copy: 'Heavyweight 420 gsm French terry cotton. Boxy zip hoodie, wide-leg pants. Five leaves on the back. Zero luck involved.',
+    details: ['420 gsm French terry cotton', 'Rib cuffs and hem, min. 500 gsm', 'Clover with embroidered edge, printed fill', 'Zip hoodie: boxy, cropped, kangaroo pocket, panel seams', 'Pants: baggy wide leg, knee panels, back pocket', '"FIVR." on chest and left thigh, clover on back and right leg', '"Seductive Success" embroidery, lower back'],
   },
   hoodie: {
     name: 'Zip Hoodie', cat: 'hoodies', sizes: SIZES,
-    copy: 'Heavyweight 380 gsm French terry. Boxy, cropped fit. FIVR. on the chest, five leaves on the back.',
-    details: ['380 gsm French terry cotton', 'Rib cuffs and hem, min. 500 gsm', 'Boxy, cropped fit with panel seams', 'Kangaroo pocket', '"FIVR." on the chest', 'Large clover on the back: embroidered edge, printed fill', '"Seductive Success" embroidery, lower back'],
+    copy: 'Heavyweight 420 gsm French terry. Boxy, cropped fit. FIVR. on the chest, five leaves on the back.',
+    details: ['420 gsm French terry cotton', 'Rib cuffs and hem, min. 500 gsm', 'Boxy, cropped fit with panel seams', 'Kangaroo pocket', '"FIVR." on the chest', 'Large clover on the back: embroidered edge, printed fill', '"Seductive Success" embroidery, lower back'],
   },
   pants: {
     name: 'Wide-Leg Pants', cat: 'pants', sizes: SIZES,
-    copy: 'Heavyweight 380 gsm French terry. Baggy wide leg with knee panels. FIVR. on the left thigh, clover on the right leg.',
-    details: ['380 gsm French terry cotton', 'Rib waistband, min. 500 gsm, drawcord', 'Baggy wide leg with knee panels', 'Back pocket', '"FIVR." on the left thigh', 'Clover on the right leg: embroidered edge, printed fill'],
+    copy: 'Heavyweight 420 gsm French terry. Baggy wide leg with knee panels. FIVR. on the left thigh, clover on the right leg.',
+    details: ['420 gsm French terry cotton', 'Rib waistband, min. 500 gsm, drawcord', 'Baggy wide leg with knee panels', 'Back pocket', '"FIVR." on the left thigh', 'Clover on the right leg: embroidered edge, printed fill'],
   },
   beanie: {
     name: 'Clover Beanie', cat: 'beanies', sizes: ['OS'],
@@ -234,28 +257,37 @@ function beanieArt(color, cls = '') {
 
 /* ---------- Größen ---------- */
 /*
- * Größentabelle (Size Chart des Herstellers, gilt für das Set).
- * Pro Größe: Körpergröße und Gewicht als Bereich [von, bis], dazu die Maße des Hoodies flach gemessen in cm.
- * Ändern: nur hier die Zahlen anpassen, Tabelle und Größenrechner richten sich automatisch danach.
+ * Größentabellen (Size Charts des Herstellers). Pro Größe: Körpergröße und Gewicht als Bereich [von, bis],
+ * dazu die Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
+ * Ändern: nur hier die Zahlen anpassen, Tabellen und Größenrechner richten sich automatisch danach.
+ * Achtung: Im Pants-Chart des Herstellers sind die Gewichte ab XL fehlerhaft (175-180, 180-195, 195-190).
+ * Deshalb gelten für beide Teile die Gewichte aus dem Hoodie-Chart. Beim Hersteller bestätigen lassen.
+ * XS: noch nicht eingetragen (Vorschlag in der Übergabe, wartet auf Bestätigung).
  */
 const SIZE_CHART = [
-  //        Größe   Körper cm    Gewicht kg  Brust Schulter Ärmel Länge
-  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67 },
-  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69 },
-  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71 },
-  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73 },
-  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75 },
-  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77 },
+  //  Größe   Körper cm    Gewicht kg   Hoodie: Brust Schulter Ärmel Länge          Pants: Länge Bund Hüfte Beinöffnung
+  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
+  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
+  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
+  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
+  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
+  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
 ];
-// Spalten der Tabelle. body = Körpermaße (gelten für jedes Teil), sonst Maße des Hoodies.
-const SIZE_COLUMNS = [
-  { key: 'height', label: 'Height', unit: 'cm', body: true },
-  { key: 'weight', label: 'Weight', unit: 'kg', body: true },
-  { key: 'chest', label: 'Chest', unit: 'cm' },
-  { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
-  { key: 'sleeve', label: 'Sleeve', unit: 'cm' },
-  { key: 'length', label: 'Length', unit: 'cm' },
+// Spalten: body = Körpermaße (gelten für jedes Teil). Dann je Kleidungsstück die eigenen Maße.
+const SIZE_BODY = [
+  { key: 'height', label: 'Height', unit: 'cm' },
+  { key: 'weight', label: 'Weight', unit: 'kg' },
 ];
+const SIZE_GARMENTS = {
+  hoodie: { name: 'Zip Hoodie', cols: [
+    { key: 'chest', label: 'Chest', unit: 'cm' }, { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
+    { key: 'sleeve', label: 'Sleeve', unit: 'cm' }, { key: 'length', label: 'Length', unit: 'cm' }] },
+  pants: { name: 'Pants', cols: [
+    { key: 'plength', label: 'Length', unit: 'cm' }, { key: 'waist', label: 'Waist', unit: 'cm' },
+    { key: 'hip', label: 'Hip', unit: 'cm' }, { key: 'opening', label: 'Leg open.', unit: 'cm' }] },
+};
+// Welche Tabellen auf welchem Produkt gezeigt werden. Fehlt der Eintrag = kein Size Guide (Beanie = One size).
+const PRODUCT_SIZE_GUIDES = { set: ['hoodie', 'pants'], hoodie: ['hoodie'], pants: ['pants'] };
 
 /**
  * Größenempfehlung direkt aus SIZE_CHART:
@@ -281,7 +313,7 @@ function recommendSize(h, w, fit) {
 /** Erklärtext zur Empfehlung (Englisch, wie die Website). */
 function recommendText(h, w, fit, r) {
   const big = SIZES[SIZES.length - 1];
-  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the chest and length in the chart.`;
+  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the measurements in the chart.`;
   const d = Math.abs(SIZES.indexOf(r.byHeight) - SIZES.indexOf(r.byWeight));
   const why = d === 0 ? `Your height and weight both match <b>${r.byHeight}</b>.`
     : `Your height matches <b>${r.byHeight}</b>, your weight <b>${r.byWeight}</b>. `
@@ -290,18 +322,27 @@ function recommendText(h, w, fit, r) {
         : 'We go by your build and keep enough length in body and sleeves.');
   return `${why} We recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
 }
-/** Größentabelle als HTML. bodyOnly = nur Körpergröße/Gewicht (z. B. für die Pants). */
-function sizeTableHtml(bodyOnly = false) {
-  const cols = SIZE_COLUMNS.filter(c => !bodyOnly || c.body);
+/** Größentabelle eines Kleidungsstücks als HTML (Körpergröße, Gewicht + Maße). */
+function sizeTableHtml(garment) {
+  const cols = [...SIZE_BODY, ...SIZE_GARMENTS[garment].cols];
   const cell = (r, c) => Array.isArray(r[c.key]) ? `${r[c.key][0]}–${r[c.key][1]}` : r[c.key];
   return `<div class="sg-table-wrap"><table class="sg-table">
       <thead><tr><th scope="col">Size</th>${cols.map(c => `<th scope="col">${c.label}<small>${c.unit}</small></th>`).join('')}</tr></thead>
       <tbody>${SIZE_CHART.map((r, i) => `<tr data-i="${i}"><th scope="row">${r.size}</th>${cols.map(c => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
 }
-// Welche Spalten auf welchem Produkt gezeigt werden: 'full' = ganze Tabelle, 'body' = nur Körpergröße/Gewicht,
-// fehlt der Eintrag = kein Size Guide (Beanie = One size).
-const PRODUCT_SIZE_GUIDES = { set: 'full', hoodie: 'full', pants: 'body' };
+/** Tabellen für ein Produkt (bei mehreren mit Reitern). */
+function sizeTablesHtml(garments) {
+  if (garments.length === 1) return `<p class="sg-name">${SIZE_GARMENTS[garments[0]].name}</p>${sizeTableHtml(garments[0])}`;
+  return `<div class="sg-tabs" role="tablist" aria-label="Garment">${garments.map((g, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="sg-${g}" id="tab-${g}">${SIZE_GARMENTS[g].name}</button>`).join('')}</div>
+    ${garments.map((g, i) => `<div id="sg-${g}" role="tabpanel" aria-labelledby="tab-${g}"${i ? ' hidden' : ''}>${sizeTableHtml(g)}</div>`).join('')}`;
+}
+function mountSizeTabs(root) {
+  const tabs = $$('[role="tab"]', root);
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', String(x === t)); $('#' + x.getAttribute('aria-controls'), root).hidden = x !== t; });
+  }));
+}
 
 /* ---------- Speicher (localStorage, mit Fallback) ---------- */
 const store = {
@@ -375,7 +416,7 @@ function cartHTML() {
           <a class="cline__name" href="#/product/${p.id}" data-close-cart>${esc(p.name)}</a>
           <span class="cline__price">${l.gift ? money(0, { forceDecimals: true }) : money(p.price * l.qty)}</span>
         </div>
-        <p class="cline__meta">${col.name}${l.size !== 'OS' ? ` · ${l.size}` : ' · One size'}${l.qty > 1 && !l.gift ? ` · ${money(p.price)} each` : ''}</p>
+        <p class="cline__meta">${col.name}${l.size !== 'OS' ? ` · ${l.size}` : ' · One size'}${l.qty > 1 && !l.gift ? ` · ${money(p.price)} each` : ''}${p.type === 'set' && DROP_SAVING ? ' · Drop 01 price' : ''}</p>
         <div class="cline__row">
           ${l.gift
             ? `<span class="cline__free"><svg aria-hidden="true"><use href="#clover"/></svg>Free with set${l.qty > 1 ? ` · ${l.qty}×` : ''}</span>`
@@ -402,7 +443,7 @@ function cartHTML() {
         <dt class="total">Total</dt><dd>${money(t.total, { forceDecimals: true })}</dd>
       </dl>
       <button class="btn btn--gold btn--block" type="button" data-checkout>Checkout <svg aria-hidden="true"><use href="#i-arrow"/></svg></button>
-      <p class="cart__note">Incl. VAT. ${RETURN_DAYS} days to return.</p>
+      <p class="cart__note">Delivery in approx. ${esc(DELIVERY_TIME)} · ${RETURN_DAYS} days to return.<br>${TAX_NOTE}</p>
     </div>
   </div>`;
 }
@@ -429,6 +470,7 @@ document.addEventListener('click', (e) => {
 });
 
 function checkout() {
+  if (!isLive()) { openModal('checkout'); return; }   // vor dem Verkaufsstart nie zur Kasse
   if (CHECKOUT_MODE === 'shopify' && SHOPIFY_STORE_DOMAIN) {
     const items = [];
     let missing = false;
@@ -459,8 +501,23 @@ $$('dialog').forEach(d => {
   $$('[data-close]', d).forEach(b => b.addEventListener('click', () => d.close()));
 });
 $('[data-open-cart]').addEventListener('click', () => openModal('cart'));
-$('[data-open-menu]').addEventListener('click', () => openModal('menu'));
-$$('#menu a').forEach(a => a.addEventListener('click', () => $('#menu').close()));
+// Navigation: vor dem Verkaufsstart wie bisher (Shop / Lookbook / Story), ab NEW_NAV_FROM Hamburger-Menü von links
+const NEW_NAV = Date.now() >= new Date(NEW_NAV_FROM).getTime() || /\/intern\//.test(location.pathname) || location.protocol === 'file:' || /[?&]nav=neu/.test(location.search);
+document.body.classList.toggle('nav-v2', NEW_NAV);
+$('[data-open-menu]').addEventListener('click', () => openModal(NEW_NAV ? 'sidenav' : 'menu'));
+$$('#menu a, #sidenav a').forEach(a => a.addEventListener('click', () => a.closest('dialog').close()));
+(function sidenavSwipe() {
+  // Wischen nach links schließt das Menü
+  const d = $('#sidenav');
+  let x0 = null, y0 = null;
+  d.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, { passive: true });
+  d.addEventListener('touchend', (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
+    if (dx < -60 && Math.abs(dx) > Math.abs(dy)) d.close();
+    x0 = y0 = null;
+  });
+})();
 
 let toastTimer;
 function toast(msg) {
@@ -482,13 +539,10 @@ function openSizeGuide(onUse = null, type = 'set', productName = '') {
 }
 
 function renderSizeGuide(root, type) {
-  const mode = PRODUCT_SIZE_GUIDES[type] || 'full';
-  const note = mode === 'body'
-    ? 'Pants are sized like the set: pick the same size as your hoodie.'
-    : 'Hoodie measured flat, in cm. Tolerance 1–3 cm.' + (type === 'set' ? ' Pants come in the same size.' : '');
+  const garments = PRODUCT_SIZE_GUIDES[type] || ['hoodie', 'pants'];
   root.innerHTML = `
-    ${sizeTableHtml(mode === 'body')}
-    <p class="sg-note">${note}</p>
+    ${sizeTablesHtml(garments)}
+    <p class="sg-note">Measured flat, in cm. Tolerance 1–3 cm.${type === 'set' ? ' Hoodie and pants come in the same size.' : ''}</p>
     <form class="calc" novalidate>
       <h3 class="calc__title">Find your size</h3>
       <div class="calc__row">
@@ -507,6 +561,7 @@ function renderSizeGuide(root, type) {
         ${sizeGuideUse ? '<button type="button" class="link calc__use" data-calc-use>Select this size</button>' : ''}
       </div>
     </form>`;
+  mountSizeTabs(root);
   const form = $('.calc', root);
   let current = null;
   form.addEventListener('submit', (e) => {
@@ -549,23 +604,54 @@ async function postForm(endpoint, data) {
 /* =========================================================================
    VIEWS
    ========================================================================= */
+/** Einführungspreis Drop 01 (nur Set): kein Streichpreis, sondern Hinweis auf den späteren regulären Preis. */
+function dropNote(p, short = false) {
+  if (p.type !== 'set' || !DROP_SAVING) return '';
+  const reg = money(SET_REGULAR, { forceDecimals: true }), save = money(DROP_SAVING, { forceDecimals: true });
+  return short
+    ? `<span class="card__drop">Regular ${reg} after Drop 01</span>`
+    : `<p class="dropnote"><span class="tag">Drop 01 price</span><span>Regular price after Drop 01: <b>${reg}</b>. You save <b>${save}</b> with Drop 01.</span></p>`;
+}
+
+/**
+ * Produktfotos auf hellem oder dunklem Studiohintergrund: Die Fläche hinter dem Bild bekommt genau die Farbe
+ * des Bildrands, damit Bild und Karte eine Fläche bilden (keine sichtbaren Ränder).
+ */
+function matte(root = document) {
+  $$('img[data-matte]', root).forEach(img => {
+    const apply = () => {
+      // Bildbox = sichtbares Foto (damit die weichen Ränder genau am Fotorand liegen)
+      const box = img.parentElement.getBoundingClientRect();
+      if (box.width && box.height) img.classList.add(img.naturalWidth / img.naturalHeight < box.width / box.height ? 'is-tall' : 'is-wide');
+      try {
+        const c = document.createElement('canvas'), w = 120, h = 150;
+        c.width = w; c.height = h;
+        const x = c.getContext('2d', { willReadFrequently: true });
+        x.drawImage(img, 0, 0, w, h);
+        let r = 0, g = 0, b = 0, n = 0;
+        [[1, 1], [w - 2, 1], [1, h - 2], [w - 2, h - 2], [1, h >> 1], [w - 2, h >> 1]].forEach(([px, py]) => {
+          const d = x.getImageData(px, py, 1, 1).data; r += d[0]; g += d[1]; b += d[2]; n++;
+        });
+        img.parentElement.style.backgroundColor = `rgb(${Math.round(r / n)},${Math.round(g / n)},${Math.round(b / n)})`;
+      } catch (e) { /* Bild von anderer Adresse: Standardfarbe bleibt */ }
+    };
+    if (img.complete && img.naturalWidth) apply(); else img.addEventListener('load', apply, { once: true });
+  });
+}
+const withMatte = (html) => html.replace('<img ', '<img data-matte ');
+
 const lines = (arr, cls = '') => arr.map(t => `<span class="line"><span${cls ? ` class="${cls}"` : ''}>${t}</span></span>`).join('');
 const sizeChips = (name, sizes = SIZES) => `<div class="chips" role="radiogroup" aria-label="Size">${sizes.map(s => `<label class="chip"><input type="radio" name="${name}" value="${s}"><span>${s}</span></label>`).join('')}</div>`;
 
-function productCard(p, mode = 'model') {
+function productCard(p) {
   const col = COLORS[p.color];
   const im = productImages(p);
-  let media;
-  if (!im.model && !im.plain) {
-    media = beanieArt(p.color);
-  } else {
-    const model = pic(im.model, { sizes: '(min-width: 960px) 25vw, (min-width: 640px) 33vw, 50vw', alt: `${p.name} in ${col.name}, worn` });
-    const plain = pic(im.plain, { sizes: '(min-width: 960px) 25vw, (min-width: 640px) 33vw, 50vw', alt: `${p.name} in ${col.name}` });
-    const tag = (html, cls) => html.replace('<img ', `<img class="${cls}" `);
-    media = mode === 'model' ? tag(model, 'is-a') + tag(plain, 'is-b is-plain') : tag(plain, 'is-a is-plain') + tag(model, 'is-b');
-  }
+  const dark = p.type === 'beanie';
+  const media = im.plain
+    ? withMatte(pic(im.plain, { sizes: '(min-width: 960px) 25vw, (min-width: 640px) 33vw, 50vw', alt: `${p.name} in ${col.name}` }))
+    : beanieArt(p.color);
   return `<a class="card reveal" href="#/product/${p.id}">
-    <div class="card__media">
+    <div class="card__media${dark ? ' is-dark' : ''}">
       ${p.type === 'set' ? '<span class="card__badge"><svg aria-hidden="true"><use href="#clover"/></svg>Free Beanie</span>' : ''}
       ${media}
     </div>
@@ -574,6 +660,7 @@ function productCard(p, mode = 'model') {
       <span class="card__price">${money(p.price)}</span>
       <span class="card__color">${col.name}</span>
       <span class="card__dots" aria-hidden="true"><i style="--sw:${col.hex}"></i></span>
+      ${dropNote(p, true)}
     </div>
   </a>`;
 }
@@ -585,7 +672,7 @@ const HOTSPOTS = [
   { x: 72.3, y: 15.2, t: 'Back clover', d: 'The big five leaf clover. Embroidered edge, printed fill.' },
   { x: 83.5, y: 26.8, t: 'Seductive Success', d: 'Embroidered on the lower back. The fifth leaf, in words.' },
   { x: 15.5, y: 40.5, t: 'Leg clover', d: 'Clover on the right leg, "FIVR." on the left thigh.' },
-  { x: 39.5, y: 50.5, t: 'Knee panels', d: 'Paneled knees on a baggy wide leg. 380 gsm French terry.' },
+  { x: 39.5, y: 50.5, t: 'Knee panels', d: 'Paneled knees on a baggy wide leg. 420 gsm French terry.' },
 ];
 const VOTE_OPTIONS = [
   { key: 'chocolate', name: 'Chocolate', bg: '#3f2a20', fg: '#ecebe6' },
@@ -614,7 +701,7 @@ function viewHome() {
           <div class="scene__plain">${pic((B.farben[c] || {}).plain, { sizes: '140px', alt: `${col.name} tracksuit, front and back` })}</div>
           <div class="scene__meta">
             <span class="price">${money(p.price)}</span>
-            <span class="scene__save">Launch Price · <b>Save ${money(SET_SAVING)}</b></span>
+            ${DROP_SAVING ? `<span class="scene__save">Drop 01 price · <b>Regular ${money(SET_REGULAR, { forceDecimals: true })} after Drop 01</b></span>` : ''}
             <p>Hoodie + pants. Beanie in ${col.name} free.</p>
           </div>
         </div>
@@ -657,7 +744,7 @@ function viewHome() {
     <div class="wrap">
       <div class="scenes__head">
         <h2 class="display-l lines">${lines(['Four', 'colorways'])}</h2>
-        <p class="lede reveal">One set, four moods. Heavyweight 380 gsm, boxy zip hoodie and wide-leg pants. Every set comes with the matching beanie.</p>
+        <p class="lede reveal">One set, four moods. Heavyweight 420 gsm, boxy zip hoodie and wide-leg pants. Every set comes with the matching beanie.</p>
       </div>
       ${scenes}
     </div>
@@ -676,9 +763,9 @@ function viewHome() {
       <div class="theset__text">
         <p class="label reveal">The Set</p>
         <h2 id="theset-title" class="display-m lines">${lines(['Built', 'heavy'])}</h2>
-        <p class="lede reveal">Tap the points to see the details. Every piece is cut from 380 gsm French terry with dense rib cuffs.</p>
+        <p class="lede reveal">Tap the points to see the details. Every piece is cut from 420 gsm French terry with dense rib cuffs.</p>
         <ul class="facts reveal">
-          <li><span>Fabric</span><b>380 gsm French terry cotton</b></li>
+          <li><span>Fabric</span><b>420 gsm French terry cotton</b></li>
           <li><span>Rib</span><b>Min. 500 gsm</b></li>
           <li><span>Hoodie</span><b>Boxy, cropped, full zip</b></li>
           <li><span>Pants</span><b>Baggy wide leg, knee panels</b></li>
@@ -938,6 +1025,7 @@ const MENU_ITEMS = [
 ];
 // Kleine Rechtstext-Links unten im Startmenü
 const LANDING_LEGAL = [['impressum', 'Impressum'], ['datenschutz', 'Datenschutz'], ['agb', 'AGB'], ['widerruf', 'Widerruf'], ['versand', 'Versand']];
+// (Support, Versand-Infos und FAQ: im seitlichen Menü und im Footer)
 
 function viewLanding() {
   const M = B.menue || {}, V = M.vorschau || {};
@@ -992,15 +1080,13 @@ function viewLanding() {
 }
 
 /* ---------- SHOP: oben Model mit Farbwahl, darunter alle Produkte einzeln ---------- */
-const shopState = { cat: 'all', color: 'all', mode: 'model' };
+const shopState = { cat: 'all', color: 'all' };
 const cfgState = { color: 'black', size: null };
 const CATS = [['all', 'All'], ['sets', 'Sets'], ['hoodies', 'Hoodies'], ['pants', 'Pants'], ['beanies', 'Beanies']];
 
 function viewShop(_, params) {
   if (params.get('cat') && CATS.some(c => c[0] === params.get('cat'))) shopState.cat = params.get('cat');
   if (params.get('color') && (params.get('color') === 'all' || COLORS[params.get('color')])) shopState.color = params.get('color');
-  const K = B.shopKonfigurator || {};
-  const cfgImg = (c) => K[c] || (B.farben[c] || {}).studioVorne || (B.farben[c] || {}).street;
   const c0 = cfgState.color, set0 = byId(`set-${c0}`);
 
   const html = `<div class="shop-page">
@@ -1009,22 +1095,19 @@ function viewShop(_, params) {
       <div class="shop-intro__inner">
         <p class="kicker reveal"><span class="dot"></span>${esc(tx('shopIntro.zeile', 'Drop 01 · Five Leaf Clover'))}</p>
         <h1 id="shop-intro-t" class="shop-intro__t lines">${lines([esc(tx('shopIntro.titel1', 'Heavyweight')), esc(tx('shopIntro.titel2', 'Tracksuit'))])}</h1>
-        <p class="shop-intro__s reveal">${esc(tx('shopIntro.text', '380 gsm French terry, four colorways. {preis} per set, beanie in your color included.'))}</p>
+        <p class="shop-intro__s reveal">${esc(tx('shopIntro.text', '420 gsm French terry, four colorways. {preis} per set, beanie in your color included.'))}</p>
         <button type="button" class="shop-intro__go reveal" data-scroll-to="#shop-products">${esc(tx('shopIntro.knopf', 'Scroll to shop'))} <i aria-hidden="true"></i></button>
       </div>
     </section>
     <section class="cfg wrap" id="shop-products" aria-labelledby="cfg-title" data-cfg>
-      <div class="cfg__media">
-        ${COLOR_KEYS.map(c => `<div class="cfg__img${c === c0 ? ' is-active' : ''}" data-cfg-img="${c}">${pic(cfgImg(c), { sizes: '(min-width: 960px) 52vw, 100vw', lazy: false, high: c === c0, alt: `Model wearing the FIVR. tracksuit set in ${COLORS[c].name}` })}</div>`).join('')}
-        <span class="cfg__tag">Drop 01 · Launch Price</span>
-      </div>
+      <div class="cfg__media" data-cfg-media>${galleryHTML(set0, 'cfg')}</div>
       <div class="cfg__panel">
-        <p class="label">Tracksuit Set · 380 gsm</p>
+        <p class="label">Tracksuit Set · 420 gsm</p>
         <h2 id="cfg-title" class="cfg__name"><span data-cfg-name>${COLORS[c0].name}</span></h2>
         <div class="info__price">
           <span class="price">${money(set0.price)}</span>
-          <span class="tag">Launch Price</span><span class="tag">Save ${money(SET_SAVING)}</span>
-          <span class="vat">Incl. VAT, plus <a href="#/legal/versand">shipping</a>.</span>
+          ${dropNote(set0)}
+          <span class="vat">${TAX_NOTE}</span>
         </div>
         <div>
           <p class="opt__lbl">Colorway <b data-cfg-colorname>${COLORS[c0].name}</b></p>
@@ -1039,9 +1122,9 @@ function viewShop(_, params) {
         </div>
         <div class="gift"><svg aria-hidden="true"><use href="#clover"/></svg><p><b>Beanie in <span data-cfg-gift>${COLORS[c0].name}</span> included for free</b>Added to your cart automatically.</p></div>
         <button class="btn btn--gold btn--block" type="button" data-cfg-add>Add to cart · ${money(set0.price)}</button>
+        <p class="ship-line">${esc(LIMITED_NOTE)}<br>Delivery in approx. ${esc(DELIVERY_TIME)} with ${CARRIERS}. <a href="#/shipping">Shipping info</a></p>
         <div class="cfg__more">
-          <a class="link" href="#/product/set-${c0}" data-cfg-details>Details &amp; photos <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <span class="model-info"><span>Model is <b>183 cm / 74 kg</b>, wears <b>M</b>.</span></span>
+          <a class="link" href="#/product/set-${c0}" data-cfg-details>All details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
       </div>
     </section>
@@ -1059,10 +1142,6 @@ function viewShop(_, params) {
           <div class="swatches" role="group" aria-label="Color">
             <button type="button" class="swatch swatch--all" data-color="all" aria-pressed="${shopState.color === 'all'}" aria-label="All colors"><span class="swatch__dot"></span></button>
             ${COLOR_KEYS.map(c => `<button type="button" class="swatch" style="--sw:${COLORS[c].hex}" data-color="${c}" aria-pressed="${shopState.color === c}" aria-label="${COLORS[c].name}"><span class="swatch__dot"></span></button>`).join('')}
-          </div>
-          <div class="seg" role="group" aria-label="Image view">
-            <button type="button" data-mode="model" aria-pressed="${shopState.mode === 'model'}">Model</button>
-            <button type="button" data-mode="plain" aria-pressed="${shopState.mode === 'plain'}">Plain</button>
           </div>
         </div>
       </div>
@@ -1082,7 +1161,9 @@ function viewShop(_, params) {
       const setColor = (c) => {
         cfgState.color = c;
         const col = COLORS[c];
-        $$('[data-cfg-img]', cfg).forEach(el => el.classList.toggle('is-active', el.dataset.cfgImg === c));
+        const media = $('[data-cfg-media]', cfg);
+        media.innerHTML = galleryHTML(byId(`set-${c}`), 'cfg');
+        mountGallery(media);
         $$('[data-cfg-color]', cfg).forEach(b => b.setAttribute('aria-checked', String(b.dataset.cfgColor === c)));
         const name = $('[data-cfg-name]', cfg);
         name.classList.remove('is-swap'); void name.offsetWidth; name.classList.add('is-swap');
@@ -1092,6 +1173,7 @@ function viewShop(_, params) {
         $('[data-cfg-details]', cfg).href = `#/product/set-${c}`;
         document.body.style.setProperty('--tint', col.tint);
       };
+      mountGallery($('[data-cfg-media]', cfg));
       cfg.addEventListener('click', (e) => {
         const b = e.target.closest('[data-cfg-color]');
         if (b) setColor(b.dataset.cfgColor);
@@ -1128,7 +1210,8 @@ function viewShop(_, params) {
       const grid = $('[data-grid]');
       const renderGrid = () => {
         const list = PRODUCTS.filter(p => (shopState.cat === 'all' || p.cat === shopState.cat) && (shopState.color === 'all' || p.color === shopState.color));
-        grid.innerHTML = list.length ? list.map(p => productCard(p, shopState.mode)).join('') : '<p class="empty">Nothing here yet.</p>';
+        grid.innerHTML = list.length ? list.map(p => productCard(p)).join('') : '<p class="empty">Nothing here yet.</p>';
+        matte(grid);
         $('[data-count]').textContent = `${list.length} product${list.length === 1 ? '' : 's'}`;
         observeReveals(grid);
         const qs = new URLSearchParams();
@@ -1137,10 +1220,9 @@ function viewShop(_, params) {
         history.replaceState(null, '', '#/shop' + (qs.toString() ? '?' + qs : ''));
       };
       $('.filters').addEventListener('click', (e) => {
-        const cat = e.target.closest('[data-cat]'), color = e.target.closest('[data-color]'), mode = e.target.closest('[data-mode]');
+        const cat = e.target.closest('[data-cat]'), color = e.target.closest('[data-color]');
         if (cat) { shopState.cat = cat.dataset.cat; $$('[data-cat]').forEach(b => b.setAttribute('aria-pressed', String(b === cat))); }
         else if (color) { shopState.color = color.dataset.color; $$('[data-color]').forEach(b => b.setAttribute('aria-pressed', String(b === color))); }
-        else if (mode) { shopState.mode = mode.dataset.mode; $$('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b === mode))); }
         else return;
         renderGrid();
       });
@@ -1153,13 +1235,55 @@ function viewShop(_, params) {
 }
 
 /* ---------- PRODUKTSEITE ---------- */
-function galleryHTML(p) {
-  const im = productImages(p), col = COLORS[p.color];
-  const items = im.gallery.map((g, i) => `<figure class="gallery__item${g.paper || g.beanie ? ' is-paper' : ''}">${
-    g.beanie ? beanieArt(p.color) : pic(g.img, { sizes: i === 0 ? '(min-width: 960px) 56vw, 100vw' : '(min-width: 960px) 28vw, 100vw', lazy: i > 0, high: i === 0, alt: g.alt || ALT[baseName(g.img)] || `${p.name} in ${col.name}` })
+/**
+ * Bildergalerie: erstes Bild sofort sichtbar. Handy: wischen. Computer: Pfeile links/rechts (und Pfeiltasten).
+ * Darunter Punkte. variant 'cfg' = Galerie im Konfigurator der Shop-Seite (füllt die Fläche).
+ */
+function galleryHTML(p, variant = '') {
+  const im = productImages(p), col = COLORS[p.color], n = im.gallery.length;
+  const items = im.gallery.map((g, i) => `<figure class="gallery__item${g.paper || g.beanie ? ' is-paper' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">${
+    g.beanie ? beanieArt(p.color) : (g.paper ? withMatte : (x) => x)(pic(g.img, { sizes: variant === 'cfg' ? '(min-width: 960px) 52vw, 100vw' : '(min-width: 960px) 56vw, 100vw', lazy: i > 0, high: i === 0, alt: g.alt || ALT[baseName(g.img)] || `${p.name} in ${col.name}` }))
   }</figure>`).join('');
-  const dots = im.gallery.length > 1 ? `<div class="gallery__dots">${im.gallery.map((_, i) => `<button type="button" data-goto="${i}" aria-label="Image ${i + 1} of ${im.gallery.length}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '';
-  return `<div class="gallery" data-gallery><div class="gallery__track" data-track>${items}</div>${dots}</div>`;
+  const nav = n > 1 ? `
+    <button type="button" class="gallery__arrow gallery__arrow--prev" data-gal-prev aria-label="Previous image" disabled><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
+    <button type="button" class="gallery__arrow gallery__arrow--next" data-gal-next aria-label="Next image"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+    <div class="gallery__dots">${im.gallery.map((_, i) => `<button type="button" data-goto="${i}" aria-label="Image ${i + 1} of ${n}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '';
+  return `<div class="gallery${variant ? ` gallery--${variant}` : ''}" data-gallery aria-roledescription="carousel" aria-label="${esc(p.name)} ${col.name}, photos">
+    <div class="gallery__track" data-track tabindex="0">${items}</div>${nav}
+  </div>`;
+}
+
+/** Galerie bedienbar machen (Punkte, Pfeile, Tastatur). */
+function mountGallery(root) {
+  const gal = $('[data-gallery]', root) || root;
+  const track = $('[data-track]', gal);
+  if (!track) return;
+  matte(gal);
+  const items = $$('.gallery__item', track), dots = $$('[data-goto]', gal);
+  const prev = $('[data-gal-prev]', gal), next = $('[data-gal-next]', gal);
+  const idx = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
+  const go = (i) => {
+    i = Math.max(0, Math.min(items.length - 1, i));
+    track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
+  };
+  const sync = () => {
+    const i = idx();
+    dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    if (prev) prev.disabled = i <= 0;
+    if (next) next.disabled = i >= items.length - 1;
+  };
+  let t = null;
+  track.addEventListener('scroll', () => { cancelAnimationFrame(t); t = requestAnimationFrame(sync); }, { passive: true });
+  dots.forEach(d => d.addEventListener('click', () => go(Number(d.dataset.goto))));
+  if (prev) prev.addEventListener('click', () => go(idx() - 1));
+  if (next) next.addEventListener('click', () => go(idx() + 1));
+  track.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+  });
+  // Vorausladen: das nächste Bild, sobald das erste da ist
+  setTimeout(() => $$('img[loading="lazy"]', track).slice(0, 2).forEach(img => { img.loading = 'eager'; }), 1200);
+  sync();
 }
 
 function infoHTML(p, size) {
@@ -1174,10 +1298,11 @@ function infoHTML(p, size) {
     </div>
     <div class="info__price">
       <span class="price">${money(p.price)}</span>
-      ${isSet ? `<span class="tag">Launch Price</span><span class="tag">Save ${money(SET_SAVING)}</span>` : ''}
-      <span class="vat">Incl. VAT, plus <a href="#/legal/versand">shipping</a>.</span>
+      ${dropNote(p)}
+      <span class="vat">${TAX_NOTE}</span>
     </div>
     <p class="info__copy">${esc(T.copy)}</p>
+    <p class="limited"><svg aria-hidden="true"><use href="#clover"/></svg>${esc(LIMITED_NOTE)}</p>
     <div>
       <p class="opt__lbl">Colorway <b>${col.name}</b></p>
       <div class="swatches" role="group" aria-label="Colorway">
@@ -1191,19 +1316,23 @@ function infoHTML(p, size) {
     </div>`}
     ${isSet ? `<div class="gift"><svg aria-hidden="true"><use href="#clover"/></svg><p><b>Beanie in ${col.name} included for free</b>Added to your cart automatically.</p></div>` : ''}
     <button class="btn btn--gold btn--block" type="button" data-pdp-add>Add to cart · ${money(p.price)}</button>
-    ${p.type !== 'beanie' ? `<div class="model-info"><span>Model is <b>183 cm / 74 kg</b>, wears <b>M</b>.</span><span>Model is <b>168 cm / 56 kg</b>, wears <b>S</b>.</span></div>` : ''}
+    <ul class="ship-facts">
+      <li><b>Delivery</b><span>approx. ${esc(DELIVERY_TIME)}</span></li>
+      <li><b>Carrier</b><span>${CARRIERS}</span></li>
+      <li><b>Returns</b><span>${RETURN_DAYS} days</span></li>
+    </ul>
     <div class="acc">
       <details><summary>Details &amp; Material<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><ul>${T.details.map(d => `<li>${esc(d)}</li>`).join('')}</ul></div></details>
       ${p.type !== 'beanie' ? `<details><summary>Size &amp; Fit<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body">
         <p>Boxy, cropped hoodie. Baggy wide-leg pants. Take your usual size for the intended fit, one size up for a more oversized look.</p>
-        <p>Model (m) 183 cm / 74 kg wears M. Model (f) 168 cm / 56 kg wears S.</p>
+        <p>Not sure? The size guide recommends a size from your height and weight.</p>
         <p><button type="button" class="link" data-pdp-sg>Open size guide</button></p>
       </div></details>` : ''}
       <details><summary>Shipping &amp; Returns<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body">
         <p>Shipping within Germany ${money(SHIPPING_COST, { forceDecimals: true })}. Free from ${money(FREE_SHIPPING_FROM)}.</p>
-        <p>Delivery in ${DELIVERY_TIME}.</p>
+        ${SHIP_INFO.map(t => `<p>${esc(t)}</p>`).join('')}
         <p>${RETURN_DAYS} days to return. Return shipping is paid by the customer.</p>
-        <p><a class="link" href="#/legal/versand">Shipping &amp; payment</a></p>
+        <p><a class="link" href="#/shipping">Shipping info</a></p>
       </div></details>
     </div>
   </div>
@@ -1235,16 +1364,8 @@ function viewProduct(m) {
       let io = null;
 
       const bind = () => {
-        // Galerie-Punkte (mobil)
-        const track = $('[data-track]', pdp), dots = $$('[data-goto]', pdp);
-        if (track && dots.length) {
-          track.addEventListener('scroll', () => {
-            const i = Math.round(track.scrollLeft / track.clientWidth);
-            dots.forEach((d, k) => d.toggleAttribute('aria-current', k === i));
-            dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); });
-          }, { passive: true });
-          dots.forEach(d => d.addEventListener('click', () => track.scrollTo({ left: Number(d.dataset.goto) * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' })));
-        }
+        // Galerie (wischen, Pfeile, Punkte)
+        mountGallery(pdp);
         // Größe
         $$('input[name="pdp-size"]', pdp).forEach(r => r.addEventListener('change', () => {
           size = r.value;
@@ -1287,6 +1408,7 @@ function viewProduct(m) {
         // Complete the look
         const ctl = JSON.parse($('[data-ctl]', pdp).dataset.ctl);
         $('[data-ctl-grid]').innerHTML = ctl.map(id => productCard(byId(id))).join('');
+        matte($('[data-ctl-grid]'));
         observeReveals($('[data-ctl-grid]'));
       };
 
@@ -1482,8 +1604,7 @@ const LEGAL = {
     <h2>Kontakt</h2>
     <p>E-Mail: <a href="mailto:support@fivr-clothing.com">support@fivr-clothing.com</a><br>Telefon: +49 1556 2121502</p>
     <h2>Umsatzsteuer</h2>
-    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: [USt-IdNr., falls vorhanden]</p>
-    <p>[Alternativ bei Kleinunternehmerregelung: Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Dann im Shop "Incl. VAT" entfernen.]</p>
+    <p>Kleinunternehmer gemäß § 19 UStG. Es wird keine Umsatzsteuer berechnet und ausgewiesen.</p>
     <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
     <p>Amir Sultani, Professor-Rippel-Straße 59, 55765 Birkenfeld</p>
     <h2>Verbraucherstreitbeilegung</h2>
@@ -1520,11 +1641,13 @@ const LEGAL = {
     <p>Die Darstellung der Produkte im Shop ist kein rechtlich bindendes Angebot, sondern eine Aufforderung zur Bestellung. Mit Klick auf den Button "[zahlungspflichtig bestellen]" gibst du eine verbindliche Bestellung ab. Wir bestätigen den Eingang per E-Mail; der Vertrag kommt mit unserer Auftragsbestätigung oder dem Versand der Ware zustande.</p>
     <p>[Hinweis Minderjährige: Bestellungen von Minderjährigen nur mit Zustimmung der Erziehungsberechtigten. Regelung rechtlich prüfen lassen.]</p>
     <h2>§ 3 Preise und Versandkosten</h2>
-    <p>Alle Preise sind Endpreise in Euro [inkl. der gesetzlichen Umsatzsteuer / gem. § 19 UStG ohne Umsatzsteuer]. Versand innerhalb Deutschlands kostet 4,99 €, ab einem Bestellwert von 150 € ist der Versand kostenlos. [Versand ins Ausland: Konditionen eintragen oder ausschließen.]</p>
+    <p>Alle Preise sind Endpreise in Euro. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet. Versand innerhalb Deutschlands kostet ${money(SHIPPING_COST, { forceDecimals: true })}, ab einem Bestellwert von ${money(FREE_SHIPPING_FROM)} ist der Versand kostenlos. [Versand ins Ausland: Konditionen eintragen oder ausschließen.]</p>
+    <p>Drop 01 ist eine limitierte Edition mit begrenzter Stückzahl. Der Preis von ${money(PRICES.set, { forceDecimals: true })} für das Tracksuit Set ist ein Einführungspreis für Drop 01${SET_REGULAR ? `; danach gilt der reguläre Preis von ${money(SET_REGULAR, { forceDecimals: true })}` : ''}.</p>
     <h2>§ 4 Gratis-Beanie</h2>
     <p>Beim Kauf eines Tracksuit Sets erhältst du ein Beanie in derselben Farbe kostenlos dazu. Wird das Set widerrufen, ist das Beanie mit zurückzusenden. Das Beanie ist nicht in bar auszahlbar.</p>
     <h2>§ 5 Lieferung</h2>
-    <p>Die Lieferzeit beträgt [2–4] Werktage innerhalb Deutschlands, sofern beim Produkt nicht anders angegeben. Bei limitierten Drops gilt: solange der Vorrat reicht.</p>
+    <p>Die voraussichtliche Lieferzeit beträgt 20–30 Tage. Der Versand erfolgt je nach Versandgebiet und Verfügbarkeit mit DHL, Hermes oder DPD. Bei limitierten Drops gilt: solange der Vorrat reicht.</p>
+    <p>Sollte sich deine Bestellung um mehr als 10 Tage über die angegebene Lieferzeit hinaus verzögern, erhältst du als Entschuldigung einen kostenlosen Rabattcode für deine nächste Bestellung. [Wert und Bedingungen des Rabattcodes festlegen.]</p>
     <h2>§ 6 Zahlung</h2>
     <p>Zahlungsarten: [PayPal, Kreditkarte, Apple Pay, Klarna]. Die Zahlung wird über den jeweiligen Zahlungsdienstleister abgewickelt.</p>
     <h2>§ 7 Eigentumsvorbehalt</h2>
@@ -1572,10 +1695,14 @@ const LEGAL = {
 
   versand: { title: 'Versand & Zahlung', html: `
     <h2>Versandkosten</h2>
-    <p>Deutschland: 4,99 €. Ab einem Bestellwert von 150 € versenden wir kostenlos.</p>
+    <p>Deutschland: ${money(SHIPPING_COST, { forceDecimals: true })}. Ab einem Bestellwert von ${money(FREE_SHIPPING_FROM)} versenden wir kostenlos.</p>
     <p>[Ausland: Länder und Kosten eintragen oder "Derzeit nur Versand innerhalb Deutschlands".]</p>
     <h2>Lieferzeit</h2>
-    <p>[2–4] Werktage innerhalb Deutschlands nach Zahlungseingang. Versand mit [Versanddienstleister, z. B. DHL].</p>
+    <p>Die voraussichtliche Lieferzeit beträgt 20–30 Tage.</p>
+    <h2>Versanddienstleister</h2>
+    <p>Der Versand erfolgt je nach Versandgebiet und Verfügbarkeit mit DHL, Hermes oder DPD.</p>
+    <h2>Verspätungen</h2>
+    <p>Sollte sich deine Bestellung um mehr als 10 Tage über die angegebene Lieferzeit hinaus verzögern, erhältst du als Entschuldigung einen kostenlosen Rabattcode für deine nächste Bestellung.</p>
     <h2>Gratis-Beanie</h2>
     <p>Zu jedem Tracksuit Set legen wir ein Beanie in derselben Farbe kostenlos dazu. Es wird im Warenkorb automatisch hinzugefügt.</p>
     <h2>Rückgabe</h2>
@@ -1618,6 +1745,96 @@ function viewLegal(m) {
         } catch (err) { msg.textContent = 'Senden fehlgeschlagen. Bitte per E-Mail widerrufen.'; msg.classList.add('is-err'); }
       });
     },
+  };
+}
+
+/* ---------- SERVICE: Support, Kontakt, Versand, FAQ ---------- */
+const mail = (subject) => `mailto:${SUPPORT_EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+const SERVICE_NAV = [['support', 'Support'], ['contact', 'Contact'], ['shipping', 'Shipping'], ['faq', 'FAQ']];
+function servicePage(key, title, body) {
+  return `<div class="page wrap service">
+    <nav class="legal__nav pills" aria-label="Service">${SERVICE_NAV.map(([k, n]) => `<a class="pill" href="#/${k}"${k === key ? ' aria-pressed="true" aria-current="page"' : ''}>${n}</a>`).join('')}</nav>
+    <h1 class="display-m service__title">${title}</h1>
+    ${body}
+  </div>`;
+}
+
+const FAQ = [
+  ['Orders', [
+    ['When does Drop 01 go on sale?', `On ${new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(new Date(DROP_DATE))} (Berlin time). Pre-orders without payment open on 12.12.2026 at 18:00.`],
+    ['Is Drop 01 limited?', LIMITED_NOTE + ' Once a size or colorway is gone, it is gone.'],
+    ['Do I get the beanie for free?', 'Yes. Every tracksuit set comes with the clover beanie in the same colorway. It is added to your cart automatically.'],
+    ['Can I change or cancel my order?', `Write to ${SUPPORT_EMAIL} as soon as possible with your order number. As long as the order has not shipped, we will do our best.`],
+  ]],
+  ['Shipping', [
+    ['How long does delivery take?', SHIP_INFO[0]],
+    ['Which carrier do you use?', SHIP_INFO[1]],
+    ['What if my order is late?', SHIP_INFO[2]],
+    ['What does shipping cost?', `Within Germany ${money(SHIPPING_COST, { forceDecimals: true })}, free from ${money(FREE_SHIPPING_FROM)}.`],
+  ]],
+  ['Sizes & products', [
+    ['Which size should I take?', 'Open the size guide on any product. Enter your height and weight and it recommends a size from our size chart. Between two sizes, take the larger one.'],
+    ['How does the tracksuit fit?', 'Boxy, cropped zip hoodie and baggy wide-leg pants. True to size gives the intended fit, one size up gives an oversized look.'],
+    ['What is it made of?', '420 gsm French terry cotton with dense rib cuffs and hem (min. 500 gsm).'],
+  ]],
+  ['Returns', [
+    ['Can I return my order?', `Yes, within ${RETURN_DAYS} days. Return shipping is paid by the customer. Details in the cancellation policy (Widerrufsbelehrung).`],
+  ]],
+];
+
+function viewSupport() {
+  const topics = [
+    ['Orders', 'Questions about an order, a change or a cancellation. Please include your order number.', 'Order'],
+    ['Shipping', `Delivery time, carrier or a late parcel. ${SHIP_INFO[0]}`, 'Shipping'],
+    ['Sizes & products', 'Not sure about your size, the fit or the fabric? Tell us your height and weight.', 'Sizes & products'],
+    ['General', 'Anything else: collaborations, press or feedback.', 'General question'],
+  ];
+  return {
+    title: 'Support — FIVR.',
+    html: servicePage('support', 'Support', `
+      <p class="lede">We answer every message personally, usually within 1–2 working days.</p>
+      <a class="service__mail" href="${mail()}"><span class="label">Email</span><b>${SUPPORT_EMAIL}</b></a>
+      <div class="service__grid">${topics.map(([t, d, subj]) => `<a class="service__card" href="${mail(subj)}">
+        <span class="service__t">${t}</span><span class="service__d">${esc(d)}</span><span class="service__go">Write to us <svg aria-hidden="true"><use href="#i-arrow"/></svg></span>
+      </a>`).join('')}</div>
+      <p class="service__more">Quick answers in the <a class="link" href="#/faq">FAQ</a>.</p>`),
+  };
+}
+function viewContact() {
+  return {
+    title: 'Contact — FIVR.',
+    html: servicePage('contact', 'Contact', `
+      <dl class="service__dl">
+        <dt>Email</dt><dd><a href="${mail()}">${SUPPORT_EMAIL}</a></dd>
+        <dt>Phone</dt><dd><a href="tel:${SUPPORT_PHONE.replace(/\s/g, '')}">${SUPPORT_PHONE}</a></dd>
+        <dt>Instagram</dt><dd><a href="${SOCIAL.instagram}" target="_blank" rel="noopener">@fivr.clothing</a></dd>
+        <dt>TikTok</dt><dd><a href="${SOCIAL.tiktok}" target="_blank" rel="noopener">@fivr.clothing</a></dd>
+        <dt>Address</dt><dd>FIVR. Clothing · Amir Sultani<br>Professor-Rippel-Straße 59<br>55765 Birkenfeld, Germany</dd>
+      </dl>
+      <p class="service__more">Please send returns only after contacting us. Legal details in the <a class="link" href="#/legal/impressum">Impressum</a>.</p>`),
+  };
+}
+function viewShipping() {
+  return {
+    title: 'Shipping — FIVR.',
+    html: servicePage('shipping', 'Shipping', `
+      <ul class="service__list">
+        <li><span class="label">Delivery time</span><p>${esc(SHIP_INFO[0])}</p></li>
+        <li><span class="label">Carrier</span><p>${esc(SHIP_INFO[1])}</p></li>
+        <li><span class="label">Delays</span><p>${esc(SHIP_INFO[2])}</p></li>
+        <li><span class="label">Costs</span><p>Within Germany ${money(SHIPPING_COST, { forceDecimals: true })}. Free from ${money(FREE_SHIPPING_FROM)}.</p></li>
+        <li><span class="label">Returns</span><p>${RETURN_DAYS} days to return. Return shipping is paid by the customer.</p></li>
+      </ul>
+      <p class="service__more">Legal version (German): <a class="link" href="#/legal/versand">Versand &amp; Zahlung</a></p>`),
+  };
+}
+function viewFaq() {
+  return {
+    title: 'FAQ — FIVR.',
+    html: servicePage('faq', 'FAQ', FAQ.map(([group, qs]) => `
+      <section class="faq"><h2 class="label">${group}</h2>
+        <div class="acc">${qs.map(([q, a]) => `<details><summary>${esc(q)}<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>${esc(a)}</p></div></details>`).join('')}</div>
+      </section>`).join('') + `<p class="service__more">Still a question? <a class="link" href="#/support">Support</a></p>`),
   };
 }
 
@@ -1672,6 +1889,10 @@ const ROUTES = [
   [/^\/lookbook$/, viewLookbook, 'lookbook'],
   [/^\/cart$/, viewCart, 'cart'],
   [/^\/legal\/([\w-]+)$/, viewLegal, 'legal'],
+  [/^\/support$/, viewSupport, 'support'],
+  [/^\/contact$/, viewContact, 'contact'],
+  [/^\/shipping$/, viewShipping, 'shipping'],
+  [/^\/faq$/, viewFaq, 'faq'],
 ];
 const view = $('#view');
 let unmount = null, firstRender = true;
@@ -1707,6 +1928,7 @@ window.addEventListener('hashchange', render);
 $$('[data-social]').forEach(a => { a.href = SOCIAL[a.dataset.social] || '#'; });
 $$('[data-drop-date]').forEach(el => { el.textContent = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(DROP_DATE)); });
 $$('[data-free-ship-text]').forEach(el => { el.textContent = `Free shipping from ${money(FREE_SHIPPING_FROM)}`; });
+$$('[data-co-ship]').forEach(el => { el.textContent = `${SHIP_INFO[0]} ${SHIP_INFO[1]}`; });
 applyStaticBilder();
 syncGifts();
 renderCart();

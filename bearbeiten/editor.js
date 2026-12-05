@@ -70,7 +70,7 @@ const TEXT_LABELS = {
   comingSoon: '„Coming soon“', bald: 'Hinweis, solange die Anmeldung noch nicht aktiv ist', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift', label: 'Ganz oben links (vor dem Datum)', spamHinweis: 'Kleiner Hinweis unter dem Formular (Spam-Ordner)', bestaetigen: 'Nach dem Absenden: Hinweis auf die Begrüßungs-E-Mail',
   fertigText: 'Nach dem Absenden: Text ({datum} = Drop-Datum)', offen: 'Wenn der Countdown abgelaufen ist', offenKnopf: 'Knopf nach Ablauf',
   titel: 'Überschrift', wischen: 'Hinweis zum Wischen (Handy)', instagramName: 'Instagram: angezeigter Name', instagramLink: 'Instagram: Link',
-  tiktokName: 'TikTok: angezeigter Name', tiktokLink: 'TikTok: Link', set: 'Tracksuit Set', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
+  tiktokName: 'TikTok: angezeigter Name', tiktokLink: 'TikTok: Link', set: 'Tracksuit Set', setRegulaer: 'Tracksuit Set: regulärer Preis nach Drop 01', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
   beanie: 'Beanie', kosten: 'Versandkosten (Euro)', gratisAb: 'Gratis Versand ab (Euro)', lieferzeit: 'Lieferzeit',
   zeile: 'Kleine Zeile über der Überschrift', titel1: 'Überschrift, 1. Zeile', titel2: 'Überschrift, 2. Zeile', hinweis: 'Hinweis',
   hinweisGold: 'Hinweis (gold)', text: 'Text', gewicht: 'Gewicht', stoff: 'Stoff', farben: 'Farben', zeile1: 'Zeile 1', zeile2: 'Zeile 2',
@@ -457,7 +457,7 @@ function renderTexte() {
   Object.entries(d.data).forEach(([grp, obj]) => {
     if (!obj || typeof obj !== 'object') return;
     let html = `<section class="section"><h2>${esc(TEXT_GRUPPEN[grp] || grp)}</h2>`;
-    if (grp === 'preise') html += '<p class="hint">Nur Zahlen, z. B. 89 oder 19,99. Keine erfundenen Streichpreise. Beim Shop wird „Save …“ automatisch aus den Einzelpreisen berechnet.</p>';
+    if (grp === 'preise') html += '<p class="hint">Nur Zahlen, z. B. 89 oder 19,99. Keine erfundenen Streichpreise. „Regulärer Preis nach Drop 01“ wird nicht durchgestrichen, die Ersparnis wird automatisch berechnet.</p>';
     html += '<div class="tfields">';
     Object.entries(obj).forEach(([k, v]) => {
       if (typeof v !== 'string') return;

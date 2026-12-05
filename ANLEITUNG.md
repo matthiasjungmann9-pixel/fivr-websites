@@ -2,7 +2,7 @@
 
 Drei Stufen, jede ist eine eigene statische Seite (reines HTML/CSS/JS, keine Build-Tools):
 
-1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 0:00 Uhr und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen fliegen die Sneak-Peek-Bilder ein, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
+1. `fivr-teaser/` – **Coming soon** (ab 01.12.2026): schlicht auf dunklem Hintergrund, animiertes Logo, Countdown bis 12.12.2026 18:00 Uhr und direkt darunter die E-Mail-Anmeldung (Erinnerung, optional Angebote). Beim Runterscrollen fliegen die Sneak-Peek-Bilder ein, dann Instagram/TikTok. Passwort über das Schloss oben rechts oder unten im Footer.
 2. `fivr-prelaunch/` – **Vorbestellung** (ab 12.12.2026): Teil (Set/Hoodie/Hose), Farbe und Größe wählen, unverbindlich und ohne Bezahlen. Optional: E-Mails zu Drops/Angeboten und Kundenkonto (Einladung zum Shop-Start). Countdown bis zur Shop-Eröffnung.
 3. `fivr-shop/` – **Shop** (später, auf Shopify): mit Preisen und Bezahlung.
 
@@ -97,7 +97,7 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 ### Vorbestellung – ganz oben in `fivr-prelaunch/app.js`
 | Konstante | Wofür |
 |---|---|
-| `OPEN_DATE` | Ab wann die Seite offen ist (12.12.2026 0:00 Uhr). Vorher geht es zum Teaser. |
+| `OPEN_DATE` | Ab wann die Seite offen ist (12.12.2026 18:00 Uhr). Vorher geht es zum Teaser. |
 | `TEASER_URL` | Adresse der Coming-soon-Seite. |
 | `DROP_DATE` | Countdown bis zur Shop-Eröffnung. Steht auf `2027-01-05T18:00:00+01:00`. |
 | `SHOP_URL` | Wohin „Enter the shop“ nach Ablauf führt. Danach ist das Vorbestell-Formular zu. |
@@ -111,10 +111,12 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 ### Shop – ganz oben in `fivr-shop/app.js`
 | Konstante | Wofür |
 |---|---|
-| `PRICES`, `SET_SAVING` | Preise in Cent (8900 = 89 €). |
-| `SIZES`, `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größen S–3XL und die Größentabelle (Körpergröße, Gewicht, Hoodie-Maße). Der Größenrechner empfiehlt direkt aus `SIZE_CHART`. `PRODUCT_SIZE_GUIDES`: ganze Tabelle (`full`) oder nur Körpergröße/Gewicht (`body`, Pants). Gleiche Tabelle steht in `fivr-prelaunch/app.js`, bei Änderungen beide anpassen. |
-| `SHIPPING_COST`, `FREE_SHIPPING_FROM`, `RETURN_DAYS` | 4,99 €, gratis ab 150 €, 14 Tage. |
-| `DELIVERY_TIME` | Lieferzeit, steht auf Platzhalter „2–4 working days“. |
+| `DROP_DATE`, `NEW_NAV_FROM` | Verkaufsstart 05.01.2027 18:00 (vorher ist der Checkout gesperrt). Ab dann Hamburger-Menü links (in der internen Vorschau immer an). |
+| `PRICES`, `SET_REGULAR`, `DROP_SAVING` | Preise aus `texte.js`. `preise.setRegulaer` (104,99) = regulärer Set-Preis nach Drop 01, wird **nicht** durchgestrichen, sondern als „Regular price after Drop 01 · You save …“ gezeigt. |
+| `SIZES`, `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größen S–3XL und die Größentabelle (Körpergröße, Gewicht, Maße von Hoodie und Pants). Der Größenrechner empfiehlt direkt aus `SIZE_CHART`. `PRODUCT_SIZE_GUIDES`: welche Tabellen ein Produkt zeigt (Set: Hoodie + Pants). Gleiche Tabelle steht in `fivr-prelaunch/app.js`, bei Änderungen beide anpassen. |
+| `SHIPPING_COST`, `FREE_SHIPPING_FROM`, `RETURN_DAYS` | Aus `texte.js` (4,99 €, gratis ab 120 €), 14 Tage. |
+| `DELIVERY_TIME`, `CARRIERS`, `DELAY_DAYS`, `SHIP_INFO` | Lieferzeit 20–30 Tage, DHL/Hermes/DPD, Rabattcode bei mehr als 10 Tagen Verspätung. Erscheint auf Produktseite, Warenkorb, Checkout-Hinweis, /shipping, FAQ und in AGB/Versand. |
+| `SUPPORT_EMAIL`, `SUPPORT_PHONE` | Für Support- und Kontaktseite (`#/support`, `#/contact`, `#/shipping`, `#/faq`). |
 | `SOCIAL` | Instagram- und TikTok-Links. |
 | `NEWSLETTER_ENDPOINT` | Formspree-URL für den Newsletter. Leer = Demo. |
 | `WITHDRAWAL_ENDPOINT` | Formspree-URL für die Online-Widerrufsfunktion. Leer = Demo. |

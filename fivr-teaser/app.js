@@ -4,8 +4,10 @@
    EINSTELLUNGEN — hier anpassen
    ========================================================================= */
 
-// Wann Drop 01 startet und die Vorbestell-Seite aufgeht (Europe/Berlin, Dezember = +01:00).
-const DROP_DATE = '2026-12-12T00:00:00+01:00';
+// Wann die Vorbestellung (Pre-Launch) aufgeht: Countdown-Ziel dieser Seite (Europe/Berlin, Dezember = +01:00).
+const DROP_DATE = '2026-12-12T18:00:00+01:00';
+// Offizieller Verkaufsstart Drop 01 (nur als Hinweis unter dem Countdown).
+const SHOP_DATE = '2027-01-05T18:00:00+01:00';
 
 // Adresse der Vorbestell-Seite (Stufe 2). Hierhin führt "Enter", sobald der Countdown abgelaufen ist.
 // Auf GitHub Pages: '../fivr-prelaunch/'. Auf Strato später z. B. 'https://fivr-clothing.de'.
@@ -117,6 +119,10 @@ const berlin = (opts) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Be
 const dateShort = berlin({ day: '2-digit', month: '2-digit', year: 'numeric' });
 $$('[data-date-short]').forEach(el => { el.textContent = dateShort; });
 $$('[data-date-long]').forEach(el => { el.textContent = `${dateShort} — ${berlin({ hour: '2-digit', minute: '2-digit' })}`; });
+$$('[data-shop-date]').forEach(el => {
+  const f = (o) => new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', ...o }).format(new Date(SHOP_DATE));
+  el.textContent = `${f({ day: '2-digit', month: '2-digit', year: 'numeric' })} — ${f({ hour: '2-digit', minute: '2-digit' })}`;
+});
 applyTexte(dateShort);
 
 // Muster oben: bei reduzierter Bewegung stillhalten

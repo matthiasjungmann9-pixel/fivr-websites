@@ -48,8 +48,8 @@ Gib mir zuerst die Einrichtungs-Checkliste aus UEBERGABE.md Abschnitt 0 und geh 
 
 - **FIVR.** – Streetwear, Logo: Five Leaf Clover (5 Herz-Blätter, Original vom Stick auf dem Hoodie, Pfad `LEAF` in den `app.js`).
   Claim „SEDUCTIVE SUCCESS“. Instagram/TikTok: **@fivr.clothing**.
-- **Drop 01:** Heavyweight Tracksuit (380 gsm) in Black, Navy, Burgundy, Grey.
-  Set 89 €, Zip Hoodie 59 €, Wide-Leg Pants 39 €, Beanie 19,99 € (gratis zu jedem Set in der Set-Farbe).
+- **Drop 01:** Heavyweight Tracksuit (420 gsm) in Black, Navy, Burgundy, Grey.
+  Set 89,99 € (Drop-01-Preis, danach 104,99 €), Zip Hoodie 44,99 €, Wide-Leg Pants 34,99 €, Beanie 19,99 € (gratis zu jedem Set in der Set-Farbe).
 - Design: dunkel (#0e0e10), Off-White (#ecebe6), Gold (#c2a46b) nur als Akzent. Schriften Anton, Inter Tight, JetBrains Mono (lokal).
   Website-Texte Englisch, Rechtstexte und Einwilligungs-Häkchen Deutsch.
 
@@ -75,7 +75,7 @@ Der Bearbeitungsmodus braucht zusätzlich pro Gerät einen GitHub-Schlüssel (`g
 
 ## 3. Die drei Stufen
 
-1. **Coming soon** (`fivr-teaser/`, online seit 01.12.2026): Logo-Animation, Countdown bis **12.12.2026 0:00 Uhr Berlin**,
+1. **Coming soon** (`fivr-teaser/`, online seit 01.12.2026): Logo-Animation, Countdown bis **12.12.2026 18:00 Uhr Berlin**,
    E-Mail-Anmeldung direkt darunter, oben links „PRE-LAUNCH 12.12.2026“, wischbare Sneak-Peek-Bilder, Instagram/TikTok.
    Nach dem Absenden: Danke-Animation (Kleeblatt setzt sich zusammen, goldener Ring), „Thank you.“, Hinweis auf Spam-Ordner.
 2. **Vorbestellung** (`fivr-prelaunch/`, ab 12.12.2026): Teil, Farbe, Größe, Name, E-Mail, **ohne Bezahlen**, „Launch Price“ bleibt sichtbar.

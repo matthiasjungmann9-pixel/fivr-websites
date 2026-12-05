@@ -4,9 +4,9 @@
    EINSTELLUNGEN — hier anpassen
    ========================================================================= */
 
-// Ab wann diese Seite offen ist (Drop 01). Vorher werden Besucher zur Teaser-Seite geschickt.
+// Ab wann diese Seite offen ist (Vorbestellung / Pre-Launch, 12.12.2026 18:00 Uhr Berlin). Vorher werden Besucher zur Teaser-Seite geschickt.
 // Vorher reinkommen: auf der Teaser-Seite "Enter with password" (Passwort steht in fivr-teaser/app.js).
-const OPEN_DATE = '2026-12-12T00:00:00+01:00';
+const OPEN_DATE = '2026-12-12T18:00:00+01:00';
 
 // Adresse der Teaser-Seite (Stufe 1, "Coming soon").
 const TEASER_URL = '../fivr-teaser/';
@@ -76,6 +76,13 @@ applyTexte();
   if (!isFinite(n)) return;
   const f = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2 }).format(n);
   document.querySelectorAll('[data-preis-set]').forEach(el => { el.textContent = f; });
+  // Regulärer Preis nach Drop 01 (kein Streichpreis, siehe texte.js). Leer = Zeilen ausblenden.
+  const r = parseFloat((txt('preise.setRegulaer') || '').replace(',', '.'));
+  const eur = (v) => new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 }).format(v);
+  if (isFinite(r) && r > n) {
+    document.querySelectorAll('[data-preis-regulaer]').forEach(el => { el.textContent = eur(r); });
+    document.querySelectorAll('[data-preis-ersparnis]').forEach(el => { el.textContent = eur(Math.round((r - n) * 100) / 100); });
+  } else document.querySelectorAll('[data-regulaer]').forEach(el => el.remove());
 })();
 
 // Preise ein- oder ausblenden
@@ -291,28 +298,37 @@ document.addEventListener('click', (e) => {
 /* ---------- Größentabelle + Größenrechner ---------- */
 const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL']; // muss zu SIZE_CHART passen
 /*
- * Größentabelle (Size Chart des Herstellers, gilt für das Set).
- * Pro Größe: Körpergröße und Gewicht als Bereich [von, bis], dazu die Maße des Hoodies flach gemessen in cm.
- * Ändern: nur hier die Zahlen anpassen, Tabelle und Größenrechner richten sich automatisch danach.
+ * Größentabellen (Size Charts des Herstellers). Pro Größe: Körpergröße und Gewicht als Bereich [von, bis],
+ * dazu die Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
+ * Ändern: nur hier die Zahlen anpassen, Tabellen und Größenrechner richten sich automatisch danach.
+ * Achtung: Im Pants-Chart des Herstellers sind die Gewichte ab XL fehlerhaft (175-180, 180-195, 195-190).
+ * Deshalb gelten für beide Teile die Gewichte aus dem Hoodie-Chart. Beim Hersteller bestätigen lassen.
+ * XS: noch nicht eingetragen (Vorschlag in der Übergabe, wartet auf Bestätigung).
  */
 const SIZE_CHART = [
-  //        Größe   Körper cm    Gewicht kg  Brust Schulter Ärmel Länge
-  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67 },
-  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69 },
-  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71 },
-  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73 },
-  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75 },
-  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77 },
+  //  Größe   Körper cm    Gewicht kg   Hoodie: Brust Schulter Ärmel Länge          Pants: Länge Bund Hüfte Beinöffnung
+  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
+  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
+  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
+  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
+  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
+  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
 ];
-// Spalten der Tabelle. body = Körpermaße (gelten für jedes Teil), sonst Maße des Hoodies.
-const SIZE_COLUMNS = [
-  { key: 'height', label: 'Height', unit: 'cm', body: true },
-  { key: 'weight', label: 'Weight', unit: 'kg', body: true },
-  { key: 'chest', label: 'Chest', unit: 'cm' },
-  { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
-  { key: 'sleeve', label: 'Sleeve', unit: 'cm' },
-  { key: 'length', label: 'Length', unit: 'cm' },
+// Spalten: body = Körpermaße (gelten für jedes Teil). Dann je Kleidungsstück die eigenen Maße.
+const SIZE_BODY = [
+  { key: 'height', label: 'Height', unit: 'cm' },
+  { key: 'weight', label: 'Weight', unit: 'kg' },
 ];
+const SIZE_GARMENTS = {
+  hoodie: { name: 'Zip Hoodie', cols: [
+    { key: 'chest', label: 'Chest', unit: 'cm' }, { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
+    { key: 'sleeve', label: 'Sleeve', unit: 'cm' }, { key: 'length', label: 'Length', unit: 'cm' }] },
+  pants: { name: 'Pants', cols: [
+    { key: 'plength', label: 'Length', unit: 'cm' }, { key: 'waist', label: 'Waist', unit: 'cm' },
+    { key: 'hip', label: 'Hip', unit: 'cm' }, { key: 'opening', label: 'Leg open.', unit: 'cm' }] },
+};
+// Welche Tabellen auf welchem Produkt gezeigt werden. Fehlt der Eintrag = kein Size Guide (Beanie = One size).
+const PRODUCT_SIZE_GUIDES = { set: ['hoodie', 'pants'], hoodie: ['hoodie'], pants: ['pants'] };
 
 /**
  * Größenempfehlung direkt aus SIZE_CHART:
@@ -338,7 +354,7 @@ function recommendSize(h, w, fit) {
 /** Erklärtext zur Empfehlung (Englisch, wie die Website). */
 function recommendText(h, w, fit, r) {
   const big = SIZES[SIZES.length - 1];
-  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the chest and length in the chart.`;
+  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the measurements in the chart.`;
   const d = Math.abs(SIZES.indexOf(r.byHeight) - SIZES.indexOf(r.byWeight));
   const why = d === 0 ? `Your height and weight both match <b>${r.byHeight}</b>.`
     : `Your height matches <b>${r.byHeight}</b>, your weight <b>${r.byWeight}</b>. `
@@ -347,20 +363,32 @@ function recommendText(h, w, fit, r) {
         : 'We go by your build and keep enough length in body and sleeves.');
   return `${why} We recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
 }
-/** Größentabelle als HTML. bodyOnly = nur Körpergröße/Gewicht (z. B. für die Pants). */
-function sizeTableHtml(bodyOnly = false) {
-  const cols = SIZE_COLUMNS.filter(c => !bodyOnly || c.body);
+/** Größentabelle eines Kleidungsstücks als HTML (Körpergröße, Gewicht + Maße). */
+function sizeTableHtml(garment) {
+  const cols = [...SIZE_BODY, ...SIZE_GARMENTS[garment].cols];
   const cell = (r, c) => Array.isArray(r[c.key]) ? `${r[c.key][0]}–${r[c.key][1]}` : r[c.key];
   return `<div class="sg-table-wrap"><table class="sg-table">
       <thead><tr><th scope="col">Size</th>${cols.map(c => `<th scope="col">${c.label}<small>${c.unit}</small></th>`).join('')}</tr></thead>
       <tbody>${SIZE_CHART.map((r, i) => `<tr data-i="${i}"><th scope="row">${r.size}</th>${cols.map(c => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</tbody>
     </table></div>`;
 }
+/** Tabellen für ein Produkt (bei mehreren mit Reitern). */
+function sizeTablesHtml(garments) {
+  if (garments.length === 1) return `<p class="sg-name">${SIZE_GARMENTS[garments[0]].name}</p>${sizeTableHtml(garments[0])}`;
+  return `<div class="sg-tabs" role="tablist" aria-label="Garment">${garments.map((g, i) => `<button type="button" role="tab" aria-selected="${i === 0}" aria-controls="sg-${g}" id="tab-${g}">${SIZE_GARMENTS[g].name}</button>`).join('')}</div>
+    ${garments.map((g, i) => `<div id="sg-${g}" role="tabpanel" aria-labelledby="tab-${g}"${i ? ' hidden' : ''}>${sizeTableHtml(g)}</div>`).join('')}`;
+}
+function mountSizeTabs(root) {
+  const tabs = $$('[role="tab"]', root);
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => { x.setAttribute('aria-selected', String(x === t)); $('#' + x.getAttribute('aria-controls'), root).hidden = x !== t; });
+  }));
+}
 
 function renderSizeGuide(root, onUse) {
   root.innerHTML = `
-    ${sizeTableHtml()}
-    <p class="sg-note">Hoodie measured flat, in cm. Tolerance 1–3 cm. Pants: pick the same size as your hoodie.</p>
+    ${sizeTablesHtml(['hoodie', 'pants'])}
+    <p class="sg-note">Measured flat, in cm. Tolerance 1–3 cm. Hoodie and pants come in the same size.</p>
     <form class="calc" novalidate>
       <h3 class="calc__title">Find your size</h3>
       <div class="calc__row">
@@ -380,6 +408,7 @@ function renderSizeGuide(root, onUse) {
       </div>
     </form>`;
 
+  mountSizeTabs(root);
   // Rechner
   const form = $('.calc', root);
   let current = null;
@@ -435,8 +464,8 @@ if (sgRoot) {
   const names = { black: 'Black', navy: 'Navy', burgundy: 'Burgundy', grey: 'Grey' };
   const pieces = {
     set: ['Set', 'Zip hoodie + pants. Beanie free with every set.'],
-    hoodie: ['Hoodie', 'Boxy, cropped zip hoodie. 380 gsm.'],
-    pants: ['Pants', 'Wide-leg pants. 380 gsm.'],
+    hoodie: ['Hoodie', 'Boxy, cropped zip hoodie. 420 gsm.'],
+    pants: ['Pants', 'Wide-leg pants. 420 gsm.'],
   };
   form.addEventListener('change', (e) => {
     if (e.target.name === 'piece') {

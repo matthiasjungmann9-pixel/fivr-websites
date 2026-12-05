@@ -11,9 +11,11 @@
 
 window.FIVR_TEXTE = {
 
-  // Preise in Euro (Komma oder Punkt), z. B. '89' oder '19,99'. Erscheinen als „Launch Price“.
+  // Preise in Euro (Komma oder Punkt), z. B. '89' oder '19,99'. set erscheint als „Drop 01 price“.
+  // setRegulaer = regulärer Preis NACH Drop 01 (wird nicht durchgestrichen). Leer = kein Hinweis.
   preise: {
     set: '89,99',
+    setRegulaer: '104,99',
   },
 
   oben: {
@@ -44,8 +46,9 @@ window.FIVR_TEXTE = {
   produkt: {
     titel1:   'Heavyweight',
     titel2:   'Tracksuit',
-    gewicht:  '380 gsm',
+    gewicht:  '420 gsm',
     stoff:    'French terry cotton',
+    limitiert: 'Drop 01 is a limited edition. Quantities are limited.',
     farben:   'Black · Navy · Burgundy · Grey',
     beanie:   'Beanie free with every set',
   },

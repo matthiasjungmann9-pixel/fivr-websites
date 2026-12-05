@@ -12,9 +12,11 @@
 window.FIVR_TEXTE = {
 
   // Preise in Euro (Komma oder Punkt), z. B. '89' oder '19,99'.
-  // Die Ersparnis beim Set („Save …“) wird automatisch ausgerechnet: Hoodie + Hose + Beanie − Set.
+  // setRegulaer = regulärer Set-Preis NACH Drop 01. Wird nicht durchgestrichen, sondern als
+  // „Regular price after Drop 01: … · You save …“ gezeigt (Ersparnis = setRegulaer − set). Leer = kein Hinweis.
   preise: {
     set:    '89,99',
+    setRegulaer: '104,99',
     hoodie: '44,99',
     pants:  '34,99',
     beanie: '19,99',
@@ -24,7 +26,7 @@ window.FIVR_TEXTE = {
   versand: {
     kosten:      '4,99',
     gratisAb:    '120',
-    lieferzeit:  '7-14 working days',
+    lieferzeit:  '20–30 days',
   },
 
   // Shop-Seite oben (Intro)
@@ -32,7 +34,7 @@ window.FIVR_TEXTE = {
     zeile:  'Drop 01 · Five Leaf Clover',
     titel1: 'Heavyweight',
     titel2: 'Tracksuit',
-    text:   '380 gsm French terry, four colorways. {preis} per set, beanie in your color included.',
+    text:   '420 gsm French terry cotton, four colorways. Limited edition. {preis} per set, beanie in your color included.',
     knopf:  'Scroll to shop',
   },
 

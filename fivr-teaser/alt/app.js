@@ -5,7 +5,7 @@
    ========================================================================= */
 
 // Wann Drop 01 startet und die Vorbestell-Seite aufgeht (Europe/Berlin, Dezember = +01:00).
-const DROP_DATE = '2026-12-12T00:00:00+01:00';
+const DROP_DATE = '2026-12-12T18:00:00+01:00';
 
 // Adresse der Vorbestell-Seite (Stufe 2). Hierhin führt "Enter", sobald der Countdown abgelaufen ist.
 // Auf GitHub Pages: '../fivr-prelaunch/'. Auf Strato später z. B. 'https://fivr-clothing.de'.
