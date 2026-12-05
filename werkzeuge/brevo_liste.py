@@ -16,7 +16,7 @@ import datetime, json, os, re, sys, urllib.error, urllib.request
 
 LISTEN = {'comingSoon': 3, 'vorbestellung': 4}
 # Liste „Community Vote“ in Brevo (Nummer nach dem Anlegen eintragen). None = noch keine Abstimmungs-Liste.
-ABSTIMMUNG_LISTE = None
+ABSTIMMUNG_LISTE = 5
 API = 'https://api.brevo.com/v3'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 

@@ -64,7 +64,7 @@ const FORM_MODE = 'json';
 // Alles im Bearbeitungsmodus änderbar. Stimmen gehen an das Brevo-Formular „Community Vote“ (Liste „Community Vote“):
 // eine Stimme pro E-Mail-Adresse (erneut abstimmen ersetzt die alte Stimme). Ausgezählt wird in „FIVR. Anmeldungen“.
 // Leer = Abstimmen ist ausgeschaltet (es wird nichts vorgetäuscht, der Knopf zeigt „Voting opens soon“).
-const VOTE_FORM_ENDPOINT = '';
+const VOTE_FORM_ENDPOINT = 'https://ed8cd1ec.sibforms.com/serve/MUIFAAMQ4wqQzS6VUGyaBQjowEkyC2_6RH_6sWUoSD8erN-A2DdOG9wUhPDTEDAWHVdwIYNwoNYF4dmSL6PnZ0YxWGlZZrR5DbWoVs57BEaCEwKXQbyoNKMhRpy8Lz902daj7ZZ70AvJROqDYw6aQwLtZwHVkV1DJYaFZUr0ph-Fw6-F4STyepx-L2j_d8wN4PuG-a3Zq45s0tsynA==';   // Brevo-Formular „Community Vote“ (Liste #5)
 const VOTE_BREVO_FELDER = { email: 'EMAIL', umfrage: 'UMFRAGE', stimme: 'STIMME', marketing: 'MARKETING' };
 // Farbflächen für Optionen ohne Bild und ohne #Farbe (Name klein geschrieben, erstes Wort reicht)
 const VOTE_COLORS = {
