@@ -43,7 +43,8 @@ const SITES = {
       menue: ['Startmenü', 'Hintergrund und die Vorschaubilder, die am Desktop beim Drüberfahren über einen Menüpunkt erscheinen. „Drop 01“ ist nicht mehr im Menü, das Bild dort wird nicht gezeigt.'],
       shopIntro: ['Shop: Intro oben', 'Großes Foto ganz oben auf der Shop-Seite, hinter „Heavyweight Tracksuit“. Darunter kommen die Produkte.'],
       shopKonfigurator: ['Shop: Model je Farbe', 'Wechselt mit der Farbwahl. Am besten 4 Fotos mit gleichem Hintergrund und gleicher Pose.'],
-      abstimmung: ['Abstimmung „Next drop“', 'Optionen zum Abstimmen (Colorways oder neue Teile wie T-Shirt). Text = Name der Option. Ohne Bild erscheint eine Farbfläche, wenn der Name eine bekannte Farbe ist. Neue Optionen starten eine neue Runde.'],
+      abstimmung: ['Community Vote: Optionen', 'Optionen der aktuellen Umfrage (Colorways oder neue Teile, z. B. T-Shirt). Text = „Name | #Farbe | Beschreibung“ (Farbe und Beschreibung optional). Frage, Zeitraum und Gewinner unter „Texte & Preise“ → Community Vote.'],
+      abstimmungArchiv: ['Community Vote: frühere Umfragen', 'Erscheint als „Past community votes“. Text = „Titel | Gewinner | Drop | Info“, Bild = Gewinner.'],
       heroSlider: ['Drop 01: Slider oben', 'Wechselnde Bilder ganz oben auf der Seite „Drop 01“. Text = Beschriftung.'],
       farben: ['Fotos je Farbe', 'Für Shop-Karten, Produktseiten und Warenkorb.'],
       theSet: ['The Set (Startseite)', 'Achtung: Die Detail-Punkte sind genau auf das Foto „black-plain“ ausgerichtet. Bei einem anderen Foto sitzen sie nicht mehr richtig.'],
@@ -59,13 +60,13 @@ const SITES = {
 // Listen mit fester Anzahl (Layout braucht genau so viele Bilder): nur austauschen und umsortieren
 const FESTE_LISTEN = { 'fivr-prelaunch': ['teaser'], 'fivr-shop': ['lookbookVorschau'] };
 
-const OBJEKT_LISTEN = { 'fivr-teaser': ['vorschau'], 'fivr-shop': ['abstimmung', 'heroSlider', 'lookbook'] };
+const OBJEKT_LISTEN = { 'fivr-teaser': ['vorschau'], 'fivr-shop': ['abstimmung', 'abstimmungArchiv', 'heroSlider', 'lookbook'] };
 
 // Texte & Preise: Beschriftungen der Felder (Datei texte.js je Seite)
 const TEXT_GRUPPEN = {
   oben: 'Oben auf der Seite', sneakPeek: 'Sneak peek', socials: 'Instagram & TikTok', preise: 'Preise (in Euro)',
   versand: 'Versand', countdown: 'Countdown', vorbestellung: 'Vorbestellung', produkt: 'Produkt', story: 'Story',
-  footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü', abstimmung: 'Abstimmung „Next drop“',
+  footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü', abstimmung: 'Community Vote', pflege: 'Pflegehinweise (leer = ausgeblendet)',
 };
 const TEXT_LABELS = {
   comingSoon: '„Coming soon“', bald: 'Hinweis, solange die Anmeldung noch nicht aktiv ist', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift', label: 'Ganz oben links (vor dem Datum)', spamHinweis: 'Kleiner Hinweis unter dem Formular (Spam-Ordner)', bestaetigen: 'Nach dem Absenden: Hinweis auf die Begrüßungs-E-Mail',
@@ -75,6 +76,9 @@ const TEXT_LABELS = {
   beanie: 'Beanie', kosten: 'Versandkosten (Euro)', gratisAb: 'Gratis Versand ab (Euro)', lieferzeit: 'Lieferzeit',
   zeile: 'Kleine Zeile über der Überschrift', titel1: 'Überschrift, 1. Zeile', titel2: 'Überschrift, 2. Zeile', hinweis: 'Hinweis',
   hinweisGold: 'Hinweis (gold)', text: 'Text', gewicht: 'Gewicht', stoff: 'Stoff', farben: 'Farben', zeile1: 'Zeile 1', zeile2: 'Zeile 2',
+  aktiv: 'Abstimmung an? (ja / nein)', id: 'Name der Umfrage (neu = neue Runde, z. B. drop03-produkt)', frage: 'Frage', start: 'Start (z. B. 2027-01-10 18:00, leer = sofort)', ende: 'Ende (z. B. 2027-01-31 20:00, leer = offen)',
+  ergebnisse: 'Ergebnisse zeigen: sofort / nach-ende / versteckt', stimmen: 'Echte Stimmen aus der Auswertung, z. B. Olive: 12, Stone: 9', gewinner: 'Gewinner (Name der Option, erst nach dem Ende)', freigegeben: 'Gewinner freigegeben für den Drop? (ja / nein)',
+  drop: 'Für welchen Drop', siegerZeile1: 'Gewinner: 1. Zeile', siegerZeile2: 'Gewinner: 2. Zeile', siegerZeile3: 'Gewinner: 3. Zeile (leer = „Coming in Drop …“)',
   spruch: 'Spruch', shop: 'Unter „Shop“ ({preis} = Set-Preis)', lookbook: 'Unter „Lookbook“', story: 'Unter „Story“',
 };
 const isPreis = (path) => path[0] === 'preise' || (path[0] === 'versand' && path[1] !== 'lieferzeit');

@@ -59,6 +59,17 @@ input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1px soli
 .off{color:var(--red)}
 .empty{padding:22px 0;color:var(--mute)}
 .yes{color:var(--ink)}.no{color:var(--mute)}
+.vote-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
+.vbar{position:relative;height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:80px}
+.vbar span{position:absolute;inset:0 auto 0 0;background:#55545a;border-radius:4px}
+tr.win .vbar span{background:var(--gold)}
+tr.win td:first-child{color:var(--gold)}
+.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:500 15px "Inter Tight",sans-serif;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+code.copy{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font:13px/1.5 "JetBrains Mono",monospace;overflow-wrap:anywhere;user-select:all}
+.vchart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;height:120px;padding-top:18px;border-bottom:1px solid var(--line)}
+.vchart div{position:relative;background:#55545a;border-radius:3px 3px 0 0;min-height:1px}
+.vchart div em{position:absolute;left:0;right:0;top:-16px;text-align:center;font:500 11px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--mute)}
 @media(max-width:600px){
  table{font-size:13px}th,td{padding:6px 4px}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
@@ -92,6 +103,30 @@ input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1px soli
     <h2>Vorbestellungen nach Farbe und Größe</h2>
     <p class="sub">Hilft bei der Planung der Stückzahlen</p>
     <div class="scroll"><table class="mx" id="mx"></table></div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="voteBand" hidden><div class="wrap">
+  <div class="vote-head">
+    <div><h2>Community Vote</h2><p class="sub" id="vSub" style="margin:0"></p></div>
+    <button class="btn" id="vCsv" type="button">Ergebnisse als CSV</button>
+  </div>
+  <div class="kpis" id="vKpis" style="margin-top:0;margin-bottom:22px"></div>
+  <div class="grid2">
+    <div>
+      <h2>Stimmen je Option</h2>
+      <p class="sub">Nur Stimmen bis zum Ende der Abstimmung. Eine Stimme pro E-Mail (die letzte zählt).</p>
+      <div class="scroll"><table id="vTable"></table></div>
+      <p class="sub" style="margin:18px 0 0">Für die Website (Bearbeitungsmodus → Texte &amp; Preise → Community Vote → „Echte Stimmen“):</p>
+      <code class="copy" id="vCopy"></code>
+    </div>
+    <div>
+      <h2>Stimmen pro Tag</h2>
+      <p class="sub" id="vChartSub">Letzte 14 Tage</p>
+      <div class="vchart" id="vChart"></div>
+      <div class="days" id="vDays" style="grid-template-columns:repeat(14,minmax(0,1fr))"></div>
+      <div id="vPast"></div>
+    </div>
   </div>
 </div></section>
 
@@ -153,7 +188,64 @@ function render() {
   $('mx').innerHTML = `<thead><tr><th>Farbe</th>${groessen.map(g => `<th class="n">${g}</th>`).join('')}<th class="n">Summe</th></tr></thead><tbody>` +
     farben.map(f => `<tr><td>${f}</td>${groessen.map(g => { const v = n(f, g); return `<td class="n" style="--o:${v ? .15 + .55 * v / mmax : 0}"><span>${v || '·'}</span></td>`; }).join('')}<td class="n">${vb.filter(x => x.farbe === f).length}</td></tr>`).join('') + '</tbody>';
   liste();
+  abstimmung();
 }
+
+/* ---------- Community Vote: nur Zahlen, keine E-Mail-Adressen ---------- */
+function berlin(str) {
+  const m = String(str || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if (!m) return null;
+  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t));
+  const g = k => +p.find(x => x.type === k).value;
+  return new Date(t - (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - t));
+}
+let CSV = '';
+function abstimmung() {
+  const A = D.abstimmung;
+  if (!A || !A.umfrage) return;
+  $('voteBand').hidden = false;
+  const U = A.umfrage, start = berlin(U.start), ende = berlin(U.ende);
+  const alle = A.stimmen || [];
+  const diese = alle.filter(v => v.umfrage === U.id);
+  const gueltig = diese.filter(v => (!ende || new Date(v.datum) < ende) && (!start || new Date(v.datum) >= start));
+  const optionen = [...new Set([...(U.optionen || []), ...gueltig.map(v => v.stimme)])];
+  const zaehl = Object.fromEntries(optionen.map(o => [o, gueltig.filter(v => v.stimme === o).length]));
+  const sum = gueltig.length, max = Math.max(1, ...Object.values(zaehl));
+  const sortiert = optionen.slice().sort((a, b) => zaehl[b] - zaehl[a]);
+  const top = sum ? sortiert[0] : '';
+  const zuEnde = ende && new Date(D.stand) >= ende;
+  $('vSub').textContent = `${U.frage || U.id} · Umfrage „${U.id}“ · ${start ? 'ab ' + fmt(start) : 'ohne Start'} · ${ende ? (zuEnde ? 'beendet ' : 'endet ') + fmt(ende) : 'ohne Ende'}`;
+  $('vKpis').innerHTML = [
+    [sum, 'gültige Stimmen'],
+    [top ? esc(top) : '–', zuEnde ? 'Gewinner' : 'liegt vorne', 'gold'],
+    [diese.length - gueltig.length, 'außerhalb des Zeitraums'],
+    [gueltig.filter(v => v.marketing).length, 'wollen auch Drop-Mails'],
+  ].map(([n, t, c]) => `<div class="kpi ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('');
+  $('vTable').innerHTML = `<thead><tr><th>Option</th><th class="n">Stimmen</th><th class="n">Anteil</th><th style="width:40%"></th></tr></thead><tbody>` +
+    sortiert.map(o => `<tr class="${o === top && sum ? 'win' : ''}"><td>${esc(o)}</td><td class="n">${zaehl[o]}</td><td class="n">${sum ? Math.round(zaehl[o] / sum * 100) : 0} %</td><td><div class="vbar"><span style="width:${zaehl[o] / max * 100}%"></span></div></td></tr>`).join('') + '</tbody>';
+  $('vCopy').textContent = optionen.map(o => `${o}: ${zaehl[o]}`).join(', ');
+  // pro Tag
+  const stand = new Date(D.stand), tage = [];
+  for (let i = 13; i >= 0; i--) tage.push(dayKey(stand - i * 864e5));
+  const proTag = tage.map(t => diese.filter(v => dayKey(v.datum) === t).length), m2 = Math.max(1, ...proTag);
+  $('vChart').innerHTML = proTag.map(n => `<div style="height:${n / m2 * 100}%">${n ? `<em>${n}</em>` : ''}</div>`).join('');
+  $('vDays').innerHTML = tage.map(t => `<span>${t.slice(8)}.</span>`).join('');
+  // frühere Umfragen
+  const frueher = [...new Set(alle.map(v => v.umfrage))].filter(u => u && u !== U.id);
+  $('vPast').innerHTML = frueher.length ? `<h2 style="margin-top:26px">Frühere Umfragen</h2><p class="sub">Stimmen, die noch in Brevo stehen (wer später neu abstimmt, zählt dort nicht mehr mit).</p>` +
+    frueher.map(u => { const vs = alle.filter(v => v.umfrage === u); const c = {}; vs.forEach(v => { c[v.stimme] = (c[v.stimme] || 0) + 1; });
+      return `<p style="margin:8px 0"><b>${esc(u)}</b> · ${vs.length} Stimmen · ${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(k)} ${n}`).join(', ')}</p>`; }).join('') : '';
+  // CSV (ohne persönliche Daten)
+  const q = v => `"${String(v).replace(/"/g, '""')}"`;
+  CSV = ['Umfrage;Option;Stimmen;Prozent;Start;Ende', ...sortiert.map(o => [U.id, o, zaehl[o], sum ? Math.round(zaehl[o] / sum * 1000) / 10 : 0, U.start || '', U.ende || ''].map(q).join(';'))].join('\n');
+}
+$('vCsv').addEventListener('click', () => {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + CSV], { type: 'text/csv;charset=utf-8' }));
+  a.download = `fivr-community-vote-${(D.abstimmung.umfrage.id || 'umfrage')}.csv`;
+  document.body.appendChild(a); a.click(); a.remove();
+});
 
 function liste() {
   const q = $('q').value.trim().toLowerCase();

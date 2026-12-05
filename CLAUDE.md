@@ -11,7 +11,12 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
 - **Produkt Drop 01:** Heavyweight Tracksuit (420 gsm French terry cotton) in Black, Navy, Burgundy, Grey. Limitierte Edition (keine erfundenen Stückzahlen).
   Set 89,99 € (Drop-01-Preis, danach regulär 104,99 €, **nicht durchgestrichen**, weil nie verlangt), Zip Hoodie 44,99 €, Wide-Leg Pants 34,99 €,
   Beanie 19,99 € (gratis zu jedem Set, in der Farbe des Sets). Preise stehen in den `texte.js`. Größen XS–3XL (XS abgeleitet). Size Chart zeigt nur Kleidungsmaße. Größenrechner schätzt aus Körpergröße + Gewicht Brust/Taille/Hüfte
-  (`estimateBody`, `FIT` in den app.js, abgestimmt: 175 cm / 60 kg = S). Abstimmung „Next drop“ im Shop: Optionen in `bilder.js` → `abstimmung`.
+  (`estimateBody`, `FIT` in den app.js, abgestimmt: 175 cm / 60 kg = S). **FIVR Community Vote** unter dem Produktraster der Shop-Seite: Umfrage in `fivr-shop/texte.js` → `abstimmung` (id, Start/Ende Berlin,
+  ergebnisse, stimmen, gewinner, freigegeben), Optionen in `bilder.js` → `abstimmung` („Name | #Farbe | Beschreibung“), Archiv → `abstimmungArchiv`.
+  Stimmen per Brevo-Formular (`VOTE_FORM_ENDPOINT`, Felder EMAIL/UMFRAGE/STIMME/MARKETING, eine Stimme pro E-Mail), Auswertung ohne E-Mails in
+  „FIVR. Anmeldungen“ (`ABSTIMMUNG_LISTE` in `werkzeuge/brevo_liste.py`). Gewinner und öffentliche Zahlen trägt der Betreiber ein (kein Server).
+  Shop: Quick Add (+ auf der Karte), Galerie mit Vorschaubildern und Vollbild, Pflegehinweise nur wenn in `texte.js` → `pflege` eingetragen,
+  Zahlarten im Footer erst mit echtem Shopify-Checkout.
   Versand: 20–30 Tage, DHL/Hermes/DPD, Rabattcode bei mehr als 10 Tagen Verspätung. Preise mit „Endpreis zzgl. Versand. Gemäß § 19 UStG …“.
 - **Domain:** fivr-clothing.com (Domain + E-Mail bei STRATO, Paket „SmartWebsite Basic“ = Baukasten, **kein SFTP**).
   Die Website selbst liegt auf **GitHub Pages** (Domain zeigt per DNS auf GitHub). E-Mail support@fivr-clothing.com.

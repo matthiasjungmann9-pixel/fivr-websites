@@ -186,3 +186,17 @@ Echte Kontaktdaten kommen nie ins Repository.
 Wer sich darüber anmeldet, steht in der Anmeldeliste mit Quelle „QR-Code“. Neuer QR für eine andere Quelle (z. B. Flyer):
 `python3 werkzeuge/qr/qr_bauen.py "https://fivr-clothing.com/?von=flyer" werkzeuge/qr/flyer.svg` (braucht `pip install segno`).
 Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-Banner nötig).
+
+
+## FIVR Community Vote (Shop-Seite, unter den Produkten)
+
+**Neue Umfrage anlegen** (alles im Bearbeitungsmodus):
+1. **Shop → „Community Vote: Optionen“**: Optionen anlegen. Bild optional (z. B. Mockup), Text = `Name | #Farbe | Beschreibung`, z. B. `Forest Green | #1d3a2b | Tonal clover`.
+2. **Texte & Preise → Community Vote**: neue `id` (z. B. `drop03-produkt`), Frage, Text, Start und Ende (`2027-01-31 20:00`, Uhrzeit Berlin), Ergebnisse `sofort` / `nach-ende` / `versteckt`. `stimmen` und `gewinner` leeren.
+3. Veröffentlichen. Vor dem Start steht „Voting opens …“, danach kann man abstimmen, nach dem Ende ist Abstimmen gesperrt.
+
+**Auswerten:** In „FIVR. Anmeldungen“ steht der Bereich *Community Vote* (Stimmen je Option, Anteil, pro Tag, frühere Umfragen, CSV-Export). E-Mail-Adressen werden dort nicht gezeigt. Stimmen nach dem Ende zählen nicht.
+
+**Gewinner zeigen:** Nach dem Ende in *Texte & Preise → Community Vote* eintragen: `gewinner` (Name der Option), `stimmen` (Zeile aus der Auswertung kopieren, nur wenn Ergebnisse öffentlich sein sollen), `freigegeben` = `ja` erst, wenn der Gewinner wirklich kommt (dann „Coming in Drop 02“, sonst „Community winner. Under consideration.“). Danach die Umfrage unter „Community Vote: frühere Umfragen“ ins Archiv legen.
+
+**Einmalig in Brevo einrichten:** Kontakt-Attribute `UMFRAGE` und `STIMME` (Text) anlegen, Liste „Community Vote“ anlegen, Formular „Community Vote“ mit den Feldern E-Mail, UMFRAGE, STIMME, MARKETING (Liste „Community Vote“, ohne Bestätigungs-Mail). Formular-Adresse (`…sibforms.com/serve/…`) in `VOTE_FORM_ENDPOINT` (fivr-shop/app.js), Listen-Nummer in `ABSTIMMUNG_LISTE` (werkzeuge/brevo_liste.py).

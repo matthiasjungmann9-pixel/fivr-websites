@@ -58,20 +58,19 @@ const WITHDRAWAL_ENDPOINT = '';
 // 'json' (Formspree) oder 'form' (klassischer Formular-POST)
 const FORM_MODE = 'json';
 
-// Abstimmung „Next drop“ (Shop-Seite zwischen Set und Einzelteilen, außerdem auf „Drop 01“).
-// Die Optionen (Colorways oder neue Teile, z. B. T-Shirt) stehen in bilder.js unter `abstimmung` (Bild + Name),
-// im Bearbeitungsmodus unter „Abstimmung“. Überschrift/Text in texte.js unter `abstimmung`.
-// VOTE_ENDPOINT: Adresse, an die jede Stimme geschickt wird (z. B. Formspree). Leer = Stimme bleibt nur auf dem Gerät!
-const VOTE_ENDPOINT = '';
-// Echte Stimmen, ausgezählt (z. B. aus Formspree oder einer Insta-Umfrage), Schlüssel = Name klein, z. B. { chocolate: 12 }.
-// Prozentbalken erscheinen erst ab VOTE_MIN_RESULTS echten Stimmen. Keine Fake-Zahlen.
-const VOTE_COUNTS = {};
-const VOTE_MIN_RESULTS = 25;
-// Farbflächen für Optionen ohne Bild (Name klein geschrieben)
+// FIVR COMMUNITY VOTE (Shop-Seite, direkt unter den Produkten)
+// Die Umfrage selbst (Frage, Zeitraum, Ergebnisse, Gewinner) steht in texte.js unter `abstimmung`,
+// die Optionen (Bild + „Name | #Farbe | Beschreibung“) in bilder.js unter `abstimmung`, frühere Umfragen unter `abstimmungArchiv`.
+// Alles im Bearbeitungsmodus änderbar. Stimmen gehen an das Brevo-Formular „Community Vote“ (Liste „Community Vote“):
+// eine Stimme pro E-Mail-Adresse (erneut abstimmen ersetzt die alte Stimme). Ausgezählt wird in „FIVR. Anmeldungen“.
+// Leer = Abstimmen ist ausgeschaltet (es wird nichts vorgetäuscht, der Knopf zeigt „Voting opens soon“).
+const VOTE_FORM_ENDPOINT = '';
+const VOTE_BREVO_FELDER = { email: 'EMAIL', umfrage: 'UMFRAGE', stimme: 'STIMME', marketing: 'MARKETING' };
+// Farbflächen für Optionen ohne Bild und ohne #Farbe (Name klein geschrieben, erstes Wort reicht)
 const VOTE_COLORS = {
-  chocolate: ['#3f2a20', '#ecebe6'], olive: ['#4a4d2c', '#ecebe6'], stone: ['#b6ac9a', '#17171a'], forest: ['#1d3a2b', '#ecebe6'],
-  sand: ['#cbbb9c', '#17171a'], cream: ['#e8e0cf', '#17171a'], white: ['#e9e8e3', '#17171a'], charcoal: ['#2b2b2e', '#ecebe6'],
-  brown: ['#4a3426', '#ecebe6'], green: ['#2a3b2c', '#ecebe6'], blue: ['#22304f', '#ecebe6'], red: ['#5e1b22', '#ecebe6'],
+  chocolate: '#3f2a20', olive: '#4a4d2c', stone: '#b6ac9a', forest: '#1d3a2b', sand: '#cbbb9c', cream: '#e8e0cf',
+  white: '#e9e8e3', charcoal: '#2b2b2e', brown: '#4a3426', green: '#2a3b2c', blue: '#22304f', baby: '#a9c3dc',
+  red: '#5e1b22', burgundy: '#6b1d2a', navy: '#1d2740', grey: '#8d8d90', gray: '#8d8d90', black: '#111111',
 };
 
 // Checkout
@@ -442,7 +441,7 @@ function cartHTML() {
   }).join('');
   return `<div class="cart">
     <div class="cart__ship${t.toFree === 0 ? ' is-free' : ''}">
-      <p>${t.toFree === 0 ? '<b>Free shipping</b> unlocked.' : `<b>${money(t.toFree, { forceDecimals: true })}</b> until free shipping`}</p>
+      <p>${t.toFree === 0 ? '<b>Free shipping</b> unlocked.' : `You're only <b>${money(t.toFree, { forceDecimals: true })}</b> away from free shipping`}</p>
       <div class="bar" role="progressbar" aria-label="Progress to free shipping" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(pct)}"><span style="--w:${pct}%"></span></div>
     </div>
     <ul class="cart__lines">${lines}</ul>
@@ -469,6 +468,54 @@ function renderCart() {
   const page = $('[data-cartpage-root]');
   if (page) page.innerHTML = cartHTML();
 }
+
+/* ---------- Quick Add (aus der Übersicht in den Warenkorb) ---------- */
+let qaId = null, qaSize = null;
+function openQuickAdd(id) {
+  const p = byId(id), T = TYPES[p.type], col = COLORS[p.color];
+  if (T.sizes.length === 1) { addToCart(id, T.sizes[0]); toast(`Added: ${p.name} · ${col.name}`); return; }
+  qaId = id; qaSize = null;
+  const im = productImages(p);
+  $('[data-qa-root]').innerHTML = `
+    <div class="qa__prod">
+      <div class="qa__img">${im.plain ? withMatte(pic(im.plain, { sizes: '96px', alt: '' })) : ''}</div>
+      <div><p class="qa__name">${esc(p.name)}</p><p class="qa__meta">${col.name} · <b>${money(p.price)}</b></p></div>
+    </div>
+    <div>
+      <p class="opt__lbl"><span>Size</span><button type="button" class="link" data-qa-sg>Size guide</button></p>
+      ${sizeChips('qa-size', T.sizes)}
+      <p class="size-err" aria-live="polite" style="margin-top:8px"></p>
+    </div>
+    <button class="btn btn--gold btn--block" type="button" data-qa-add>Add to cart · ${money(p.price)}</button>
+    ${p.type === 'set' ? `<p class="qa__note"><svg aria-hidden="true"><use href="#clover"/></svg>Beanie in ${col.name} included for free.</p>` : ''}
+    <a class="link qa__more" href="#/product/${p.id}">All details <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>`;
+  matte($('[data-qa-root]'));
+  $('#qa-title').textContent = 'Quick add';
+  openModal('quick-add');
+}
+document.addEventListener('click', (e) => {
+  const q = e.target.closest('[data-quick]');
+  if (q) { e.preventDefault(); openQuickAdd(q.dataset.quick); return; }
+  const root = e.target.closest('[data-qa-root]');
+  if (!root) return;
+  if (e.target.closest('[data-qa-sg]')) {
+    const p = byId(qaId);
+    openSizeGuide((s) => { openQuickAdd(qaId); const r = $(`input[name="qa-size"][value="${s}"]`); if (r) { r.checked = true; qaSize = s; } }, p.type, p.name);
+    return;
+  }
+  if (e.target.closest('.qa__more')) { $('#quick-add').close(); return; }
+  if (e.target.closest('[data-qa-add]')) {
+    const chips = $('.chips', root);
+    if (!qaSize) { $('.size-err', root).textContent = 'Select a size.'; chips.classList.remove('is-shake'); void chips.offsetWidth; chips.classList.add('is-shake'); return; }
+    const p = byId(qaId);
+    addToCart(qaId, qaSize);
+    $('#quick-add').close();
+    toast(`Added: ${p.name} · ${COLORS[p.color].name} · ${qaSize}`);
+  }
+});
+document.addEventListener('change', (e) => {
+  if (e.target.name === 'qa-size') { qaSize = e.target.value; const err = $('[data-qa-root] .size-err'); if (err) err.textContent = ''; }
+});
 
 // Ereignisse im Warenkorb (Drawer + Warenkorb-Seite)
 document.addEventListener('click', (e) => {
@@ -660,19 +707,22 @@ function productCard(p) {
   const media = im.plain
     ? withMatte(pic(im.plain, { sizes: '(min-width: 960px) 25vw, (min-width: 640px) 33vw, 50vw', alt: `${p.name} in ${col.name}` }))
     : beanieArt(p.color);
-  return `<a class="card reveal" href="#/product/${p.id}">
-    <div class="card__media${dark ? ' is-dark' : ''}">
-      ${p.type === 'set' ? '<span class="card__badge"><svg aria-hidden="true"><use href="#clover"/></svg>Free Beanie</span>' : ''}
-      ${media}
-    </div>
-    <div class="card__info">
-      <span class="card__name">${esc(p.name)}</span>
-      <span class="card__price">${money(p.price)}</span>
-      <span class="card__color">${col.name}</span>
-      <span class="card__dots" aria-hidden="true"><i style="--sw:${col.hex}"></i></span>
-      ${dropNote(p, true)}
-    </div>
-  </a>`;
+  return `<div class="card reveal">
+    <a class="card__link" href="#/product/${p.id}">
+      <div class="card__media${dark ? ' is-dark' : ''}">
+        ${p.type === 'set' ? '<span class="card__badge"><svg aria-hidden="true"><use href="#clover"/></svg>Free Beanie</span>' : ''}
+        ${media}
+      </div>
+      <div class="card__info">
+        <span class="card__name">${esc(p.name)}</span>
+        <span class="card__price">${money(p.price)}</span>
+        <span class="card__color">${col.name}</span>
+        <span class="card__dots" aria-hidden="true"><i style="--sw:${col.hex}"></i></span>
+        ${dropNote(p, true)}
+      </div>
+    </a>
+    <button type="button" class="card__qa" data-quick="${p.id}" aria-label="Quick add: ${esc(p.name)} in ${col.name}"><svg aria-hidden="true"><use href="#i-plus"/></svg></button>
+  </div>`;
 }
 
 /* ---------- HOME ---------- */
@@ -684,38 +734,197 @@ const HOTSPOTS = [
   { x: 15.5, y: 40.5, t: 'Leg clover', d: 'Clover on the right leg, "FIVR." on the left thigh.' },
   { x: 39.5, y: 50.5, t: 'Knee panels', d: 'Paneled knees on a baggy wide leg. 420 gsm French terry.' },
 ];
+/* ---------- FIVR COMMUNITY VOTE ---------- */
+// Datum aus texte.js lesen: '2027-01-31 20:00' (Uhrzeit Berlin). Leer = kein Datum.
+function berlinDate(str) {
+  const m = String(str || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?$/);
+  if (!m) return null;
+  const [, y, mo, d, h = '0', mi = '0'] = m;
+  // Berlin = UTC+1 (Winter) bzw. UTC+2 (Sommer): passenden Versatz für genau diesen Tag ermitteln
+  const guess = Date.UTC(+y, +mo - 1, +d, +h, +mi);
+  const off = (ts) => { const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(ts)); const g = (t) => +p.find(x => x.type === t).value; return Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - ts; };
+  return new Date(guess - off(guess));
+}
+const fmtBerlin = (d) => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit' }).format(d);
+
+const VA = T_.abstimmung || {};
 const voteKey = (name) => String(name).toLowerCase().trim().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '');
+/** „Forest Green | #1d3a2b | Heavy fleece, tonal clover“ -> { name, color, desc } */
+function parseOption(text) {
+  const parts = String(text || '').split('|').map(s => s.trim()).filter(Boolean);
+  const name = parts.shift() || '';
+  const color = parts.find(p => /^#[0-9a-f]{3,8}$/i.test(p)) || VOTE_COLORS[voteKey(name)] || VOTE_COLORS[voteKey(name).split('-')[0]] || VOTE_COLORS[voteKey(name).split('-').pop()] || '';
+  const desc = parts.filter(p => !/^#[0-9a-f]{3,8}$/i.test(p)).join(' · ');
+  return { name, color, desc };
+}
 const VOTE_OPTIONS = (Array.isArray(B.abstimmung) ? B.abstimmung : [])
   .map(x => (typeof x === 'string' ? { bild: '', text: x } : x))
+  .map(x => ({ ...parseOption(x && x.text), bild: ((x && x.bild) || '').trim() }))
+  .filter(o => o.name)
+  .map(o => ({ ...o, key: voteKey(o.name) }));
+const VOTE_ARCHIVE = (Array.isArray(B.abstimmungArchiv) ? B.abstimmungArchiv : [])
   .filter(x => x && (x.text || '').trim())
-  .map(x => ({ key: voteKey(x.text), name: x.text.trim(), bild: (x.bild || '').trim() }));
-// Neue Optionen = neue Runde: eine alte Stimme zählt dann nicht mehr
-const VOTE_STORE = 'fivr_vote_' + VOTE_OPTIONS.map(o => o.key).join('.');
+  .map(x => { const [titel = '', sieger = '', drop = '', info = ''] = x.text.split('|').map(s => s.trim()); return { bild: (x.bild || '').trim(), titel, sieger, drop, info }; });
 
-/** Abschnitt „Vote for the next drop“. */
+const POLL = {
+  id: (VA.id || 'vote').trim(),
+  on: !/^(nein|no|aus|0|false)$/i.test(String(VA.aktiv || 'ja').trim()),
+  start: berlinDate(VA.start), end: berlinDate(VA.ende),
+  results: String(VA.ergebnisse || 'nach-ende').trim().toLowerCase(),        // sofort | nach-ende | versteckt
+  winner: String(VA.gewinner || '').trim(),
+  approved: /^(ja|yes|freigegeben|approved)$/i.test(String(VA.freigegeben || '').trim()),
+  counts: Object.fromEntries(String(VA.stimmen || '').split(/[,;\n]/).map(s => s.split(':')).filter(p => p.length === 2 && p[0].trim())
+    .map(([k, v]) => [voteKey(k), Math.max(0, parseInt(v, 10) || 0)])),
+};
+const VOTE_STORE = `fivr_vote_${POLL.id}`;
+function pollState(now = Date.now()) {
+  if (!POLL.on || !VOTE_OPTIONS.length) return 'off';
+  if (POLL.start && now < POLL.start.getTime()) return 'soon';
+  if (POLL.end && now >= POLL.end.getTime()) return 'closed';
+  return 'open';
+}
+const totalVotes = () => VOTE_OPTIONS.reduce((s, o) => s + (POLL.counts[o.key] || 0), 0);
+const showResults = (state) => totalVotes() > 0 && (POLL.results === 'sofort' || (POLL.results === 'nach-ende' && state === 'closed'));
+
+function voteCardHTML(o, i, state, res) {
+  const pct = res ? Math.round(((POLL.counts[o.key] || 0) / totalVotes()) * 100) : 0;
+  const swatch = o.bild ? pic(o.bild, { sizes: '(min-width: 960px) 25vw, 50vw', alt: o.name, cls: 'vopt__img' }) : `<span class="vopt__swatch" style="--c:${o.color || '#1d1d21'}"></span>`;
+  const won = state === 'closed' && POLL.winner && voteKey(POLL.winner) === o.key;
+  return `<label class="vopt${o.bild ? ' has-img' : ''}${won ? ' is-win' : ''}">
+    <input type="radio" name="vote" value="${esc(o.key)}"${state === 'open' ? '' : ' disabled'}>
+    <span class="vopt__media">${swatch}<span class="vopt__n">0${i + 1}</span><span class="vopt__check" aria-hidden="true"></span></span>
+    <span class="vopt__body">
+      <span class="vopt__name">${esc(o.name)}</span>
+      ${o.desc ? `<span class="vopt__desc">${esc(o.desc)}</span>` : ''}
+      ${res ? `<span class="vopt__res"><span class="vopt__bar"><span style="--w:${pct}%"></span></span><b>${pct}%</b></span>` : ''}
+    </span>
+  </label>`;
+}
+
+function winnerHTML() {
+  const o = VOTE_OPTIONS.find(x => x.key === voteKey(POLL.winner)) || { name: POLL.winner, bild: '', color: '' };
+  const drop = (VA.drop || '').trim();
+  const l1 = (VA.siegerZeile1 || 'The community has spoken.').trim();
+  const l3 = POLL.approved ? ((VA.siegerZeile3 || '').trim() || `Coming${drop ? ` in ${drop}` : ' in the next drop'}.`) : 'Community winner. Under consideration.';
+  return `<div class="vwin" data-vwin>
+    <div class="vwin__media">${o.bild ? pic(o.bild, { sizes: '(min-width: 960px) 45vw, 100vw', alt: o.name }) : `<span class="vopt__swatch" style="--c:${o.color || '#1d1d21'}"></span>`}</div>
+    <div class="vwin__text">
+      <p class="label">${esc(l1)}</p>
+      <p class="vwin__kicker">${esc((VA.siegerZeile2 || 'The winner is').trim())}</p>
+      <h3 class="vwin__name">${esc(o.name)}.</h3>
+      <p class="vwin__status${POLL.approved ? ' is-approved' : ''}">${esc(l3)}</p>
+    </div>
+  </div>`;
+}
+
+function archiveHTML() {
+  if (!VOTE_ARCHIVE.length) return '';
+  return `<div class="varch">
+    <p class="label">Past community votes</p>
+    <div class="varch__list">${VOTE_ARCHIVE.map(a => `<div class="varch__item">
+      ${a.bild ? `<div class="varch__img">${pic(a.bild, { sizes: '120px', alt: a.sieger })}</div>` : ''}
+      <div><p class="varch__t">${esc(a.titel)}</p><p class="varch__w">Winner: <b>${esc(a.sieger)}</b>${a.drop ? ` · ${esc(a.drop)}` : ''}</p>${a.info ? `<p class="varch__i">${esc(a.info)}</p>` : ''}</div>
+    </div>`).join('')}</div>
+  </div>`;
+}
+
+/** Abschnitt „FIVR Community Vote“. */
 function voteSection() {
-  if (!VOTE_OPTIONS.length) return '';
-  const card = (o) => {
-    const [bg, fg] = VOTE_COLORS[o.key] || ['#1d1d21', '#ecebe6'];
-    return `<button type="button" class="vcard${o.bild ? ' has-img' : ''} reveal" style="--vc:${bg};--vt:${o.bild ? '#ecebe6' : fg}" data-vote-opt="${esc(o.key)}" aria-pressed="false">
-      ${o.bild ? pic(o.bild, { sizes: '(min-width: 960px) 25vw, 50vw', alt: '', cls: 'vcard__img' }) : ''}
-      <span class="vcard__top"><span class="vcard__cta">Vote</span><span class="vcard__mine">Your vote</span></span>
-      <span><span class="vcard__pct" data-pct></span><span class="vcard__name">${esc(o.name)}</span><span class="vcard__bar"><span data-bar></span></span></span>
-    </button>`;
-  };
+  const state = pollState();
+  if (state === 'off' && !VOTE_ARCHIVE.length) return '';
+  const res = showResults(state);
+  const deadline = state === 'soon' ? `Voting opens ${fmtBerlin(POLL.start)} (Berlin time)`
+    : state === 'open' ? (POLL.end ? `Voting closes ${fmtBerlin(POLL.end)} (Berlin time)` : 'Voting is open')
+    : state === 'closed' ? `Voting closed ${fmtBerlin(POLL.end)}` : '';
+  let body = '';
+  if (state === 'closed' && POLL.winner) body = winnerHTML() + (res ? `<div class="vote__grid is-results">${VOTE_OPTIONS.map((o, i) => voteCardHTML(o, i, state, true)).join('')}</div>` : '');
+  else if (state !== 'off') body = `
+    <form class="vote__form" data-vote-form novalidate>
+      <fieldset class="vote__grid${VOTE_OPTIONS.length === 3 ? ' is-3' : ''}"><legend class="sr">${esc(VA.frage || 'Your vote')}</legend>
+        ${VOTE_OPTIONS.map((o, i) => voteCardHTML(o, i, state, res)).join('')}
+      </fieldset>
+      ${state === 'open' ? `<div class="vote__submit" data-vote-submit>
+        <div class="vote__row">
+          <label class="sr" for="vote-email">Email</label>
+          <input class="input" id="vote-email" name="email" type="email" inputmode="email" autocomplete="email" placeholder="Your email">
+          <button class="btn btn--gold" type="submit">Cast my vote</button>
+        </div>
+        <label class="check"><input type="checkbox" name="consent"><span class="check__box" aria-hidden="true"></span>
+          <span class="check__txt" lang="de">Ich stimme ab. Meine E-Mail-Adresse wird nur dafür gespeichert, damit jede Person einmal abstimmt (Brevo), und nach dem Ende der Abstimmung nicht weiter genutzt. <a href="#/legal/datenschutz">Datenschutz</a></span></label>
+        <label class="check"><input type="checkbox" name="marketing"><span class="check__box" aria-hidden="true"></span>
+          <span class="check__txt" lang="de">Optional: Schickt mir auch E-Mails zu neuen Drops und Angeboten von FIVR. Widerruf jederzeit.</span></label>
+        <p class="form-msg" data-msg aria-live="polite"></p>
+      </div>` : ''}
+    </form>`;
+  else body = '';
   return `<section class="vote" aria-labelledby="vote-title" data-vote>
     <div class="wrap">
-      <div class="vote__head">
+      ${state !== 'off' ? `<div class="vote__head">
         <div>
-          <p class="label reveal">${esc(tx('abstimmung.zeile', 'Vote for the next drop'))}</p>
-          <h2 id="vote-title" class="display-m lines" style="margin-top:16px">${lines([esc(tx('abstimmung.titel1', 'Next')), esc(tx('abstimmung.titel2', 'drop'))])}</h2>
+          <p class="label reveal">${esc(VA.zeile || 'FIVR Community Vote')}</p>
+          <h2 id="vote-title" class="display-m lines" style="margin-top:16px">${lines([esc(VA.titel1 || 'Your voice.'), esc(VA.titel2 || 'Your next drop.')])}</h2>
         </div>
-        <p class="lede reveal">${esc(tx('abstimmung.text', 'Colorways or new pieces: you decide what comes next. One vote per device, you can change it any time.'))}</p>
+        <div class="vote__intro reveal">
+          ${VA.frage ? `<p class="vote__q">${esc(VA.frage)}</p>` : ''}
+          ${VA.text ? `<p class="lede">${esc(VA.text)}</p>` : ''}
+          ${deadline ? `<p class="vote__deadline"><span class="dot"></span>${esc(deadline)}</p>` : ''}
+        </div>
       </div>
-      <div class="vote__grid${VOTE_OPTIONS.length === 3 ? ' is-3' : ''}">${VOTE_OPTIONS.map(card).join('')}</div>
-      <p class="vote__note" data-vote-note aria-live="polite"></p>
+      ${body}
+      ${state === 'open' ? `<p class="vote__rules">One vote per email. Voting again with the same email replaces your vote. Votes after the deadline do not count.${POLL.results === 'versteckt' ? ' Results stay hidden until the winner is announced.' : POLL.results === 'sofort' ? '' : ' Results are shown after voting closes.'}</p>` : ''}
+      ${state === 'closed' && !POLL.winner ? '<p class="vote__rules">Thanks to everyone who voted. The winner will be announced here soon.</p>' : ''}` : '<h2 id="vote-title" class="sr">FIVR Community Vote</h2>'}
+      ${archiveHTML()}
     </div>
   </section>`;
+}
+
+function mountVote() {
+  const sec = $('[data-vote]');
+  if (!sec) return;
+  const win = $('[data-vwin]', sec);
+  if (win && 'IntersectionObserver' in window && !reduceMotion) {
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { win.classList.add('is-in'); io.disconnect(); } }, { threshold: .3 });
+    io.observe(win);
+  } else if (win) win.classList.add('is-in');
+  requestAnimationFrame(() => $$('.vopt__bar span', sec).forEach(s => s.classList.add('is-in')));
+  const form = $('[data-vote-form]', sec);
+  if (!form || pollState() !== 'open') return;
+  const msg = $('[data-msg]', form);
+  const mine = store.get(VOTE_STORE, null);
+  if (mine) { const r = $(`input[name="vote"][value="${mine}"]`, form); if (r) r.checked = true; msg.textContent = 'Your vote is in. You can change it any time before the deadline.'; msg.className = 'form-msg is-ok'; }
+  form.addEventListener('change', (e) => { if (e.target.name === 'vote') { msg.textContent = ''; msg.className = 'form-msg'; } });
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    msg.className = 'form-msg';
+    const sel = $('input[name="vote"]:checked', form);
+    const email = form.email.value.trim();
+    if (!sel) { msg.textContent = 'Pick an option first.'; msg.classList.add('is-err'); return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Enter a valid email address.'; msg.classList.add('is-err'); form.email.focus(); return; }
+    if (!form.consent.checked) { msg.textContent = 'Bitte bestätige die Einwilligung.'; msg.classList.add('is-err'); return; }
+    if (pollState() !== 'open') { msg.textContent = 'Voting has closed.'; msg.classList.add('is-err'); return; }
+    if (!VOTE_FORM_ENDPOINT) { msg.textContent = 'Voting opens soon. Your vote was not sent.'; msg.classList.add('is-err'); return; }
+    const opt = VOTE_OPTIONS.find(o => o.key === sel.value);
+    const data = { email, umfrage: POLL.id, stimme: opt.name, marketing: form.marketing.checked };
+    const btn = $('button[type="submit"]', form);
+    btn.disabled = true;
+    try {
+      const body = new FormData();
+      Object.entries(VOTE_BREVO_FELDER).forEach(([k, feld]) => { const v = data[k]; if (v === true) body.append(feld, '1'); else if (v !== false && v != null && v !== '') body.append(feld, String(v)); });
+      body.append('email_address_check', '');
+      body.append('locale', 'de');
+      const r = await fetch(VOTE_FORM_ENDPOINT + (VOTE_FORM_ENDPOINT.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body });
+      const out = await r.json().catch(() => ({}));
+      if (!r.ok || out.success === false) throw new Error(out.message || 'HTTP ' + r.status);
+      store.set(VOTE_STORE, sel.value);
+      msg.textContent = `Your vote for ${opt.name} is in. Thank you for shaping the next drop.`;
+      msg.classList.add('is-ok');
+      toast(`Voted: ${opt.name}`);
+    } catch (err) {
+      console.warn('[FIVR.] Stimme nicht gesendet', err);
+      msg.textContent = 'Something went wrong. Try again in a moment.';
+      msg.classList.add('is-err');
+    } finally { btn.disabled = false; }
+  });
 }
 
 function viewHome() {
@@ -835,8 +1044,6 @@ function viewHome() {
     </div>
   </section>
 
-  ${voteSection()}
-
   <section class="news" aria-labelledby="news-title">
     <div class="bg-accent" aria-hidden="true">${pic(B.hintergrund.newsletter, { alt: '' })}</div>
     <div class="wrap news__grid">
@@ -857,7 +1064,6 @@ function viewHome() {
       offs.push(mountSceneTint());
       mountQuickAdd($('#view'));
       mountHotspots();
-      mountVote();
       mountNewsletter();
       offs.push(mountParallax($$('.scene__photo img')));
       return () => offs.forEach(f => f && f());
@@ -949,52 +1155,6 @@ function mountHotspots() {
   };
   box.addEventListener('click', (e) => { const b = e.target.closest('[data-hs]'); if (b) show(Number(b.dataset.hs)); });
   show(0);
-}
-
-function mountVote() {
-  const sec = $('[data-vote]');
-  if (!sec) return;
-  const note = $('[data-vote-note]', sec);
-  const name = (b) => b.querySelector('.vcard__name').textContent;
-  const render = () => {
-    const mine = store.get(VOTE_STORE, null);
-    sec.classList.toggle('has-voted', !!mine);
-    $$('[data-vote-opt]', sec).forEach(b => {
-      const me = b.dataset.voteOpt === mine;
-      b.classList.toggle('is-mine', me);
-      b.setAttribute('aria-pressed', String(me));
-      b.setAttribute('aria-label', me ? `${name(b)}, your vote` : `Vote for ${name(b)}`);
-    });
-    if (!mine) { note.textContent = ''; return; }
-    const base = VOTE_OPTIONS.reduce((s, o) => s + (VOTE_COUNTS[o.key] || 0), 0);
-    if (base >= VOTE_MIN_RESULTS) {
-      const counts = Object.fromEntries(VOTE_OPTIONS.map(o => [o.key, (VOTE_COUNTS[o.key] || 0) + (o.key === mine ? 1 : 0)]));
-      const total = base + 1;
-      sec.classList.add('has-results');
-      $$('[data-vote-opt]', sec).forEach(b => {
-        const pct = Math.round((counts[b.dataset.voteOpt] / total) * 100);
-        $('[data-pct]', b).textContent = pct + '%';
-        requestAnimationFrame(() => { $('[data-bar]', b).style.width = pct + '%'; });
-      });
-      note.textContent = `Thanks for voting. ${total.toLocaleString('de-DE')} votes so far.`;
-    } else {
-      note.textContent = 'Thanks for voting. Results show here once enough votes are in.';
-    }
-  };
-  sec.addEventListener('click', async (e) => {
-    const b = e.target.closest('[data-vote-opt]');
-    if (!b) return;
-    const prev = store.get(VOTE_STORE, null);
-    if (prev === b.dataset.voteOpt) return;
-    store.set(VOTE_STORE, b.dataset.voteOpt);
-    render();
-    toast(`${prev ? 'Vote changed' : 'Voted'}: ${name(b)}`);
-    if (VOTE_ENDPOINT) {
-      try { await postForm(VOTE_ENDPOINT, { vote: name(b), previous: prev || '', options: VOTE_OPTIONS.map(o => o.name).join(', '), timestamp: new Date().toISOString() }); }
-      catch (err) { console.warn('[FIVR.] Stimme nicht gesendet', err); }
-    }
-  });
-  render();
 }
 
 function mountNewsletter() {
@@ -1156,8 +1316,6 @@ function viewShop(_, params) {
       </div>
     </section>
 
-    ${voteSection()}
-
     <section class="wrap singles" aria-labelledby="singles-title">
       <div class="page__head">
         <p class="label reveal">Every piece</p>
@@ -1177,6 +1335,8 @@ function viewShop(_, params) {
       <p class="grid-count" data-count style="margin-bottom:18px"></p>
       <div class="pgrid" data-grid></div>
     </section>
+
+    ${voteSection()}
   </div>`;
 
   return {
@@ -1274,10 +1434,14 @@ function galleryHTML(p, variant = '') {
   const items = im.gallery.map((g, i) => `<figure class="gallery__item${g.paper || g.beanie ? ' is-paper' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} of ${n}">${
     g.beanie ? beanieArt(p.color) : (g.paper ? withMatte : (x) => x)(pic(g.img, { sizes: variant === 'cfg' ? '(min-width: 960px) 52vw, 100vw' : '(min-width: 960px) 56vw, 100vw', lazy: i > 0, high: i === 0, alt: g.alt || ALT[baseName(g.img)] || `${p.name} in ${col.name}` }))
   }</figure>`).join('');
+  const thumbs = variant !== 'cfg';
   const nav = n > 1 ? `
     <button type="button" class="gallery__arrow gallery__arrow--prev" data-gal-prev aria-label="Previous image" disabled><svg aria-hidden="true" style="transform:scaleX(-1)"><use href="#i-chev"/></svg></button>
     <button type="button" class="gallery__arrow gallery__arrow--next" data-gal-next aria-label="Next image"><svg aria-hidden="true"><use href="#i-chev"/></svg></button>
-    <div class="gallery__dots">${im.gallery.map((_, i) => `<button type="button" data-goto="${i}" aria-label="Image ${i + 1} of ${n}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>` : '';
+    <span class="gallery__count" aria-hidden="true" data-gal-count>1 / ${n}</span>
+    ${thumbs
+      ? `<div class="gallery__thumbs">${im.gallery.map((g, i) => `<button type="button" class="gallery__thumb${g.paper || g.beanie ? ' is-paper' : ''}" data-goto="${i}" aria-label="Image ${i + 1} of ${n}"${i === 0 ? ' aria-current="true"' : ''}>${g.beanie ? '' : pic(g.img, { sizes: '84px', alt: '' })}</button>`).join('')}</div>`
+      : `<div class="gallery__dots">${im.gallery.map((_, i) => `<button type="button" data-goto="${i}" aria-label="Image ${i + 1} of ${n}"${i === 0 ? ' aria-current="true"' : ''}></button>`).join('')}</div>`}` : '';
   return `<div class="gallery${variant ? ` gallery--${variant}` : ''}" data-gallery aria-roledescription="carousel" aria-label="${esc(p.name)} ${col.name}, photos">
     <div class="gallery__track" data-track tabindex="0">${items}</div>${nav}
   </div>`;
@@ -1296,9 +1460,13 @@ function mountGallery(root) {
     i = Math.max(0, Math.min(items.length - 1, i));
     track.scrollTo({ left: i * track.clientWidth, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
+  const count = $('[data-gal-count]', gal);
   const sync = () => {
     const i = idx();
     dots.forEach((d, k) => { if (k === i) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
+    if (count) count.textContent = `${i + 1} / ${items.length}`;
+    const cur = dots[i];
+    if (cur && cur.classList.contains('gallery__thumb')) { const bar = cur.parentElement; const l = cur.offsetLeft - (bar.clientWidth - cur.offsetWidth) / 2; bar.scrollTo({ left: l, behavior: reduceMotion ? 'auto' : 'smooth' }); }
     if (prev) prev.disabled = i <= 0;
     if (next) next.disabled = i >= items.length - 1;
   };
@@ -1310,6 +1478,16 @@ function mountGallery(root) {
   track.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx() - 1); }
     if (e.key === 'ArrowRight') { e.preventDefault(); go(idx() + 1); }
+  });
+  // Antippen/Klicken auf das Bild = Vollbild (nicht beim Wischen)
+  let px = null;
+  track.addEventListener('pointerdown', (e) => { px = [e.clientX, e.clientY]; });
+  track.addEventListener('click', (e) => {
+    if (px && Math.hypot(e.clientX - px[0], e.clientY - px[1]) > 8) return;
+    const list = items.map(it => { const img = $('img', it); return img ? { bild: img.currentSrc || img.src, alt: img.alt, direct: true } : null; }).filter(Boolean);
+    if (!list.length) return;
+    const i = Math.max(0, Math.min(list.length - 1, idx()));
+    openLightbox(i, list);
   });
   // Vorausladen: das nächste Bild, sobald das erste da ist
   setTimeout(() => $$('img[loading="lazy"]', track).slice(0, 2).forEach(img => { img.loading = 'eager'; }), 1200);
@@ -1358,6 +1536,7 @@ function infoHTML(p, size) {
         <p>Not sure? The size guide recommends a size from your height and weight.</p>
         <p><button type="button" class="link" data-pdp-sg>Open size guide</button></p>
       </div></details>` : ''}
+      ${tx(`pflege.${p.type}`, '') ? `<details><summary>Care<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body"><p>${esc(tx(`pflege.${p.type}`, ''))}</p></div></details>` : ''}
       <details><summary>Shipping &amp; Returns<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div class="acc__body">
         <p>Shipping within Germany ${money(SHIPPING_COST, { forceDecimals: true })}. Free from ${money(FREE_SHIPPING_FROM)}.</p>
         ${SHIP_INFO.map(t => `<p>${esc(t)}</p>`).join('')}
@@ -1401,6 +1580,7 @@ function viewProduct(m) {
           size = r.value;
           const lbl = $('[data-size-wrap] .opt__lbl span', pdp);
           if (lbl) lbl.innerHTML = `Size <b>${size}</b>`;
+          $('[data-sticky-name]').textContent = `${p.name} · ${COLORS[p.color].name} · ${size}`;
           $('[data-size-wrap] .size-err', pdp).textContent = '';
         }));
         $$('[data-pdp-sg]', pdp).forEach(b => b.addEventListener('click', () => openSizeGuide((s) => {
@@ -1425,7 +1605,7 @@ function viewProduct(m) {
         // In den Warenkorb
         $('[data-pdp-add]', pdp).addEventListener('click', add);
         // Sticky-Leiste
-        $('[data-sticky-name]').textContent = `${p.name} · ${COLORS[p.color].name}`;
+        $('[data-sticky-name]').textContent = `${p.name} · ${COLORS[p.color].name}${size ? ` · ${size}` : ''}`;
         $('[data-sticky-price]').textContent = money(p.price);
         if (io) io.disconnect();
         io = new IntersectionObserver(([e]) => {
@@ -1579,25 +1759,26 @@ function viewLookbook() {
   };
 }
 
-let lbIndex = 0;
-function openLightbox(i) {
+let lbIndex = 0, lbList = LOOKBOOK;
+function openLightbox(i, list = LOOKBOOK) {
+  lbList = list;
   lbIndex = i;
   showLb(false);
   openModal('lightbox');
 }
 function showLb(animate = true) {
-  const img = $('[data-lb-img]'), x = LOOKBOOK[lbIndex];
+  const img = $('[data-lb-img]'), x = lbList[lbIndex];
   const apply = () => {
-    img.src = bigSrc(x.bild);
-    img.alt = lookAlt(x);
+    img.src = x.direct ? x.bild : bigSrc(x.bild);
+    img.alt = x.direct ? (x.alt || '') : lookAlt(x);
     img.classList.remove('is-swap');
-    $('[data-lb-count]').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(LOOKBOOK.length).padStart(2, '0')}`;
+    $('[data-lb-count]').textContent = `${String(lbIndex + 1).padStart(2, '0')} / ${String(lbList.length).padStart(2, '0')}`;
   };
   if (!animate || reduceMotion) { apply(); return; }
   img.classList.add('is-swap');
   setTimeout(apply, 180);
 }
-const lbStep = (d) => { lbIndex = (lbIndex + d + LOOKBOOK.length) % LOOKBOOK.length; showLb(); };
+const lbStep = (d) => { lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLb(); };
 $('[data-lb-prev]').addEventListener('click', () => lbStep(-1));
 $('[data-lb-next]').addEventListener('click', () => lbStep(1));
 $('#lightbox').addEventListener('keydown', (e) => { if (e.key === 'ArrowLeft') lbStep(-1); if (e.key === 'ArrowRight') lbStep(1); });
@@ -1648,19 +1829,21 @@ const LEGAL = {
     <h2>2. Hosting und Server-Logfiles</h2>
     <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA. Beim Aufruf werden technisch notwendige Daten verarbeitet (IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser, Betriebssystem, Referrer), um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (sicherer und stabiler Betrieb). Dabei können Daten in die USA übermittelt werden; dies erfolgt auf Grundlage des EU-US Data Privacy Framework bzw. der EU-Standardvertragsklauseln. Näheres in der Datenschutzerklärung von GitHub. Domain und E-Mail-Postfach werden von der STRATO AG, Otto-Ostrowski-Straße 7, 10249 Berlin bereitgestellt; mit STRATO besteht ein Vertrag zur Auftragsverarbeitung.</p>
     <h2>3. Warenkorb und Abstimmung (lokaler Speicher)</h2>
-    <p>Dein Warenkorb und deine Stimme bei "Next Colorways" werden ausschließlich im lokalen Speicher deines Browsers (localStorage) abgelegt und nicht an uns übertragen. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst die Daten jederzeit über die Browsereinstellungen löschen. Es werden keine Cookies gesetzt.</p>
+    <p>Dein Warenkorb und die Anzeige, welche Option du bei der Community Vote gewählt hast, werden im lokalen Speicher deines Browsers (localStorage) abgelegt. Der Warenkorb wird nicht an uns übertragen; zur Abstimmung selbst siehe Abschnitt 6. Die Speicherung ist für die von dir gewünschte Funktion technisch erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Du kannst die Daten jederzeit über die Browsereinstellungen löschen. Es werden keine Cookies gesetzt.</p>
     <h2>4. Bestellungen</h2>
     <p>Für die Abwicklung von Bestellungen verarbeiten wir Name, Anschrift, E-Mail-Adresse, Bestell- und Zahlungsdaten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung). Handels- und steuerrechtliche Aufbewahrungspflichten (§ 257 HGB, § 147 AO) gelten bis zu 10 Jahre (Art. 6 Abs. 1 lit. c DSGVO).</p>
     <p>Shop-System und Checkout: [z. B. Shopify International Limited, Dublin, Irland]. Zahlungsdienstleister: [z. B. PayPal (Europe) S.à r.l. et Cie, S.C.A., Luxemburg; Klarna Bank AB, Stockholm]. Versand: [z. B. DHL Paket GmbH, Bonn]. Deine E-Mail-Adresse geben wir an den Versanddienstleister nur mit deiner Einwilligung zur Sendungsbenachrichtigung weiter.</p>
     <h2>5. Newsletter</h2>
     <p>Wenn du den Newsletter abonnierst, verarbeiten wir deine E-Mail-Adresse und den Zeitpunkt deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst die Einwilligung jederzeit widerrufen, z. B. über den Abmeldelink in jeder E-Mail. Dienstleister: [z. B. Formspree Inc., USA / Brevo (Sendinblue SAS), Paris]. Mit dem Dienstleister besteht ein Vertrag zur Auftragsverarbeitung. [Bei US-Anbietern: Übermittlung auf Grundlage des EU-US Data Privacy Framework bzw. von Standardvertragsklauseln.] Wir empfehlen ein Double-Opt-in-Verfahren.</p>
-    <h2>6. Online-Widerruf</h2>
+    <h2>6. Community Vote (Abstimmung)</h2>
+    <p>Wenn du bei der FIVR Community Vote abstimmst, verarbeiten wir deine E-Mail-Adresse, die gewählte Option, den Namen der Abstimmung und den Zeitpunkt. Die E-Mail-Adresse dient nur dazu, dass jede Person einmal abstimmt (erneutes Abstimmen ersetzt die alte Stimme). Rechtsgrundlage ist deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du jederzeit widerrufen kannst. Dienstleister ist Brevo (Sendinblue SAS, 106 boulevard Haussmann, 75008 Paris, Frankreich), mit dem ein Vertrag zur Auftragsverarbeitung besteht. Veröffentlicht werden nur zusammengefasste Ergebnisse, nie einzelne Stimmen. Ohne Werbe-Einwilligung löschen wir deine Angaben spätestens drei Monate nach dem Ende der Abstimmung. Hast du zusätzlich E-Mails zu neuen Drops und Angeboten gewählt, gilt Abschnitt 5.</p>
+    <h2>7. Online-Widerruf</h2>
     <p>Wenn du die Widerrufsfunktion nutzt, verarbeiten wir die angegebenen Daten (Name, E-Mail, Bestellnummer) zur Bearbeitung deines Widerrufs (Art. 6 Abs. 1 lit. b und c DSGVO).</p>
-    <h2>7. Schriftarten</h2>
+    <h2>8. Schriftarten</h2>
     <p>Die verwendeten Schriftarten sind lokal auf unserem Server gespeichert. Beim Laden der Seite wird keine Verbindung zu Servern Dritter (z. B. Google) aufgebaut.</p>
-    <h2>8. Links zu sozialen Netzwerken</h2>
+    <h2>9. Links zu sozialen Netzwerken</h2>
     <p>Wir verlinken auf Instagram und TikTok. Es handelt sich um einfache Links; Daten werden erst übertragen, wenn du den Link anklickst.</p>
-    <h2>9. Deine Rechte</h2>
+    <h2>10. Deine Rechte</h2>
     <p>Du hast das Recht auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21 DSGVO) sowie das Recht, eine erteilte Einwilligung jederzeit zu widerrufen. Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren.</p>
     <p>Stand: 30.11.2026</p>` },
 
@@ -1958,6 +2141,8 @@ window.addEventListener('hashchange', render);
 $$('[data-social]').forEach(a => { a.href = SOCIAL[a.dataset.social] || '#'; });
 $$('[data-drop-date]').forEach(el => { el.textContent = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(DROP_DATE)); });
 $$('[data-free-ship-text]').forEach(el => { el.textContent = `Free shipping from ${money(FREE_SHIPPING_FROM)}`; });
+// Zahlarten nur anzeigen, wenn der echte Checkout läuft (nie Zahlarten zeigen, die noch nicht funktionieren)
+$$('.pay').forEach(el => { el.hidden = !(CHECKOUT_MODE === 'shopify' && SHOPIFY_STORE_DOMAIN); });
 $$('[data-co-ship]').forEach(el => { el.textContent = `${SHIP_INFO[0]} ${SHIP_INFO[1]}`; });
 applyStaticBilder();
 syncGifts();

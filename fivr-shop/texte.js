@@ -38,12 +38,38 @@ window.FIVR_TEXTE = {
     knopf:  'Scroll to shop',
   },
 
-  // Abstimmung „Vote for the next drop“ (die Optionen stehen in bilder.js unter abstimmung)
+  // FIVR COMMUNITY VOTE (Shop-Seite, unter den Produkten). Die Optionen stehen in bilder.js unter abstimmung.
+  // Neue Umfrage: neue id (z. B. 'drop03-produkt'), Optionen tauschen, Zeitraum setzen, gewinner/stimmen leeren.
+  // Daten so: '2027-01-31 20:00' (Uhrzeit Berlin). Leer = ohne Start bzw. ohne Ende.
+  // ergebnisse: 'sofort' | 'nach-ende' | 'versteckt'.  stimmen: echte Zahlen aus „FIVR. Anmeldungen“, z. B. 'Olive: 12, Stone: 9'.
+  // gewinner: Name der Gewinner-Option (erst nach dem Ende eintragen). freigegeben: 'ja' = „Coming in Drop 02“, sonst „Under consideration“.
   abstimmung: {
-    zeile:  'Vote for the next drop',
-    titel1: 'Next',
-    titel2: 'drop',
-    text:   'Colorways or new pieces: you decide what comes next. One vote per device, you can change it any time.',
+    aktiv:        'ja',
+    id:           'drop02-colorway',
+    zeile:        'FIVR Community Vote',
+    titel1:       'Your voice.',
+    titel2:       'Your next drop.',
+    frage:        'Which colorway should we release next?',
+    text:         'Pick the colorway you want to see in the next drop. The community decides, we make it real.',
+    start:        '',
+    ende:         '',
+    ergebnisse:   'nach-ende',
+    stimmen:      '',
+    gewinner:     '',
+    freigegeben:  'nein',
+    drop:         'Drop 02',
+    siegerZeile1: 'The community has spoken.',
+    siegerZeile2: 'The winner is',
+    siegerZeile3: '',
+  },
+
+  // Pflegehinweise je Produkt (Produktseite, Abschnitt „Care“). Leer = Abschnitt wird nicht gezeigt.
+  // Bitte nur echte Angaben vom Etikett/Hersteller eintragen.
+  pflege: {
+    set:    '',
+    hoodie: '',
+    pants:  '',
+    beanie: '',
   },
 
   // Startmenü: kleine Zeilen unter Shop / Lookbook / Story ({preis} = Set-Preis)

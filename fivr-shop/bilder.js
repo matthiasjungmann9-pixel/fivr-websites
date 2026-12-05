@@ -47,15 +47,18 @@ window.FIVR_BILDER = {
   },
 
   // Seite "Drop 01": wechselnde Bilder ganz oben (bild = Foto, text = Beschriftung darunter)
-  // Abstimmung „Vote for the next drop“ (Shop-Seite und Drop 01). Beliebig viele Optionen:
-  // Colorways oder neue Teile (z. B. T-Shirt). Je Option ein Bild (optional) und der Name.
-  // Ohne Bild: Farbfläche, wenn der Name eine bekannte Farbe ist (Chocolate, Olive, Stone, Forest, Sand …).
+  // FIVR COMMUNITY VOTE: die Optionen der aktuellen Umfrage. Je Option ein Bild (optional, z. B. Mockup) und
+  // als Text: 'Name | #Farbe | kurze Beschreibung' (Farbe und Beschreibung optional), z. B. 'Forest Green | #1d3a2b'.
+  // Die Frage, der Zeitraum und der Gewinner stehen in texte.js unter abstimmung.
   abstimmung: [
-    { bild: '', text: 'Chocolate' },
-    { bild: '', text: 'Olive' },
-    { bild: '', text: 'Stone' },
-    { bild: '', text: 'Forest' },
+    { bild: '', text: 'Chocolate | #3f2a20' },
+    { bild: '', text: 'Olive | #4a4d2c' },
+    { bild: '', text: 'Stone | #b6ac9a' },
+    { bild: '', text: 'Forest | #1d3a2b' },
   ],
+
+  // Frühere Abstimmungen („Past community votes“). Text: 'Titel | Gewinner | Drop | Info', Bild = Gewinner.
+  abstimmungArchiv: [],
 
   heroSlider: [
     { bild: 'img/eigene/08d5a59a-b37f-4158-baef-4539a11659b7-p03dd.jpg', text: 'Black' },
