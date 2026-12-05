@@ -76,10 +76,17 @@ const TEXT_LABELS = {
   beanie: 'Beanie', kosten: 'Versandkosten (Euro)', gratisAb: 'Gratis Versand ab (Euro)', lieferzeit: 'Lieferzeit',
   zeile: 'Kleine Zeile über der Überschrift', titel1: 'Überschrift, 1. Zeile', titel2: 'Überschrift, 2. Zeile', hinweis: 'Hinweis',
   hinweisGold: 'Hinweis (gold)', text: 'Text', gewicht: 'Gewicht', stoff: 'Stoff', farben: 'Farben', zeile1: 'Zeile 1', zeile2: 'Zeile 2',
-  aktiv: 'Abstimmung an? (ja / nein)', id: 'Name der Umfrage (neu = neue Runde, z. B. drop03-produkt)', frage: 'Frage', start: 'Start (z. B. 2027-01-10 18:00, leer = sofort)', ende: 'Ende (z. B. 2027-01-31 20:00, leer = offen)',
+  aktiv: 'Abstimmung an? (ja / nein)', id: 'Name der Umfrage (neu = neue Runde, z. B. drop03-produkt)', frage: 'Frage', start: 'Start der Abstimmung', ende: 'Ende der Abstimmung',
   ergebnisse: 'Ergebnisse zeigen: sofort / nach-ende / versteckt', stimmen: 'Echte Stimmen aus der Auswertung, z. B. Olive: 12, Stone: 9', gewinner: 'Gewinner (Name der Option, erst nach dem Ende)', freigegeben: 'Gewinner freigegeben für den Drop? (ja / nein)',
   drop: 'Für welchen Drop', siegerZeile1: 'Gewinner: 1. Zeile', siegerZeile2: 'Gewinner: 2. Zeile', siegerZeile3: 'Gewinner: 3. Zeile (leer = „Coming in Drop …“)',
   spruch: 'Spruch', shop: 'Unter „Shop“ ({preis} = Set-Preis)', lookbook: 'Unter „Lookbook“', story: 'Unter „Story“',
+};
+// Felder mit Datumsauswahl bzw. Auswahlliste (statt freiem Text)
+const DATUM = ['abstimmung.start', 'abstimmung.ende'];
+const AUSWAHL = {
+  'abstimmung.aktiv': [['ja', 'Ja, Abstimmung zeigen'], ['nein', 'Nein, ausblenden']],
+  'abstimmung.ergebnisse': [['nach-ende', 'Nach dem Ende zeigen'], ['sofort', 'Sofort zeigen'], ['versteckt', 'Nie zeigen (nur Gewinner)']],
+  'abstimmung.freigegeben': [['nein', 'Nein: „Under consideration“'], ['ja', 'Ja: „Coming in Drop …“']],
 };
 const isPreis = (path) => path[0] === 'preise' || (path[0] === 'versand' && path[1] !== 'lieferzeit');
 const preisOk = (v) => /^\s*\d{1,5}([.,]\d{1,2})?\s*$/.test(v);
@@ -470,7 +477,12 @@ function renderTexte() {
       const orig = getAt(d.orig, path);
       const cls = 'tfield' + (v !== orig ? ' is-changed' : '') + (isPreis(path) && v.trim() && !preisOk(v) ? ' is-bad' : '');
       const label = `${esc(TEXT_LABELS[k] || k)}${v !== orig ? '<small>geändert</small>' : ''}`;
-      const field = isPreis(path)
+      const wahl = AUSWAHL[`${grp}.${k}`];
+      const field = DATUM.includes(`${grp}.${k}`)
+        ? `<div class="tfield__date"><input class="input" type="datetime-local" data-tpath='${key}' data-kind="datum" value="${esc(v.trim().replace(' ', 'T'))}"><button type="button" class="mini" data-clear='${key}'>Leeren</button></div><p class="hint" style="margin:0">Uhrzeit Berlin. Leer = ${k === 'start' ? 'sofort offen' : 'kein Ende'}.</p>`
+        : wahl
+        ? `<select class="input" data-tpath='${key}'>${wahl.map(([w, t]) => `<option value="${esc(w)}"${w === v.trim() ? ' selected' : ''}>${esc(t)}</option>`).join('')}${wahl.some(([w]) => w === v.trim()) ? '' : `<option value="${esc(v)}" selected>${esc(v)}</option>`}</select>`
+        : isPreis(path)
         ? `<div class="tfield__euro"><input class="input" inputmode="decimal" data-tpath='${key}' value="${esc(v)}"><span>€</span></div>`
         : (v.length > 60 || grp === 'vorbestellung' && k.includes('ext'))
           ? `<textarea data-tpath='${key}' rows="3">${esc(v)}</textarea>`
@@ -549,13 +561,20 @@ $('[data-main]').addEventListener('click', (e) => {
   const del = e.target.closest('[data-del]');
   if (del) { getAt(s.data, JSON.parse(del.dataset.list)).splice(+del.dataset.i, 1); render(); }
 });
+$('[data-main]').addEventListener('click', (e) => {
+  const c = e.target.closest('[data-clear]');
+  if (!c) return;
+  const inp = c.parentElement.querySelector('input');
+  inp.value = '';
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+});
 $('[data-main]').addEventListener('input', (e) => {
   const tf = e.target.closest('[data-tpath]');
   if (tf) {
     const path = JSON.parse(tf.dataset.tpath), d = S.texte[S.current];
-    setAt(d.data, path, tf.value);
+    setAt(d.data, path, tf.dataset.kind === 'datum' ? tf.value.replace('T', ' ') : tf.value);
     const box = tf.closest('.tfield'), bad = isPreis(path) && tf.value.trim() && !preisOk(tf.value);
-    box.classList.toggle('is-changed', tf.value !== getAt(d.orig, path));
+    box.classList.toggle('is-changed', getAt(d.data, path) !== getAt(d.orig, path));
     box.classList.toggle('is-bad', !!bad);
     $('.tfield__err', box).textContent = bad ? 'Bitte nur eine Zahl eingeben, z. B. 89 oder 19,99.' : '';
     renderTabs();

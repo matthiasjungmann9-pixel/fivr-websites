@@ -192,7 +192,7 @@ Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-
 
 **Neue Umfrage anlegen** (alles im Bearbeitungsmodus):
 1. **Shop → „Community Vote: Optionen“**: Optionen anlegen. Bild optional (z. B. Mockup), Text = `Name | #Farbe | Beschreibung`, z. B. `Forest Green | #1d3a2b | Tonal clover`.
-2. **Texte & Preise → Community Vote**: neue `id` (z. B. `drop03-produkt`), Frage, Text, Start und Ende (`2027-01-31 20:00`, Uhrzeit Berlin), Ergebnisse `sofort` / `nach-ende` / `versteckt`. `stimmen` und `gewinner` leeren.
+2. **Texte & Preise → Community Vote**: neue `id` (z. B. `drop03-produkt`), Frage, Text, Start und Ende (Datum und Uhrzeit per Kalender auswählen, Uhrzeit Berlin; „Leeren“ = kein Datum), Ergebnisse `sofort` / `nach-ende` / `versteckt`. `stimmen` und `gewinner` leeren.
 3. Veröffentlichen. Vor dem Start steht „Voting opens …“, danach kann man abstimmen, nach dem Ende ist Abstimmen gesperrt.
 
 **Auswerten:** In „FIVR. Anmeldungen“ steht der Bereich *Community Vote* (Stimmen je Option, Anteil, pro Tag, frühere Umfragen, CSV-Export). E-Mail-Adressen werden dort nicht gezeigt. Stimmen nach dem Ende zählen nicht.

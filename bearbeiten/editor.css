@@ -191,3 +191,7 @@ button { cursor: pointer; }
 .tfield .tfield__euro { display: flex; align-items: center; gap: 10px; max-width: 220px; }
 .tfield .tfield__euro span { color: var(--muted); }
 @media (max-width: 640px) { .modes { order: 4; } }
+
+.tfield__date { display: flex; gap: 8px; align-items: center; }
+.tfield__date .input { flex: 1; min-width: 0; }
+select.input { appearance: auto; }
