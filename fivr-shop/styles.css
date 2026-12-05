@@ -414,7 +414,7 @@ body.is-ready .hero__title .line:nth-child(2) > span { transition-delay: .1s; }
   transition: transform .5s var(--ease), box-shadow .5s var(--ease);
 }
 .vcard:hover { transform: translateY(-4px); }
-.vcard::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 20% 0%, rgba(255,255,255,.12), transparent 60%); pointer-events: none; }
+.vcard::after { content: none; }
 .vcard__name { font: 400 clamp(32px, 5vw, 56px)/.9 var(--f-display); text-transform: uppercase; }
 .vcard__cta { font: 500 10.5px/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; opacity: .8; }
 .vcard__bar { position: relative; height: 4px; border-radius: 4px; background: rgba(255,255,255,.18); overflow: hidden; display: none; }
@@ -1159,3 +1159,17 @@ dialog.sidenav[open]::backdrop { opacity: 1; }
 .card__media img.is-tall, .gallery__item.is-paper img.is-tall { position: absolute; inset: 0 auto; left: 50%; width: auto; max-width: 100%; height: 100%; transform: translateX(-50%); object-fit: contain; }
 .card__media img.is-wide, .gallery__item.is-paper img.is-wide { position: absolute; inset: auto 0; top: 50%; width: 100%; height: auto; max-height: 100%; transform: translateY(-50%); object-fit: contain; }
 .gallery__item.is-paper { position: relative; }
+
+/* Abstimmung: Optionen mit Foto */
+.vcard.has-img { background: #111; }
+.vcard__img { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; transition: transform 1s var(--ease); }
+.vcard.has-img { isolation: isolate; }
+.vcard.has-img::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(10,10,12,.35) 0%, transparent 35%, transparent 50%, rgba(10,10,12,.8) 100%); }
+.vcard.has-img:hover .vcard__img { transform: scale(1.03); }
+.vcard__top { display: flex; justify-content: space-between; }
+.vote.has-voted .vcard { cursor: pointer; }
+.vote.has-voted .vcard__cta { display: inline-block; opacity: .55; }
+.vote.has-voted .vcard.is-mine .vcard__cta { display: none; }
+.vcard__bar { margin-top: 14px; }
+@media (min-width: 640px) { .vote__grid.is-3 { grid-template-columns: repeat(3, 1fr); } }
+.singles { padding-top: clamp(60px, 10vh, 110px); }

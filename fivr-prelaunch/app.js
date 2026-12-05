@@ -298,29 +298,22 @@ document.addEventListener('click', (e) => {
 /* ---------- Größentabelle + Größenrechner ---------- */
 const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']; // muss zu SIZE_CHART passen
 /*
- * Größentabellen (Size Charts des Herstellers). Pro Größe: Körpergröße und Gewicht als Bereich [von, bis],
- * dazu die Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
+ * Größentabellen (Size Charts des Herstellers): Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
+ * Die Körpergröße-/Gewichts-Spannen des Herstellers sind bewusst NICHT übernommen (passten nicht zur Realität).
  * Ändern: nur hier die Zahlen anpassen, Tabellen und Größenrechner richten sich automatisch danach.
- * Achtung: Im Pants-Chart des Herstellers sind die Gewichte ab XL fehlerhaft (175-180, 180-195, 195-190).
- * Deshalb gelten für beide Teile die Gewichte aus dem Hoodie-Chart. Beim Hersteller bestätigen lassen.
- * XS ist abgeleitet (nicht vom Hersteller): je Maß ein Größenschritt unter S, Körpergröße/Gewicht ebenso.
- * Körpergröße und Gewicht werden NICHT in der Tabelle angezeigt, sie dienen nur dem Größenrechner.
+ * XS ist abgeleitet (nicht vom Hersteller): je Maß ein Größenschritt unter S.
  */
 const SIZE_CHART = [
-  //  Größe   Körper cm    Gewicht kg   Hoodie: Brust Schulter Ärmel Länge          Pants: Länge Bund Hüfte Beinöffnung
-  { size: 'XS',  height: [155, 160], weight: [35, 45],  chest: 55, shoulder: 53, sleeve: 55, length: 65, plength: 99,  waist: 31, hip: 47, opening: 23 },
-  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
-  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
-  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
-  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
-  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
-  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
+  //  Größe   Hoodie: Brust Schulter Ärmel Länge (flach, cm)        Pants: Länge Bund Hüfte Beinöffnung (flach, cm)
+  { size: 'XS',  chest: 55, shoulder: 53, sleeve: 55, length: 65, plength: 99,  waist: 31, hip: 47, opening: 23 },
+  { size: 'S',   chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
+  { size: 'M',   chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
+  { size: 'L',   chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
+  { size: 'XL',  chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
+  { size: '2XL', chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
+  { size: '3XL', chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
 ];
-// Körpermaße: nur für den Größenrechner, nicht in der Tabelle sichtbar. Dann je Kleidungsstück die eigenen Maße.
-const SIZE_BODY = [
-  { key: 'height', label: 'Height', unit: 'cm' },
-  { key: 'weight', label: 'Weight', unit: 'kg' },
-];
+// Spalten je Kleidungsstück
 const SIZE_GARMENTS = {
   hoodie: { name: 'Zip Hoodie', cols: [
     { key: 'chest', label: 'Chest', unit: 'cm' }, { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
@@ -333,42 +326,49 @@ const SIZE_GARMENTS = {
 const PRODUCT_SIZE_GUIDES = { set: ['hoodie', 'pants'], hoodie: ['hoodie'], pants: ['pants'] };
 
 /**
- * Größenempfehlung direkt aus SIZE_CHART:
- * 1. Größe nach Körpergröße und Größe nach Gewicht getrennt bestimmen (Grenzwert gehört zur kleineren Größe).
- * 2. Gleich -> diese Größe. Eine Größe Unterschied -> die größere ("zwischen zwei Größen nimm die größere").
- *    Mehr als eine Größe Unterschied -> nach Gewicht (Weite), bei sehr großen, schlanken Menschen höchstens
- *    eine Größe unter der Größe nach Körpergröße (damit Ärmel und Länge passen).
- * 3. Oversized = eine Größe größer, höchstens die größte Größe.
+ * Größenempfehlung nach Körperbau (nicht nach den Größen-Spannen des Herstellers):
+ * 1. Aus Körpergröße und Gewicht werden Brust-, Taillen- und Hüftumfang geschätzt (Durchschnittswerte, BMI-basiert).
+ * 2. Hoodie: kleinste Größe, deren Brustumfang (Brustbreite flach × 2) mindestens FIT.chestEase cm Luft lässt (boxy Schnitt).
+ *    Pants: kleinste Größe mit FIT.hipEase cm Luft an der Hüfte, deren Gummibund (flach × 2, dehnbar) die Taille schafft.
+ * 3. Set = die größere der beiden. Oversized = eine Größe größer.
+ * Abgestimmt am Betreiber: 175 cm / 60 kg trägt S.
  */
-function sizeIndexFor(value, key) {
-  const i = SIZE_CHART.findIndex(r => value <= r[key][1]);
-  return i === -1 ? SIZE_CHART.length - 1 : i;
+const FIT = { chestEase: 22, hipEase: 4, waistStretch: 1.3 };
+function estimateBody(h, w) {
+  const bmi = w / ((h / 100) ** 2), d = h - 175;
+  return { bmi, chest: 52 + 1.9 * bmi + 0.15 * d, waist: 18 + 2.9 * bmi + 0.25 * d, hip: 60 + 1.6 * bmi + 0.1 * d };
 }
-function recommendSize(h, w, fit) {
-  const last = SIZE_CHART.length - 1;
-  const hi = sizeIndexFor(h, 'height'), wi = sizeIndexFor(w, 'weight');
-  let i = Math.abs(hi - wi) <= 1 ? Math.max(hi, wi) : Math.max(wi, hi - 1);
+function recommendSize(h, w, fit, type = 'set') {
+  const b = estimateBody(h, w), last = SIZE_CHART.length - 1;
+  const topOk = (r) => r.chest * 2 >= b.chest + FIT.chestEase;
+  const bottomOk = (r) => r.hip * 2 >= b.hip + FIT.hipEase && r.waist * 2 * FIT.waistStretch >= b.waist;
+  const first = (ok) => { const i = SIZE_CHART.findIndex(ok); return i === -1 ? last : i; };
+  const top = first(topOk), bottom = first(bottomOk);
+  let i = type === 'hoodie' ? top : type === 'pants' ? bottom : Math.max(top, bottom);
+  const over = (type !== 'pants' && !topOk(SIZE_CHART[last])) || (type !== 'hoodie' && !bottomOk(SIZE_CHART[last]));
   let capped = false;
   if (fit === 'oversized') { if (i < last) i += 1; else capped = true; }
-  const over = h > SIZE_CHART[last].height[1] || w > SIZE_CHART[last].weight[1];
-  return { size: SIZES[i], index: i, capped, over, byHeight: SIZES[hi], byWeight: SIZES[wi] };
+  return { size: SIZES[i], index: i, capped, over, body: b, top: SIZES[top], bottom: SIZES[bottom], type, h };
 }
 /** Erklärtext zur Empfehlung (Englisch, wie die Website). */
 function recommendText(h, w, fit, r) {
-  const big = SIZES[SIZES.length - 1];
-  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the measurements in the chart.`;
-  const d = Math.abs(SIZES.indexOf(r.byHeight) - SIZES.indexOf(r.byWeight));
-  const why = d === 0 ? `Your height and weight both match <b>${r.byHeight}</b>.`
-    : `Your height matches <b>${r.byHeight}</b>, your weight <b>${r.byWeight}</b>. `
-      + (d === 1 ? 'Between two sizes we go with the roomier one.'
-        : SIZES.indexOf(r.byWeight) > SIZES.indexOf(r.byHeight) ? 'We go by your weight, so it sits comfortably around the body.'
-        : 'We go by your build and keep enough length in body and sleeves.');
-  return `${why} We recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
+  const b = r.body, row = SIZE_CHART[r.index], big = SIZES[SIZES.length - 1];
+  if (r.over) return `For <b>${h} cm / ${w} kg</b> even <b>${big}</b>, our largest size, may sit close. Check the chest and hip measurements in the chart, or write to us.`;
+  const est = r.type === 'pants'
+    ? `From <b>${h} cm / ${w} kg</b> we estimate your hips at about <b>${Math.round(b.hip)} cm</b>.`
+    : `From <b>${h} cm / ${w} kg</b> we estimate your chest at about <b>${Math.round(b.chest)} cm</b>${r.type === 'set' ? ` and your hips at about <b>${Math.round(b.hip)} cm</b>` : ''}.`;
+  const room = r.type === 'pants'
+    ? `<b>${r.size}</b> leaves about ${Math.round(row.hip * 2 - b.hip)} cm room at the hips for the wide leg.`
+    : `<b>${r.size}</b> leaves about ${Math.round(row.chest * 2 - b.chest)} cm room in the chest for the boxy fit.`;
+  const split = r.type === 'set' && r.top !== r.bottom ? ` The hoodie alone would be ${r.top}, the pants ${r.bottom}: we go with the larger one.` : '';
+  const tall = r.type !== 'hoodie' && row.plength < 0.55 * h && r.index < SIZES.length - 1 ? ' Tall? Go one size up for more leg length.' : '';
+  const over = fit === 'oversized' ? (r.capped ? ` ${big} is our largest size.` : ' One size up for the oversized look.') : '';
+  return `${est} ${room}${split}${over}${tall}`;
 }
 /** Größentabelle eines Kleidungsstücks als HTML (nur die Maße des Kleidungsstücks). */
 function sizeTableHtml(garment) {
   const cols = SIZE_GARMENTS[garment].cols;
-  const cell = (r, c) => Array.isArray(r[c.key]) ? `${r[c.key][0]}–${r[c.key][1]}` : r[c.key];
+  const cell = (r, c) => r[c.key];
   return `<div class="sg-table-wrap"><table class="sg-table">
       <thead><tr><th scope="col">Size</th>${cols.map(c => `<th scope="col">${c.label}<small>${c.unit}</small></th>`).join('')}</tr></thead>
       <tbody>${SIZE_CHART.map((r, i) => `<tr data-i="${i}"><th scope="row">${r.size}</th>${cols.map(c => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -425,7 +425,7 @@ function renderSizeGuide(root, onUse) {
     }
     err.textContent = '';
     const fit = form.fit.value;
-    const r = recommendSize(h, w, fit);
+    const r = recommendSize(h, w, fit, (document.querySelector('input[name="piece"]:checked') || {}).value || 'set');
     current = r.size;
     $('[data-calc-size]', root).textContent = r.size;
     $('[data-calc-text]', root).innerHTML = recommendText(h, w, fit, r);

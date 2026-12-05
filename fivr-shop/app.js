@@ -58,13 +58,21 @@ const WITHDRAWAL_ENDPOINT = '';
 // 'json' (Formspree) oder 'form' (klassischer Formular-POST)
 const FORM_MODE = 'json';
 
-// Voting "Next Colorways"
-// Optional: Endpoint, an den jede Stimme gesendet wird (z. B. Formspree). Leer = nur lokal.
+// Abstimmung „Next drop“ (Shop-Seite zwischen Set und Einzelteilen, außerdem auf „Drop 01“).
+// Die Optionen (Colorways oder neue Teile, z. B. T-Shirt) stehen in bilder.js unter `abstimmung` (Bild + Name),
+// im Bearbeitungsmodus unter „Abstimmung“. Überschrift/Text in texte.js unter `abstimmung`.
+// VOTE_ENDPOINT: Adresse, an die jede Stimme geschickt wird (z. B. Formspree). Leer = Stimme bleibt nur auf dem Gerät!
 const VOTE_ENDPOINT = '';
-// Echte Stimmen von anderswo (z. B. ausgezählt aus Formspree oder einer Insta-Umfrage).
+// Echte Stimmen, ausgezählt (z. B. aus Formspree oder einer Insta-Umfrage), Schlüssel = Name klein, z. B. { chocolate: 12 }.
 // Prozentbalken erscheinen erst ab VOTE_MIN_RESULTS echten Stimmen. Keine Fake-Zahlen.
-const VOTE_COUNTS = { chocolate: 0, olive: 0, stone: 0, forest: 0 };
+const VOTE_COUNTS = {};
 const VOTE_MIN_RESULTS = 25;
+// Farbflächen für Optionen ohne Bild (Name klein geschrieben)
+const VOTE_COLORS = {
+  chocolate: ['#3f2a20', '#ecebe6'], olive: ['#4a4d2c', '#ecebe6'], stone: ['#b6ac9a', '#17171a'], forest: ['#1d3a2b', '#ecebe6'],
+  sand: ['#cbbb9c', '#17171a'], cream: ['#e8e0cf', '#17171a'], white: ['#e9e8e3', '#17171a'], charcoal: ['#2b2b2e', '#ecebe6'],
+  brown: ['#4a3426', '#ecebe6'], green: ['#2a3b2c', '#ecebe6'], blue: ['#22304f', '#ecebe6'], red: ['#5e1b22', '#ecebe6'],
+};
 
 // Checkout
 // 'demo'    = Hinweis-Dialog (bis Shopify steht)
@@ -257,29 +265,22 @@ function beanieArt(color, cls = '') {
 
 /* ---------- Größen ---------- */
 /*
- * Größentabellen (Size Charts des Herstellers). Pro Größe: Körpergröße und Gewicht als Bereich [von, bis],
- * dazu die Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
+ * Größentabellen (Size Charts des Herstellers): Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
+ * Die Körpergröße-/Gewichts-Spannen des Herstellers sind bewusst NICHT übernommen (passten nicht zur Realität).
  * Ändern: nur hier die Zahlen anpassen, Tabellen und Größenrechner richten sich automatisch danach.
- * Achtung: Im Pants-Chart des Herstellers sind die Gewichte ab XL fehlerhaft (175-180, 180-195, 195-190).
- * Deshalb gelten für beide Teile die Gewichte aus dem Hoodie-Chart. Beim Hersteller bestätigen lassen.
- * XS ist abgeleitet (nicht vom Hersteller): je Maß ein Größenschritt unter S, Körpergröße/Gewicht ebenso.
- * Körpergröße und Gewicht werden NICHT in der Tabelle angezeigt, sie dienen nur dem Größenrechner.
+ * XS ist abgeleitet (nicht vom Hersteller): je Maß ein Größenschritt unter S.
  */
 const SIZE_CHART = [
-  //  Größe   Körper cm    Gewicht kg   Hoodie: Brust Schulter Ärmel Länge          Pants: Länge Bund Hüfte Beinöffnung
-  { size: 'XS',  height: [155, 160], weight: [35, 45],  chest: 55, shoulder: 53, sleeve: 55, length: 65, plength: 99,  waist: 31, hip: 47, opening: 23 },
-  { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
-  { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
-  { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
-  { size: 'XL',  height: [175, 180], weight: [75, 85],  chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
-  { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
-  { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
+  //  Größe   Hoodie: Brust Schulter Ärmel Länge (flach, cm)        Pants: Länge Bund Hüfte Beinöffnung (flach, cm)
+  { size: 'XS',  chest: 55, shoulder: 53, sleeve: 55, length: 65, plength: 99,  waist: 31, hip: 47, opening: 23 },
+  { size: 'S',   chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
+  { size: 'M',   chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
+  { size: 'L',   chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
+  { size: 'XL',  chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
+  { size: '2XL', chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
+  { size: '3XL', chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
 ];
-// Körpermaße: nur für den Größenrechner, nicht in der Tabelle sichtbar. Dann je Kleidungsstück die eigenen Maße.
-const SIZE_BODY = [
-  { key: 'height', label: 'Height', unit: 'cm' },
-  { key: 'weight', label: 'Weight', unit: 'kg' },
-];
+// Spalten je Kleidungsstück
 const SIZE_GARMENTS = {
   hoodie: { name: 'Zip Hoodie', cols: [
     { key: 'chest', label: 'Chest', unit: 'cm' }, { key: 'shoulder', label: 'Shoulder', unit: 'cm' },
@@ -292,42 +293,49 @@ const SIZE_GARMENTS = {
 const PRODUCT_SIZE_GUIDES = { set: ['hoodie', 'pants'], hoodie: ['hoodie'], pants: ['pants'] };
 
 /**
- * Größenempfehlung direkt aus SIZE_CHART:
- * 1. Größe nach Körpergröße und Größe nach Gewicht getrennt bestimmen (Grenzwert gehört zur kleineren Größe).
- * 2. Gleich -> diese Größe. Eine Größe Unterschied -> die größere ("zwischen zwei Größen nimm die größere").
- *    Mehr als eine Größe Unterschied -> nach Gewicht (Weite), bei sehr großen, schlanken Menschen höchstens
- *    eine Größe unter der Größe nach Körpergröße (damit Ärmel und Länge passen).
- * 3. Oversized = eine Größe größer, höchstens die größte Größe.
+ * Größenempfehlung nach Körperbau (nicht nach den Größen-Spannen des Herstellers):
+ * 1. Aus Körpergröße und Gewicht werden Brust-, Taillen- und Hüftumfang geschätzt (Durchschnittswerte, BMI-basiert).
+ * 2. Hoodie: kleinste Größe, deren Brustumfang (Brustbreite flach × 2) mindestens FIT.chestEase cm Luft lässt (boxy Schnitt).
+ *    Pants: kleinste Größe mit FIT.hipEase cm Luft an der Hüfte, deren Gummibund (flach × 2, dehnbar) die Taille schafft.
+ * 3. Set = die größere der beiden. Oversized = eine Größe größer.
+ * Abgestimmt am Betreiber: 175 cm / 60 kg trägt S.
  */
-function sizeIndexFor(value, key) {
-  const i = SIZE_CHART.findIndex(r => value <= r[key][1]);
-  return i === -1 ? SIZE_CHART.length - 1 : i;
+const FIT = { chestEase: 22, hipEase: 4, waistStretch: 1.3 };
+function estimateBody(h, w) {
+  const bmi = w / ((h / 100) ** 2), d = h - 175;
+  return { bmi, chest: 52 + 1.9 * bmi + 0.15 * d, waist: 18 + 2.9 * bmi + 0.25 * d, hip: 60 + 1.6 * bmi + 0.1 * d };
 }
-function recommendSize(h, w, fit) {
-  const last = SIZE_CHART.length - 1;
-  const hi = sizeIndexFor(h, 'height'), wi = sizeIndexFor(w, 'weight');
-  let i = Math.abs(hi - wi) <= 1 ? Math.max(hi, wi) : Math.max(wi, hi - 1);
+function recommendSize(h, w, fit, type = 'set') {
+  const b = estimateBody(h, w), last = SIZE_CHART.length - 1;
+  const topOk = (r) => r.chest * 2 >= b.chest + FIT.chestEase;
+  const bottomOk = (r) => r.hip * 2 >= b.hip + FIT.hipEase && r.waist * 2 * FIT.waistStretch >= b.waist;
+  const first = (ok) => { const i = SIZE_CHART.findIndex(ok); return i === -1 ? last : i; };
+  const top = first(topOk), bottom = first(bottomOk);
+  let i = type === 'hoodie' ? top : type === 'pants' ? bottom : Math.max(top, bottom);
+  const over = (type !== 'pants' && !topOk(SIZE_CHART[last])) || (type !== 'hoodie' && !bottomOk(SIZE_CHART[last]));
   let capped = false;
   if (fit === 'oversized') { if (i < last) i += 1; else capped = true; }
-  const over = h > SIZE_CHART[last].height[1] || w > SIZE_CHART[last].weight[1];
-  return { size: SIZES[i], index: i, capped, over, byHeight: SIZES[hi], byWeight: SIZES[wi] };
+  return { size: SIZES[i], index: i, capped, over, body: b, top: SIZES[top], bottom: SIZES[bottom], type, h };
 }
 /** Erklärtext zur Empfehlung (Englisch, wie die Website). */
 function recommendText(h, w, fit, r) {
-  const big = SIZES[SIZES.length - 1];
-  if (r.capped || r.over) return `<b>${big}</b> is our largest size. For <b>${h} cm / ${w} kg</b> it is the closest fit we have. Check the measurements in the chart.`;
-  const d = Math.abs(SIZES.indexOf(r.byHeight) - SIZES.indexOf(r.byWeight));
-  const why = d === 0 ? `Your height and weight both match <b>${r.byHeight}</b>.`
-    : `Your height matches <b>${r.byHeight}</b>, your weight <b>${r.byWeight}</b>. `
-      + (d === 1 ? 'Between two sizes we go with the roomier one.'
-        : SIZES.indexOf(r.byWeight) > SIZES.indexOf(r.byHeight) ? 'We go by your weight, so it sits comfortably around the body.'
-        : 'We go by your build and keep enough length in body and sleeves.');
-  return `${why} We recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
+  const b = r.body, row = SIZE_CHART[r.index], big = SIZES[SIZES.length - 1];
+  if (r.over) return `For <b>${h} cm / ${w} kg</b> even <b>${big}</b>, our largest size, may sit close. Check the chest and hip measurements in the chart, or write to us.`;
+  const est = r.type === 'pants'
+    ? `From <b>${h} cm / ${w} kg</b> we estimate your hips at about <b>${Math.round(b.hip)} cm</b>.`
+    : `From <b>${h} cm / ${w} kg</b> we estimate your chest at about <b>${Math.round(b.chest)} cm</b>${r.type === 'set' ? ` and your hips at about <b>${Math.round(b.hip)} cm</b>` : ''}.`;
+  const room = r.type === 'pants'
+    ? `<b>${r.size}</b> leaves about ${Math.round(row.hip * 2 - b.hip)} cm room at the hips for the wide leg.`
+    : `<b>${r.size}</b> leaves about ${Math.round(row.chest * 2 - b.chest)} cm room in the chest for the boxy fit.`;
+  const split = r.type === 'set' && r.top !== r.bottom ? ` The hoodie alone would be ${r.top}, the pants ${r.bottom}: we go with the larger one.` : '';
+  const tall = r.type !== 'hoodie' && row.plength < 0.55 * h && r.index < SIZES.length - 1 ? ' Tall? Go one size up for more leg length.' : '';
+  const over = fit === 'oversized' ? (r.capped ? ` ${big} is our largest size.` : ' One size up for the oversized look.') : '';
+  return `${est} ${room}${split}${over}${tall}`;
 }
 /** Größentabelle eines Kleidungsstücks als HTML (nur die Maße des Kleidungsstücks). */
 function sizeTableHtml(garment) {
   const cols = SIZE_GARMENTS[garment].cols;
-  const cell = (r, c) => Array.isArray(r[c.key]) ? `${r[c.key][0]}–${r[c.key][1]}` : r[c.key];
+  const cell = (r, c) => r[c.key];
   return `<div class="sg-table-wrap"><table class="sg-table">
       <thead><tr><th scope="col">Size</th>${cols.map(c => `<th scope="col">${c.label}<small>${c.unit}</small></th>`).join('')}</tr></thead>
       <tbody>${SIZE_CHART.map((r, i) => `<tr data-i="${i}"><th scope="row">${r.size}</th>${cols.map(c => `<td>${cell(r, c)}</td>`).join('')}</tr>`).join('')}</tbody>
@@ -576,7 +584,7 @@ function renderSizeGuide(root, type) {
     }
     $('[data-calc-err]', root).textContent = '';
     const fit = form.fit.value;
-    const r = recommendSize(h, w, fit);
+    const r = recommendSize(h, w, fit, PRODUCT_SIZE_GUIDES[type] ? type : 'set');
     current = r.size;
     $('[data-calc-size]', root).textContent = r.size;
     $('[data-calc-text]', root).innerHTML = recommendText(h, w, fit, r);
@@ -676,12 +684,39 @@ const HOTSPOTS = [
   { x: 15.5, y: 40.5, t: 'Leg clover', d: 'Clover on the right leg, "FIVR." on the left thigh.' },
   { x: 39.5, y: 50.5, t: 'Knee panels', d: 'Paneled knees on a baggy wide leg. 420 gsm French terry.' },
 ];
-const VOTE_OPTIONS = [
-  { key: 'chocolate', name: 'Chocolate', bg: '#3f2a20', fg: '#ecebe6' },
-  { key: 'olive', name: 'Olive', bg: '#4a4d2c', fg: '#ecebe6' },
-  { key: 'stone', name: 'Stone', bg: '#b6ac9a', fg: '#17171a' },
-  { key: 'forest', name: 'Forest', bg: '#1d3a2b', fg: '#ecebe6' },
-];
+const voteKey = (name) => String(name).toLowerCase().trim().replace(/[^a-z0-9äöüß]+/g, '-').replace(/^-|-$/g, '');
+const VOTE_OPTIONS = (Array.isArray(B.abstimmung) ? B.abstimmung : [])
+  .map(x => (typeof x === 'string' ? { bild: '', text: x } : x))
+  .filter(x => x && (x.text || '').trim())
+  .map(x => ({ key: voteKey(x.text), name: x.text.trim(), bild: (x.bild || '').trim() }));
+// Neue Optionen = neue Runde: eine alte Stimme zählt dann nicht mehr
+const VOTE_STORE = 'fivr_vote_' + VOTE_OPTIONS.map(o => o.key).join('.');
+
+/** Abschnitt „Vote for the next drop“. */
+function voteSection() {
+  if (!VOTE_OPTIONS.length) return '';
+  const card = (o) => {
+    const [bg, fg] = VOTE_COLORS[o.key] || ['#1d1d21', '#ecebe6'];
+    return `<button type="button" class="vcard${o.bild ? ' has-img' : ''} reveal" style="--vc:${bg};--vt:${o.bild ? '#ecebe6' : fg}" data-vote-opt="${esc(o.key)}" aria-pressed="false">
+      ${o.bild ? pic(o.bild, { sizes: '(min-width: 960px) 25vw, 50vw', alt: '', cls: 'vcard__img' }) : ''}
+      <span class="vcard__top"><span class="vcard__cta">Vote</span><span class="vcard__mine">Your vote</span></span>
+      <span><span class="vcard__pct" data-pct></span><span class="vcard__name">${esc(o.name)}</span><span class="vcard__bar"><span data-bar></span></span></span>
+    </button>`;
+  };
+  return `<section class="vote" aria-labelledby="vote-title" data-vote>
+    <div class="wrap">
+      <div class="vote__head">
+        <div>
+          <p class="label reveal">${esc(tx('abstimmung.zeile', 'Vote for the next drop'))}</p>
+          <h2 id="vote-title" class="display-m lines" style="margin-top:16px">${lines([esc(tx('abstimmung.titel1', 'Next')), esc(tx('abstimmung.titel2', 'drop'))])}</h2>
+        </div>
+        <p class="lede reveal">${esc(tx('abstimmung.text', 'Colorways or new pieces: you decide what comes next. One vote per device, you can change it any time.'))}</p>
+      </div>
+      <div class="vote__grid${VOTE_OPTIONS.length === 3 ? ' is-3' : ''}">${VOTE_OPTIONS.map(card).join('')}</div>
+      <p class="vote__note" data-vote-note aria-live="polite"></p>
+    </div>
+  </section>`;
+}
 
 function viewHome() {
   const slides = (B.heroSlider || []).filter(s => s && s.bild).map(s => [s.bild, s.text || '']);
@@ -800,24 +835,7 @@ function viewHome() {
     </div>
   </section>
 
-  <section class="vote" aria-labelledby="vote-title" data-vote>
-    <div class="wrap">
-      <div class="vote__head">
-        <div>
-          <p class="label reveal">Vote for the next drop</p>
-          <h2 id="vote-title" class="display-m lines" style="margin-top:16px">${lines(['Next', 'colorways'])}</h2>
-        </div>
-        <p class="lede reveal">Four candidates. One vote per device. Tap the color you want to see next.</p>
-      </div>
-      <div class="vote__grid">
-        ${VOTE_OPTIONS.map(o => `<button type="button" class="vcard reveal" style="--vc:${o.bg};--vt:${o.fg}" data-vote-opt="${o.key}" aria-label="Vote for ${o.name}">
-          <span><span class="vcard__cta">Tap to vote</span><span class="vcard__mine">Your vote</span></span>
-          <span><span class="vcard__pct" data-pct></span><span class="vcard__name">${o.name}</span><span class="vcard__bar" style="margin-top:14px"><span data-bar></span></span></span>
-        </button>`).join('')}
-      </div>
-      <p class="vote__note" data-vote-note aria-live="polite"></p>
-    </div>
-  </section>
+  ${voteSection()}
 
   <section class="news" aria-labelledby="news-title">
     <div class="bg-accent" aria-hidden="true">${pic(B.hintergrund.newsletter, { alt: '' })}</div>
@@ -937,13 +955,15 @@ function mountVote() {
   const sec = $('[data-vote]');
   if (!sec) return;
   const note = $('[data-vote-note]', sec);
+  const name = (b) => b.querySelector('.vcard__name').textContent;
   const render = () => {
-    const mine = store.get('fivr_vote', null);
+    const mine = store.get(VOTE_STORE, null);
     sec.classList.toggle('has-voted', !!mine);
     $$('[data-vote-opt]', sec).forEach(b => {
-      b.classList.toggle('is-mine', b.dataset.voteOpt === mine);
-      b.setAttribute('aria-pressed', String(b.dataset.voteOpt === mine));
-      b.setAttribute('aria-label', mine ? `${b.querySelector('.vcard__name').textContent}${b.dataset.voteOpt === mine ? ', your vote' : ''}` : `Vote for ${b.querySelector('.vcard__name').textContent}`);
+      const me = b.dataset.voteOpt === mine;
+      b.classList.toggle('is-mine', me);
+      b.setAttribute('aria-pressed', String(me));
+      b.setAttribute('aria-label', me ? `${name(b)}, your vote` : `Vote for ${name(b)}`);
     });
     if (!mine) { note.textContent = ''; return; }
     const base = VOTE_OPTIONS.reduce((s, o) => s + (VOTE_COUNTS[o.key] || 0), 0);
@@ -963,11 +983,16 @@ function mountVote() {
   };
   sec.addEventListener('click', async (e) => {
     const b = e.target.closest('[data-vote-opt]');
-    if (!b || store.get('fivr_vote', null)) return;
-    store.set('fivr_vote', b.dataset.voteOpt);
+    if (!b) return;
+    const prev = store.get(VOTE_STORE, null);
+    if (prev === b.dataset.voteOpt) return;
+    store.set(VOTE_STORE, b.dataset.voteOpt);
     render();
-    toast(`Voted: ${b.querySelector('.vcard__name').textContent}`);
-    if (VOTE_ENDPOINT) { try { await postForm(VOTE_ENDPOINT, { vote: b.dataset.voteOpt, timestamp: new Date().toISOString() }); } catch (err) { console.warn('[FIVR.] Vote nicht gesendet', err); } }
+    toast(`${prev ? 'Vote changed' : 'Voted'}: ${name(b)}`);
+    if (VOTE_ENDPOINT) {
+      try { await postForm(VOTE_ENDPOINT, { vote: name(b), previous: prev || '', options: VOTE_OPTIONS.map(o => o.name).join(', '), timestamp: new Date().toISOString() }); }
+      catch (err) { console.warn('[FIVR.] Stimme nicht gesendet', err); }
+    }
   });
   render();
 }
@@ -1131,6 +1156,8 @@ function viewShop(_, params) {
       </div>
     </section>
 
+    ${voteSection()}
+
     <section class="wrap singles" aria-labelledby="singles-title">
       <div class="page__head">
         <p class="label reveal">Every piece</p>
@@ -1208,6 +1235,7 @@ function viewShop(_, params) {
       });
       document.body.style.setProperty('--tint', COLORS[cfgState.color].tint);
 
+      mountVote();
       /* --- Produkte einzeln --- */
       const grid = $('[data-grid]');
       const renderGrid = () => {

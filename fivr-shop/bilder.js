@@ -47,6 +47,16 @@ window.FIVR_BILDER = {
   },
 
   // Seite "Drop 01": wechselnde Bilder ganz oben (bild = Foto, text = Beschriftung darunter)
+  // Abstimmung „Vote for the next drop“ (Shop-Seite und Drop 01). Beliebig viele Optionen:
+  // Colorways oder neue Teile (z. B. T-Shirt). Je Option ein Bild (optional) und der Name.
+  // Ohne Bild: Farbfläche, wenn der Name eine bekannte Farbe ist (Chocolate, Olive, Stone, Forest, Sand …).
+  abstimmung: [
+    { bild: '', text: 'Chocolate' },
+    { bild: '', text: 'Olive' },
+    { bild: '', text: 'Stone' },
+    { bild: '', text: 'Forest' },
+  ],
+
   heroSlider: [
     { bild: 'img/eigene/08d5a59a-b37f-4158-baef-4539a11659b7-p03dd.jpg', text: 'Black' },
     { bild: 'img/eigene/a027187e-702f-4471-9851-7c4dd5a1cd03-p0n2k.jpg', text: 'Navy' },

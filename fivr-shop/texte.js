@@ -38,6 +38,14 @@ window.FIVR_TEXTE = {
     knopf:  'Scroll to shop',
   },
 
+  // Abstimmung „Vote for the next drop“ (die Optionen stehen in bilder.js unter abstimmung)
+  abstimmung: {
+    zeile:  'Vote for the next drop',
+    titel1: 'Next',
+    titel2: 'drop',
+    text:   'Colorways or new pieces: you decide what comes next. One vote per device, you can change it any time.',
+  },
+
   // Startmenü: kleine Zeilen unter Shop / Lookbook / Story ({preis} = Set-Preis)
   menue: {
     shop:     'Tracksuit Set · {preis}',

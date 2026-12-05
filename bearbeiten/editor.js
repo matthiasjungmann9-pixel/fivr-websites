@@ -43,6 +43,7 @@ const SITES = {
       menue: ['Startmenü', 'Hintergrund und die Vorschaubilder, die am Desktop beim Drüberfahren über einen Menüpunkt erscheinen. „Drop 01“ ist nicht mehr im Menü, das Bild dort wird nicht gezeigt.'],
       shopIntro: ['Shop: Intro oben', 'Großes Foto ganz oben auf der Shop-Seite, hinter „Heavyweight Tracksuit“. Darunter kommen die Produkte.'],
       shopKonfigurator: ['Shop: Model je Farbe', 'Wechselt mit der Farbwahl. Am besten 4 Fotos mit gleichem Hintergrund und gleicher Pose.'],
+      abstimmung: ['Abstimmung „Next drop“', 'Optionen zum Abstimmen (Colorways oder neue Teile wie T-Shirt). Text = Name der Option. Ohne Bild erscheint eine Farbfläche, wenn der Name eine bekannte Farbe ist. Neue Optionen starten eine neue Runde.'],
       heroSlider: ['Drop 01: Slider oben', 'Wechselnde Bilder ganz oben auf der Seite „Drop 01“. Text = Beschriftung.'],
       farben: ['Fotos je Farbe', 'Für Shop-Karten, Produktseiten und Warenkorb.'],
       theSet: ['The Set (Startseite)', 'Achtung: Die Detail-Punkte sind genau auf das Foto „black-plain“ ausgerichtet. Bei einem anderen Foto sitzen sie nicht mehr richtig.'],
@@ -58,13 +59,13 @@ const SITES = {
 // Listen mit fester Anzahl (Layout braucht genau so viele Bilder): nur austauschen und umsortieren
 const FESTE_LISTEN = { 'fivr-prelaunch': ['teaser'], 'fivr-shop': ['lookbookVorschau'] };
 
-const OBJEKT_LISTEN = { 'fivr-teaser': ['vorschau'], 'fivr-shop': ['heroSlider', 'lookbook'] };
+const OBJEKT_LISTEN = { 'fivr-teaser': ['vorschau'], 'fivr-shop': ['abstimmung', 'heroSlider', 'lookbook'] };
 
 // Texte & Preise: Beschriftungen der Felder (Datei texte.js je Seite)
 const TEXT_GRUPPEN = {
   oben: 'Oben auf der Seite', sneakPeek: 'Sneak peek', socials: 'Instagram & TikTok', preise: 'Preise (in Euro)',
   versand: 'Versand', countdown: 'Countdown', vorbestellung: 'Vorbestellung', produkt: 'Produkt', story: 'Story',
-  footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü',
+  footer: 'Ganz unten', shopIntro: 'Shop: Intro oben', menue: 'Startmenü', abstimmung: 'Abstimmung „Next drop“',
 };
 const TEXT_LABELS = {
   comingSoon: '„Coming soon“', bald: 'Hinweis, solange die Anmeldung noch nicht aktiv ist', emailFeld: 'Text im leeren E-Mail-Feld', knopf: 'Knopf', fertigTitel: 'Nach dem Absenden: Überschrift', label: 'Ganz oben links (vor dem Datum)', spamHinweis: 'Kleiner Hinweis unter dem Formular (Spam-Ordner)', bestaetigen: 'Nach dem Absenden: Hinweis auf die Begrüßungs-E-Mail',
