@@ -296,17 +296,19 @@ document.addEventListener('click', (e) => {
 });
 
 /* ---------- Größentabelle + Größenrechner ---------- */
-const SIZES = ['S', 'M', 'L', 'XL', '2XL', '3XL']; // muss zu SIZE_CHART passen
+const SIZES = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL']; // muss zu SIZE_CHART passen
 /*
  * Größentabellen (Size Charts des Herstellers). Pro Größe: Körpergröße und Gewicht als Bereich [von, bis],
  * dazu die Maße von Zip Hoodie und Pants, flach gemessen in cm (Toleranz 1–3 cm).
  * Ändern: nur hier die Zahlen anpassen, Tabellen und Größenrechner richten sich automatisch danach.
  * Achtung: Im Pants-Chart des Herstellers sind die Gewichte ab XL fehlerhaft (175-180, 180-195, 195-190).
  * Deshalb gelten für beide Teile die Gewichte aus dem Hoodie-Chart. Beim Hersteller bestätigen lassen.
- * XS: noch nicht eingetragen (Vorschlag in der Übergabe, wartet auf Bestätigung).
+ * XS ist abgeleitet (nicht vom Hersteller): je Maß ein Größenschritt unter S, Körpergröße/Gewicht ebenso.
+ * Körpergröße und Gewicht werden NICHT in der Tabelle angezeigt, sie dienen nur dem Größenrechner.
  */
 const SIZE_CHART = [
   //  Größe   Körper cm    Gewicht kg   Hoodie: Brust Schulter Ärmel Länge          Pants: Länge Bund Hüfte Beinöffnung
+  { size: 'XS',  height: [155, 160], weight: [35, 45],  chest: 55, shoulder: 53, sleeve: 55, length: 65, plength: 99,  waist: 31, hip: 47, opening: 23 },
   { size: 'S',   height: [160, 165], weight: [45, 55],  chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
   { size: 'M',   height: [165, 170], weight: [55, 65],  chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
   { size: 'L',   height: [170, 175], weight: [65, 75],  chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
@@ -314,7 +316,7 @@ const SIZE_CHART = [
   { size: '2XL', height: [180, 185], weight: [85, 95],  chest: 65, shoulder: 63, sleeve: 60, length: 75, plength: 104, waist: 41, hip: 57, opening: 28 },
   { size: '3XL', height: [185, 190], weight: [95, 105], chest: 67, shoulder: 65, sleeve: 61, length: 77, plength: 105, waist: 43, hip: 59, opening: 29 },
 ];
-// Spalten: body = Körpermaße (gelten für jedes Teil). Dann je Kleidungsstück die eigenen Maße.
+// Körpermaße: nur für den Größenrechner, nicht in der Tabelle sichtbar. Dann je Kleidungsstück die eigenen Maße.
 const SIZE_BODY = [
   { key: 'height', label: 'Height', unit: 'cm' },
   { key: 'weight', label: 'Weight', unit: 'kg' },
@@ -363,9 +365,9 @@ function recommendText(h, w, fit, r) {
         : 'We go by your build and keep enough length in body and sleeves.');
   return `${why} We recommend <b>${r.size}</b> for a ${fit} fit.${fit === 'oversized' ? ' One size up from your regular.' : ''}`;
 }
-/** Größentabelle eines Kleidungsstücks als HTML (Körpergröße, Gewicht + Maße). */
+/** Größentabelle eines Kleidungsstücks als HTML (nur die Maße des Kleidungsstücks). */
 function sizeTableHtml(garment) {
-  const cols = [...SIZE_BODY, ...SIZE_GARMENTS[garment].cols];
+  const cols = SIZE_GARMENTS[garment].cols;
   const cell = (r, c) => Array.isArray(r[c.key]) ? `${r[c.key][0]}–${r[c.key][1]}` : r[c.key];
   return `<div class="sg-table-wrap"><table class="sg-table">
       <thead><tr><th scope="col">Size</th>${cols.map(c => `<th scope="col">${c.label}<small>${c.unit}</small></th>`).join('')}</tr></thead>

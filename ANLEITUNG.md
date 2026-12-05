@@ -113,7 +113,7 @@ Bilder: `fivr-teaser/bilder.js` (Sneak-Peek-Bilder und das verschwommene „gehe
 |---|---|
 | `DROP_DATE`, `NEW_NAV_FROM` | Verkaufsstart 05.01.2027 18:00 (vorher ist der Checkout gesperrt). Ab dann Hamburger-Menü links (in der internen Vorschau immer an). |
 | `PRICES`, `SET_REGULAR`, `DROP_SAVING` | Preise aus `texte.js`. `preise.setRegulaer` (104,99) = regulärer Set-Preis nach Drop 01, wird **nicht** durchgestrichen, sondern als „Regular price after Drop 01 · You save …“ gezeigt. |
-| `SIZES`, `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größen S–3XL und die Größentabelle (Körpergröße, Gewicht, Maße von Hoodie und Pants). Der Größenrechner empfiehlt direkt aus `SIZE_CHART`. `PRODUCT_SIZE_GUIDES`: welche Tabellen ein Produkt zeigt (Set: Hoodie + Pants). Gleiche Tabelle steht in `fivr-prelaunch/app.js`, bei Änderungen beide anpassen. |
+| `SIZES`, `SIZE_CHART`, `PRODUCT_SIZE_GUIDES` | Größen XS–3XL und die Größentabelle (Maße von Hoodie und Pants; Körpergröße und Gewicht nur intern für den Rechner, nicht sichtbar). Der Größenrechner empfiehlt direkt aus `SIZE_CHART`. `PRODUCT_SIZE_GUIDES`: welche Tabellen ein Produkt zeigt (Set: Hoodie + Pants). Gleiche Tabelle steht in `fivr-prelaunch/app.js`, bei Änderungen beide anpassen. |
 | `SHIPPING_COST`, `FREE_SHIPPING_FROM`, `RETURN_DAYS` | Aus `texte.js` (4,99 €, gratis ab 120 €), 14 Tage. |
 | `DELIVERY_TIME`, `CARRIERS`, `DELAY_DAYS`, `SHIP_INFO` | Lieferzeit 20–30 Tage, DHL/Hermes/DPD, Rabattcode bei mehr als 10 Tagen Verspätung. Erscheint auf Produktseite, Warenkorb, Checkout-Hinweis, /shipping, FAQ und in AGB/Versand. |
 | `SUPPORT_EMAIL`, `SUPPORT_PHONE` | Für Support- und Kontaktseite (`#/support`, `#/contact`, `#/shipping`, `#/faq`). |

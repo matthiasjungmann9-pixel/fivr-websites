@@ -334,7 +334,7 @@ body.is-ready .hero__title .line:nth-child(2) > span { transition-delay: .1s; }
 .scene__actions { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; }
 
 /* Größen-Chips (geteilt) */
-.chips { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+.chips { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
 .chip { position: relative; }
 .chip input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
 .chip span { display: grid; place-items: center; height: 48px; border-radius: var(--r-sm); border: 1px solid var(--line); font: 500 14px/1 var(--f-body); letter-spacing: .06em; transition: background-color .3s, color .3s, border-color .3s; }
@@ -1058,7 +1058,7 @@ body.is-ready .landing__top, body.is-ready .landing__foot { animation: landFade 
   .card__badge, .card__color, .crumbs, .pay li, .stickybar__meta span, .cline__meta, .vcard__cta, .vcard__mine { font-size: 11px; }
 }
 @media (max-width: 400px) {
-  .chips { grid-template-columns: repeat(3, 1fr); }
+  .chips:not(.chips--pieces) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .sg-table.sg-table { font-size: 12px; }
   .sg-table.sg-table th, .sg-table.sg-table td { padding: 10px 4px; }
   .sg-table.sg-table th { font-size: 9px; letter-spacing: .02em; }

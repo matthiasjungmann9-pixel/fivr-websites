@@ -22,7 +22,7 @@
 window.FIVR_BILDER = {
 
   // Großes Bild ganz oben (Hero)
-  hero: 'img/bg-wall',
+  hero: 'img/street-black-solo',
 
   // Vorschaubild im Wartelisten-Formular, je nach gewählter Farbe
   vorschau: {

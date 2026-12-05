@@ -78,33 +78,36 @@
     </div>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__content">
-      <p class="kicker reveal"><span class="dot"></span><span data-t="oben.zeile">Five Leaf Clover — Drop 01 is here</span></p>
+      <p class="hero__eyebrow reveal" data-t="oben.zeile">Five Leaf Clover — Drop 01 is here</p>
       <h1 id="hero-title" class="hero__title">
         <span class="line"><span data-t="oben.titel1">Seductive</span></span>
         <span class="line"><span data-t="oben.titel2">Success</span></span>
       </h1>
       <div class="hero__foot reveal">
-        <p class="hero__date"><span data-t="oben.hinweis">Pre-order open</span> <span aria-hidden="true">·</span> <span class="hero__nopay" data-t="oben.hinweisGold">No payment now</span></p>
         <a class="btn btn--gold" href="#preorder"><span data-t="oben.knopf">Pre-order</span> <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <p class="hero__date"><span data-t="oben.hinweis">Pre-order open</span> <span aria-hidden="true">—</span> <span class="hero__nopay" data-t="oben.hinweisGold">No payment now</span></p>
       </div>
     </div>
-    <a class="scroll-hint" href="#countdown" aria-label="Scroll to countdown"><span></span></a>
+    <dl class="hero__facts">
+      <div><dt>Drop 01</dt><dd>Heavyweight tracksuit</dd></div>
+      <div><dt>Shop opens</dt><dd><span data-drop-date-long>05.01.2027 — 18:00</span></dd></div>
+      <div data-preis><dt>Drop 01 price</dt><dd data-preis-set>89,99 €</dd></div>
+    </dl>
   </section>
 
   <!-- 3. Countdown -->
   <section class="countdown" id="countdown" aria-labelledby="cd-title">
-    <div class="bg-accent" aria-hidden="true">
-      <img data-bild="hintergrund.countdown" src="img/bg-wall-800.webp" srcset="img/bg-wall-800.webp 800w, img/bg-wall-1600.webp 1600w" sizes="100vw" loading="lazy" alt="">
-    </div>
     <div class="wrap">
-      <p class="label reveal" id="cd-title" data-t="countdown.titel">The shop opens in</p>
+      <div class="cd-head">
+        <p class="label" id="cd-title" data-t="countdown.titel">The shop opens in</p>
+        <p class="cd__meta"><span data-drop-date-long>05.01.2027 — 18:00</span> · Berlin</p>
+      </div>
       <div class="cd" data-countdown role="timer" aria-live="off">
         <div class="cd__tile"><div class="cd__num" data-unit="d"><span>00</span></div><span class="cd__lbl">Days</span></div>
         <div class="cd__tile"><div class="cd__num" data-unit="h"><span>00</span></div><span class="cd__lbl">Hours</span></div>
-        <div class="cd__tile"><div class="cd__num" data-unit="m"><span>00</span></div><span class="cd__lbl">Min</span></div>
-        <div class="cd__tile"><div class="cd__num" data-unit="s"><span>00</span></div><span class="cd__lbl">Sec</span></div>
+        <div class="cd__tile"><div class="cd__num" data-unit="m"><span>00</span></div><span class="cd__lbl">Minutes</span></div>
+        <div class="cd__tile"><div class="cd__num" data-unit="s"><span>00</span></div><span class="cd__lbl">Seconds</span></div>
       </div>
-      <p class="cd__meta reveal"><span data-drop-date-long>05.01.2027 — 18:00</span> CET · Berlin</p>
       <div class="cd-live" hidden data-live>
         <h2 class="display-l"><span class="line"><span>The shop</span></span><span class="line"><span>is open</span></span></h2>
         <a class="btn btn--gold" href="#" data-shop-link>Enter the shop <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -181,6 +184,7 @@
           <fieldset class="field" data-size-field>
             <legend class="field__lbl">Size <button type="button" class="link" data-open="size-guide">Size guide</button></legend>
             <div class="chips">
+              <label class="chip"><input type="radio" name="size" value="XS"><span>XS</span></label>
               <label class="chip"><input type="radio" name="size" value="S"><span>S</span></label>
               <label class="chip"><input type="radio" name="size" value="M"><span>M</span></label>
               <label class="chip"><input type="radio" name="size" value="L"><span>L</span></label>
