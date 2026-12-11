@@ -18,7 +18,7 @@ MAILS = {
         punkte=[('Set', '89 €', 'Zip hoodie + wide-leg pants. Beanie free in your set color.'),
                 ('Zip Hoodie', '59 €', ''), ('Wide-Leg Pants', '39 €', '')],
         hinweis='Pick piece, color and size. You pay nothing now.',
-        knopf='SEE DROP 01', link=BASIS + '/?von=mail1', bild='hero-1.jpg',
+        knopf='SEE DROP 01', link=BASIS + '/?von=mail1',
     ),
     'mail-2': dict(
         betreff='1 hour. FIVR. Drop 01 opens at 18:00.',
@@ -28,7 +28,7 @@ MAILS = {
         text='At 18:00 (Berlin) the pre-order opens. It takes less than a minute, and you pay nothing now.',
         punkte=[('1', 'Piece', 'Set, Hoodie or Pants'), ('2', 'Color', 'Black, Navy, Burgundy or Grey'), ('3', 'Size', 'XS to XL')],
         hinweis='Open the page at 18:00 and reserve yours.',
-        knopf='GO TO FIVR.', link=BASIS + '/?von=mail2', bild='hero-2.jpg',
+        knopf='GO TO FIVR.', link=BASIS + '/?von=mail2',
     ),
 }
 
@@ -54,13 +54,12 @@ def html(m):
 <title>{m['betreff']}</title></head>
 <body style="margin:0;padding:0;background:#0e0e10">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:#0e0e10">{m['vorschau']}&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0e0e10" style="background:#0e0e10"><tr><td align="center" style="padding:24px 12px">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#0e0e10" style="background:#0e0e10"><tr><td align="center" style="padding:24px 12px 40px">
 <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
-<tr><td align="center" style="padding:8px 0 20px"><img src="{BASIS}/mail/logo.png" width="64" height="64" alt="FIVR." style="display:block;border:0"></td></tr>
-<tr><td align="center" style="font:500 12px/1 Menlo,Consolas,monospace;letter-spacing:3px;color:#c2a46b;padding-bottom:14px">{m['label']}</td></tr>
+<tr><td align="center" style="padding:36px 0 28px"><a href="{m['link']}"><img src="{BASIS}/mail/logo.png" width="96" height="96" alt="FIVR." style="display:block;border:0"></a></td></tr>
+<tr><td align="center" style="font:500 12px/1 Menlo,Consolas,monospace;letter-spacing:3px;color:#c2a46b;padding-bottom:18px">{m['label']}</td></tr>
 <tr><td align="center" style="font:400 54px/1.02 Anton,Impact,'Arial Narrow',sans-serif;text-transform:uppercase;color:#ecebe6;padding:0 8px 18px">{m['titel']}</td></tr>
-<tr><td align="center" style="font:400 16px/1.6 Arial,Helvetica,sans-serif;color:#c9c8c2;padding:0 16px 24px">{m['text']}</td></tr>
-<tr><td style="padding-bottom:24px"><a href="{m['link']}" style="text-decoration:none"><img src="{BASIS}/mail/{m['bild']}" width="600" alt="FIVR. Heavyweight Tracksuit" style="display:block;width:100%;height:auto;border:0;border-radius:14px"></a></td></tr>
+<tr><td align="center" style="font:400 16px/1.6 Arial,Helvetica,sans-serif;color:#c9c8c2;padding:0 16px 34px">{m['text']}</td></tr>
 <tr><td style="padding:0 8px 8px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{zeilen(m)}</table></td></tr>
 <tr><td align="center" style="font:400 15px/1.5 Arial,Helvetica,sans-serif;color:#ecebe6;padding:22px 8px 20px">{m['hinweis']}</td></tr>
 <tr><td align="center" style="padding-bottom:30px"><a href="{m['link']}" style="display:inline-block;background:#c2a46b;color:#141210;font:700 14px/1 Arial,Helvetica,sans-serif;letter-spacing:2px;text-decoration:none;padding:18px 40px;border-radius:999px">{m['knopf']}</a></td></tr>
