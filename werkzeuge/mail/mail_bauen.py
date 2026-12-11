@@ -64,7 +64,7 @@ def mail_1(m):
 {bild('m1-kopf.png', 'FIVR. Drop 01 · 18:00 · 12.12.2026', pad='0 0 30px', link=m['link'])}
 <tr><td align="center" style="font:500 12px/1 {F_MONO};letter-spacing:3px;color:#c2a46b;padding-bottom:14px">DROP 01 · PRE-ORDER</td></tr>
 <tr><td align="center" style="font:400 50px/1.04 {F_HEAD};text-transform:uppercase;color:#ecebe6;padding:0 8px 16px">It opens today.</td></tr>
-<tr><td align="center" style="font:400 16px/1.6 {F_TEXT};color:#c9c8c2;padding:0 20px 26px">The Heavyweight Tracksuit. 380 gsm, boxy zip hoodie and wide-leg pants. Pre-order opens at 18:00 (Berlin).</td></tr>
+<tr><td align="center" style="font:400 16px/1.6 {F_TEXT};color:#c9c8c2;padding:0 20px 26px">The Heavyweight Tracksuit. 420 gsm French terry, boxy zip hoodie and wide-leg pants. Pre-order opens at 18:00 (Berlin).</td></tr>
 {bild('m1-farben.png', 'Black, Navy, Burgundy, Grey', pad='0 0 22px')}
 <tr><td style="padding:0 12px 10px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0">{preise}</table></td></tr>
 <tr><td align="center" style="font:400 15px/1.5 {F_TEXT};color:#ecebe6;padding:22px 12px 20px">Pick piece, color and size. You pay nothing now.</td></tr>
