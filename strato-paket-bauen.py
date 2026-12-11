@@ -63,6 +63,8 @@ def build_main(out):
     copy_site(os.path.join(ROOT, 'fivr-prelaunch'), os.path.join(out, 'vorbestellung'), {
         'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '../';")],
     })
+    # Bilder für die Drop-E-Mails (werden in Brevo-Mails per https://fivr-clothing.com/mail/... eingebunden)
+    shutil.copytree(os.path.join(ROOT, 'mail-assets'), os.path.join(out, 'mail'), dirs_exist_ok=True)
     for f, og in [(os.path.join(out, 'index.html'), f'https://{DOMAIN}/img/og.jpg'),
                   (os.path.join(out, 'vorbestellung', 'index.html'), f'https://{DOMAIN}/vorbestellung/img/og.jpg')]:
         t = open(f, encoding='utf-8').read()
