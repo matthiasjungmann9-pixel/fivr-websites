@@ -79,7 +79,7 @@ def mail_2(m):
 <td style="padding:16px 18px 16px 12px;{'border-top:1px solid #2a2a2e;' if i else ''}"><div style="font:600 16px/1.3 {F_TEXT};color:#ecebe6">{a}</div><div style="font:400 14px/1.45 {F_TEXT};color:#9a99a0;margin-top:3px">{b}</div></td></tr>'''
                        for i, (a, b) in enumerate([('Piece', 'Set, Zip Hoodie or Wide-Leg Pants'),
                                                    ('Color', 'Black, Navy, Burgundy or Grey'),
-                                                   ('Size', 'XS to XL')]))
+                                                   ('Size', 'S to XL')]))
     return kopf(m) + f'''
 <tr><td style="padding:4px 4px 22px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td valign="middle"><img src="{IMG}logo.png" width="40" height="40" alt="FIVR." style="display:block;border:0"></td>
