@@ -58,8 +58,8 @@ def mail_1(m):
     preise = ''.join(f'''<tr>
 <td style="padding:14px 0;border-bottom:1px solid #2a2a2e"><div style="font:600 16px/1.3 {F_TEXT};color:#ecebe6">{a}</div>{f'<div style="font:400 14px/1.45 {F_TEXT};color:#9a99a0;margin-top:3px">{c}</div>' if c else ''}</td>
 <td align="right" valign="top" style="padding:14px 0;border-bottom:1px solid #2a2a2e;font:500 15px/1.4 {F_MONO};color:#c2a46b;white-space:nowrap">{b}</td></tr>'''
-                     for a, b, c in [('Set', '89 €', 'Zip hoodie + wide-leg pants. Beanie free in your set color.'),
-                                     ('Zip Hoodie', '59 €', ''), ('Wide-Leg Pants', '39 €', '')])
+                     for a, b, c in [('Set', '89,99 €', 'Zip hoodie + wide-leg pants. Beanie free in your set color.'),
+                                     ('Zip Hoodie', '44,99 €', ''), ('Wide-Leg Pants', '34,99 €', '')])
     return kopf(m) + f'''
 {bild('m1-kopf.png', 'FIVR. Drop 01 · 18:00 · 12.12.2026', pad='0 0 30px', link=m['link'])}
 <tr><td align="center" style="font:500 12px/1 {F_MONO};letter-spacing:3px;color:#c2a46b;padding-bottom:14px">DROP 01 · PRE-ORDER</td></tr>
