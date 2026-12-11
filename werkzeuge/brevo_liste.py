@@ -7,9 +7,9 @@ Aufruf:  python3 werkzeuge/brevo_liste.py ZIEL.json
 Liest die Brevo-Listen „Coming soon“ (#3) und „Vorbestellung“ (#4) und schreibt sie als JSON
 im Format, das werkzeuge/anmeldungen/index.html anzeigt.
 
-Der API-Schlüssel steht NICHT hier und gehört nie ins Repository: In der Cloud-Umgebung
-„fivr-websites“ ist er als Network secret für api.brevo.com hinterlegt (Header „api-key“)
-und wird automatisch eingesetzt. Die Liste enthält personenbezogene Daten und wird
+Der API-Schlüssel gehört nie ins Repository. Codex stellt ihn als BREVO_API_KEY bereit.
+Ohne diese Variable sendet das Skript den bisherigen Platzhalter, den das Network secret
+der Claude-Umgebung im Header „api-key“ ersetzt. Die Liste enthält personenbezogene Daten und wird
 deshalb ebenfalls NIE ins Repository geschrieben (nur in den Scratchpad / ins private Artifact).
 """
 import datetime, json, os, re, sys, urllib.error, urllib.request
@@ -36,10 +36,11 @@ def umfrage_config():
 
 def hole(list_id):
     kontakte, offset = [], 0
+    api_key = os.environ.get('BREVO_API_KEY', 'wird-in-der-umgebung-ersetzt')
     while True:
         url = f'{API}/contacts/lists/{list_id}/contacts?limit=500&offset={offset}&sort=desc'
         req = urllib.request.Request(url, headers={'accept': 'application/json',
-                                                   'api-key': 'wird-in-der-umgebung-ersetzt'})
+                                                   'api-key': api_key})
         with urllib.request.urlopen(req, timeout=30) as r:
             d = json.load(r)
         teil = d.get('contacts') or []

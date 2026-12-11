@@ -34,6 +34,10 @@ Lass dir **nie** Schlüssel oder Passwörter in den Chat schreiben, sondern verw
 9. Optional für Hilfe per **Bildschirmsteuerung** (Brevo, STRATO): Claude-Desktop-App am PC, dort „Computer use“ einschalten,
    und die Chrome-Erweiterung „Claude in Chrome“ installieren.
 
+**Codex:** In der Codex-Cloud-Umgebung `fivr-websites` das HTTP-Secret `BREVO_API_KEY`
+nur für `api.brevo.com` hinterlegen. Erlaubte Domains sind `fivr-clothing.com`,
+`api.brevo.com` und `ed8cd1ec.sibforms.com`. API-Schlüssel gehören niemals ins Repository.
+
 ### Starttext für den ersten Chat
 
 ```
