@@ -100,6 +100,9 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 - Änderungen **committen und auf `main` pushen**. GitHub Pages veröffentlicht `main` automatisch (1–2 Minuten):
   https://fivr-clothing.com/ (Übersicht: /uebersicht/)
 - Vor dem Arbeiten `git pull` (der Bild-Editor schreibt direkt auf `main`).
+- **Codex arbeitet parallel:** Der Betreiber bearbeitet das Repository abwechselnd mit Claude und mit Codex
+  (ChatGPT, Cloud-Umgebung `fivr-websites`, Regeln in `AGENTS.md`). Beide schreiben auf `main`, daher immer erst
+  `git pull`. Die geplanten Claude-Aufgaben bleiben bei Claude.
 - **Veröffentlichung ist automatisch:** Bei jedem Push auf `main` baut `.github/workflows/pages.yml` mit
   `python strato-paket-bauen.py --pages` die Website und stellt sie auf GitHub Pages / fivr-clothing.com:
   `/` = Coming soon, `/vorbestellung/` = Vorbestellung, `/uebersicht/` = Linkübersicht, dazu `/bearbeiten/`, `/fivr-shop/` usw.
