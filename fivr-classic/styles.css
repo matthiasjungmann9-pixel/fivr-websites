@@ -251,8 +251,8 @@ input[aria-invalid=true]{border-bottom-color:#c96a5a}
 .story-grid{display:grid;gap:48px;align-items:center}
 @media (min-width:960px){.story-grid{grid-template-columns:1fr 1fr;gap:80px}}
 .story-visual{display:grid;justify-items:center;gap:18px}
-.story-clover{width:min(78vw,460px);height:min(78vw,460px);overflow:visible}
-.sleaf{fill:transparent;stroke:var(--line-2);stroke-width:.35;cursor:pointer;transition:fill 1.1s var(--ease),stroke .6s,opacity .6s;outline:none}
+.story-clover{width:68%;height:68%;overflow:visible}
+.sleaf{fill:transparent;stroke:var(--line-2);stroke-width:.35;cursor:pointer;transform-origin:0 0;transition:fill 1.1s var(--ease),stroke .6s,opacity .6s,transform .9s var(--ease);transition-delay:0s,0s,0s,calc(var(--i) * .11s);outline:none}
 .sleaf.on{fill:var(--text);stroke:transparent}
 .sleaf.gold.on{fill:var(--gold)}
 .story-clover.focus .sleaf.on:not(.active){opacity:.25}
@@ -451,12 +451,56 @@ th{color:var(--muted);font-weight:400;font-size:10px;letter-spacing:.12em;text-t
 #rs-empty-cta{margin-top:20px}
 .menu-main--sm a{font-size:26px;min-height:48px}
 
+
+/* ===== Logo-Spielereien ===== */
+.view{overflow-x:clip}
+.story-visual{overflow:hidden;padding:8px 0}
+.lf{transform-origin:0 0}
+/* Kopf: Kleeblatt dreht sich mit dem Scrollen und bei jedem Seitenwechsel um ein Blatt */
+.brand-clover{overflow:visible}
+.brand-clover .spin{transform-origin:0 0;transform:rotate(var(--rot,0deg));transition:transform .9s var(--ease)}
+.bloom .lf,.brand-clover .lf{transition:transform .6s var(--ease);transition-delay:calc(var(--i) * .03s)}
+@media (hover:hover){.brand:hover .lf,.bloom:hover .lf{transform:translateY(-7px)}}
+.brand:active .lf{transform:translateY(-7px)}
+.brand-clover.pop .lf{animation:pop .7s var(--ease) both;animation-delay:calc(var(--i) * .05s)}
+@keyframes pop{40%{transform:translateY(-12px) scale(1.08)}}
+/* Hero: großes Kleeblatt zeichnet sich und dreht sich langsam */
+.hero-mark{position:absolute;z-index:1;pointer-events:none;width:min(125vw,820px);aspect-ratio:1;right:-46%;top:6%;fill:none;stroke:var(--text);stroke-width:.22;opacity:.28;overflow:visible}
+.hero-mark .hm-rot{transform-origin:0 0;animation:spin 140s linear infinite}
+.js .hero-mark .lf{stroke-dasharray:260;stroke-dashoffset:260}
+.hero.go .hero-mark .lf{animation:draw 2.8s var(--ease-io) forwards;animation-delay:calc(.2s + var(--i) * .22s)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (min-width:900px){.hero-mark{width:58vw;right:auto;left:22%;top:50%;translate:-50% -50%;opacity:.2}}
+/* Zitat: Kleeblatt dreht sich beim Erscheinen auf */
+.js .quote-clover.rv{transform:rotate(-216deg) scale(.4);transition:opacity 1.2s var(--ease),transform 1.8s var(--ease)}
+.js .quote-clover.rv.in{transform:none}
+.quote-clover{width:56px;height:56px;overflow:visible}
+/* Footer */
+.foot-clover{overflow:visible}
+/* Story: Bühne mit Wort-Ring */
+.story-stage{position:relative;width:min(86vw,520px);aspect-ratio:1;display:grid;place-items:center}
+.story-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:spin 80s linear infinite reverse}
+.story-ring text{font-family:var(--f-mono);font-size:6.4px;letter-spacing:.28em;text-transform:uppercase;fill:var(--muted)}
+.story-ring tspan{transition:fill .5s}
+.story-ring tspan.on{fill:var(--text)}
+.story-ring tspan.on.g{fill:var(--gold)}
+.story-rot{transform-origin:0 0;transform:rotate(var(--tilt,0deg));transition:transform 1s var(--ease)}
+.story-clover.assemble .sleaf{transform:translateY(-58px) scale(.35);opacity:0}
+.sleaf.active{transform:translateY(-6px) scale(1.03)}
+@media (hover:hover){.sleaf:hover{transform:translateY(-3px)}}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .view.enter{animation:none}
+  .js .hero-mark .lf{stroke-dashoffset:0}
+  .js .quote-clover.rv{transform:none}
+  .story-clover.assemble .sleaf{transform:none;opacity:1}
   .js .rv,.js .mask,.js .mask img,.js .hero-title .line>span{opacity:1!important;transform:none!important;clip-path:none!important}
   .intro{display:none!important}
   .intro-clover use,.success-clover use{opacity:1}
 }
+.h1.story-title{font-size:clamp(40px,5vw,80px)}
+@media (max-width:899px){.hero-mark{opacity:.18;top:22%;right:-58%}}

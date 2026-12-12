@@ -98,6 +98,24 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     tick(); setInterval(tick, 1000);
   })();
 
+  let lastView = null;
+  /* ===== Logo im Kopf: dreht mit dem Scrollen, ein Blatt weiter bei jedem Seitenwechsel ===== */
+  const brandClover = $('.brand-clover'), brandSpin = $('.brand-clover .spin');
+  let turns = 0, tilt = 0, rotQueued = false;
+  function setRot() {
+    rotQueued = false;
+    if (RM) return;
+    brandSpin.style.setProperty('--rot', (turns + scrollY * 0.12) + 'deg');
+    const sr = $('.story-rot');
+    if (sr && lastView === 'story') sr.style.setProperty('--tilt', (tilt + scrollY * 0.05) + 'deg');
+  }
+  const queueRot = () => { if (!rotQueued) { rotQueued = true; requestAnimationFrame(setRot); } };
+  addEventListener('scroll', queueRot, { passive: true });
+  function logoTurn(deg, pop) {
+    turns += deg; queueRot();
+    if (pop && !RM) { brandClover.classList.remove('pop'); void brandClover.getBoundingClientRect(); brandClover.classList.add('pop'); }
+  }
+
   /* ===== Navigation dunkel beim Scrollen ===== */
   new IntersectionObserver(([e]) => $('#head').classList.toggle('scrolled', !e.isIntersecting)).observe($('#top-sentinel'));
 
@@ -139,7 +157,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   function addToBag(item) {
     if (bag.some((b) => keyOf(b) === keyOf(item))) { toast(T.tracksuit.doppelt); return false; }
     if (bag.length >= MAX_ITEMS) { toast(T.tracksuit.voll); return false; }
-    bag.push(item); renderBag();
+    bag.push(item); renderBag(); logoTurn(360, true);
     const c = $('#bag-count'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
     return true;
   }
@@ -338,7 +356,15 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const names = T.story.blaetter;
     wrap.innerHTML = names.map((n, i) => `<button type="button" class="leaf-btn${i === 4 ? ' g' : ''}" aria-pressed="false" data-i="${i}">${esc(n)}</button>`).join('');
     const btns = $$('.leaf-btn', wrap);
+    const ring = $('#ring-text');
+    ring.innerHTML = names.map((n, i) => `<tspan data-w="${i}"${i === 4 ? ' class="g"' : ''}>${esc(n)}</tspan> · `).join('');
+    ring.setAttribute('textLength', '548'); ring.setAttribute('lengthAdjust', 'spacing');
+    const words = $$('tspan', ring);
+    const stage = $('#story-stage');
+    stage.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse') return; const r = stage.getBoundingClientRect(); tilt = ((e.clientX - r.left) / r.width - 0.5) * 26; queueRot(); });
+    stage.addEventListener('pointerleave', () => { tilt = 0; queueRot(); });
     function pick(i) {
+      words.forEach((w, k) => w.classList.toggle('on', k === i));
       leaves.forEach((l, k) => { l.classList.add('on'); l.classList.toggle('active', k === i); });
       svg.classList.add('focus');
       btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
@@ -355,9 +381,13 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       play() {   // beim Öffnen der Seite: Blätter füllen sich nacheinander
         timers.forEach(clearTimeout); timers = [];
         svg.classList.remove('focus'); btns.forEach((b) => b.setAttribute('aria-pressed', 'false'));
-        leaves.forEach((l) => l.classList.remove('on', 'active'));
+        leaves.forEach((l) => l.classList.remove('on', 'active')); words.forEach((w) => w.classList.remove('on'));
         word.textContent = T.story.hint; word.classList.add('mono'); word.classList.remove('gold');
-        leaves.forEach((l, i) => timers.push(setTimeout(() => l.classList.add('on'), RM ? 0 : 400 + i * 380)));
+        if (!RM) {   // Blätter fliegen von außen herein und setzen sich zusammen
+          svg.classList.add('assemble'); void svg.getBoundingClientRect();
+          requestAnimationFrame(() => requestAnimationFrame(() => svg.classList.remove('assemble')));
+        }
+        leaves.forEach((l, i) => timers.push(setTimeout(() => { l.classList.add('on'); words[i].classList.add('on'); setTimeout(() => words[i].classList.remove('on'), 700); }, RM ? 0 : 1100 + i * 320)));
       },
     };
   })();
@@ -480,10 +510,10 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       else if (!on) v.hidden = true;
     });
   }
-  let lastView = null;
   function route() {
     const h = location.hash || '#/';
     if (!h.startsWith('#/')) return;   // z. B. #main
+    if (lastView) logoTurn(72);
     let m;
     if ((m = h.match(/^#\/p\/(hoodie|pants|beanie)-(black|navy|burgundy|grey)$/))) {
       const [, type, color] = m;

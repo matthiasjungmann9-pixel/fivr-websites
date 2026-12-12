@@ -46,7 +46,7 @@
       <span class="burger" aria-hidden="true"><i></i><i></i></span>
     </button>
     <a class="brand" href="#/" data-t-aria="nav.home">
-      <svg class="brand-clover" aria-hidden="true"><use href="#clover"/></svg><span class="brand-word">FIVR.</span>
+      <svg class="brand-clover" viewBox="-60 -60 120 120" aria-hidden="true"><g class="spin"><g transform="rotate(0)"><use href="#leaf" class="lf" style="--i:0"/></g><g transform="rotate(72)"><use href="#leaf" class="lf" style="--i:1"/></g><g transform="rotate(144)"><use href="#leaf" class="lf" style="--i:2"/></g><g transform="rotate(216)"><use href="#leaf" class="lf" style="--i:3"/></g><g transform="rotate(288)"><use href="#leaf" class="lf" style="--i:4"/></g></g></svg><span class="brand-word">FIVR.</span>
     </a>
     <button class="icon-btn bag-btn" type="button" data-open="dlg-bag" aria-haspopup="dialog" data-t-aria="nav.bag">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
@@ -61,6 +61,7 @@
 <div class="view" data-view="home">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-media"><img id="hero-img" class="hero-img" alt="" fetchpriority="high" decoding="async"></div>
+    <svg class="hero-mark" viewBox="-60 -60 120 120" aria-hidden="true"><g class="hm-rot"><g transform="rotate(0)"><use href="#leaf" class="lf" style="--i:0"/></g><g transform="rotate(72)"><use href="#leaf" class="lf" style="--i:1"/></g><g transform="rotate(144)"><use href="#leaf" class="lf" style="--i:2"/></g><g transform="rotate(216)"><use href="#leaf" class="lf" style="--i:3"/></g><g transform="rotate(288)"><use href="#leaf" class="lf" style="--i:4"/></g></g></svg>
     <div class="hero-copy wrap">
       <p class="kicker mono rv" data-t="hero.kicker"></p>
       <h1 id="hero-title" class="display hero-title">
@@ -93,7 +94,7 @@
 
   <section class="block quote" aria-label="Story">
     <div class="wrap quote-in rv">
-      <svg class="quote-clover" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#leaf"/><use href="#leaf" transform="rotate(72)"/><use href="#leaf" transform="rotate(144)"/><use href="#leaf" transform="rotate(216)"/><use href="#leaf" transform="rotate(288)"/></svg>
+      <svg class="quote-clover bloom rv" viewBox="-60 -60 120 120" aria-hidden="true"><g transform="rotate(0)"><use href="#leaf" class="lf" style="--i:0"/></g><g transform="rotate(72)"><use href="#leaf" class="lf" style="--i:1"/></g><g transform="rotate(144)"><use href="#leaf" class="lf" style="--i:2"/></g><g transform="rotate(216)"><use href="#leaf" class="lf" style="--i:3"/></g><g transform="rotate(288)"><use href="#leaf" class="lf" style="--i:4"/></g></svg>
       <p class="display quote-text" data-t="quote.text"></p>
       <a class="more mono" href="#/story"><span data-t="quote.link"></span> <span aria-hidden="true">→</span></a>
     </div>
@@ -121,13 +122,12 @@
 <div class="view page" data-view="story" hidden>
   <section class="wrap story-grid">
     <div class="story-visual">
+      <div class="story-stage" id="story-stage">
       <svg class="story-clover" viewBox="-60 -60 120 120" role="group" aria-label="Five leaf clover">
-        <use href="#leaf" class="sleaf" data-i="0"/>
-        <use href="#leaf" class="sleaf" data-i="1" transform="rotate(72)"/>
-        <use href="#leaf" class="sleaf" data-i="2" transform="rotate(144)"/>
-        <use href="#leaf" class="sleaf" data-i="3" transform="rotate(216)"/>
-        <use href="#leaf" class="sleaf gold" data-i="4" transform="rotate(288)"/>
+        <g class="story-rot"><g transform="rotate(0)"><use href="#leaf" class="sleaf" style="--i:0" data-i="0"/></g><g transform="rotate(72)"><use href="#leaf" class="sleaf" style="--i:1" data-i="1"/></g><g transform="rotate(144)"><use href="#leaf" class="sleaf" style="--i:2" data-i="2"/></g><g transform="rotate(216)"><use href="#leaf" class="sleaf" style="--i:3" data-i="3"/></g><g transform="rotate(288)"><use href="#leaf" class="sleaf gold" style="--i:4" data-i="4"/></g></g>
       </svg>
+      <svg class="story-ring" viewBox="-100 -100 200 200" aria-hidden="true"><defs><path id="ringpath" d="M0,-88 a88,88 0 1,1 0,176 a88,88 0 1,1 0,-176"/></defs><text><textPath href="#ringpath" id="ring-text"></textPath></text></svg>
+      </div>
       <p class="story-word display" id="story-word" aria-live="polite"></p>
       <div class="leaf-btns" id="leaf-btns"></div>
     </div>
@@ -212,7 +212,7 @@
 <footer class="foot">
   <div class="wrap">
     <div class="foot-brand">
-      <svg class="foot-clover" aria-hidden="true"><use href="#clover"/></svg>
+      <svg class="foot-clover bloom" viewBox="-60 -60 120 120" aria-hidden="true"><g transform="rotate(0)"><use href="#leaf" class="lf" style="--i:0"/></g><g transform="rotate(72)"><use href="#leaf" class="lf" style="--i:1"/></g><g transform="rotate(144)"><use href="#leaf" class="lf" style="--i:2"/></g><g transform="rotate(216)"><use href="#leaf" class="lf" style="--i:3"/></g><g transform="rotate(288)"><use href="#leaf" class="lf" style="--i:4"/></g></svg>
       <span class="display foot-word">FIVR.</span>
       <span class="mono foot-claim" data-t="footer.claim"></span>
     </div>
