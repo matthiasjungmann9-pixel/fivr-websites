@@ -40,6 +40,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   const cname = (c) => T.farben[c].name;
   const short = (c) => cname(c).split(' ').pop();               // „Midnight Navy“ -> „Navy“
   const TITLE = 'FIVR. — Seductive Success · Drop 01';
+  const SHOP_TXT = new Date(SHOP_DATE).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric' }) + ', 18:00';
 
   /* ===== Bilder ===== */
   const srcset = (base) => `${base}-800.webp 800w, ${base}-1600.webp 1600w`;
@@ -85,8 +86,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     function tick() {
       const now = Date.now();
       let target, label;
-      if (now < open) { target = open; label = T.bar.vorOpen; }
-      else if (now < shop) { target = shop; label = T.bar.live; }
+      if (now < shop) { target = shop; label = T.bar.live; }   // Timer immer bis zum Shop-Start (Drop 01)
       else { lab.textContent = T.bar.offen; tim.textContent = ''; $('#splash-cd-label').textContent = T.bar.offen; $('#splash-cd').textContent = ''; return; }
       let s = Math.max(0, Math.floor((target - now) / 1000));
       const d = Math.floor(s / 86400); s -= d * 86400;
@@ -95,6 +95,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       if (lab.textContent !== label) lab.textContent = label;
       tim.textContent = `${d}d ${p(h)}h ${p(m)}m ${p(s)}s`;
       $('#splash-cd-label').textContent = label; $('#splash-cd').textContent = tim.textContent;
+      $$('[data-cd-shop]').forEach((el) => { el.textContent = tim.textContent; });
     }
     tick(); setInterval(tick, 1000);
   })();
@@ -209,6 +210,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const Tag = opts.h1 ? 'h1' : 'h2';
     root.innerHTML = `
       <div class="gallery">
+        <span class="g-badge mono" aria-hidden="true"><i></i>${esc(T.tracksuit.badge)}</span>
         <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">
           ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(B[v][st.color], SZ)} alt="${esc(altFor(type, st.color, v))}" ${opts.eager && i === 0 ? '' : 'loading="lazy"'} decoding="async" width="1280" height="1600"></button>`).join('')}
         </div>
@@ -240,6 +242,11 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         <div class="price-row rv c-price"><span class="price">${eur(priceOf(type))}</span>${isSet ? `<span class="price-tag mono">Drop 01</span><span class="price-hint mono">${esc(T.allgemein.regulaer + ' ' + eur(T.preise.setRegulaer))}</span>` : ''}</div>
         <p class="tax rv c-tax" lang="de">${esc(T.allgemein.steuer)}</p>
         ${isSet ? `<div class="beanie rv c-beanie"><div class="beanie-img"><img src="${B.beanie[st.color]}-800.webp" alt="" loading="lazy" width="64" height="80"></div><div><b><span class="gold-dot" aria-hidden="true"></span>${esc(T.tracksuit.beanie)}</b><span class="bn-txt">${esc(T.tracksuit.beanieIn)} ${esc(cname(st.color))}</span></div></div>` : ''}
+        <div class="res-note rv">
+          <p class="mono res-tag"><i aria-hidden="true"></i>${esc(T.tracksuit.nurReservierung)}</p>
+          <p class="res-text">${esc(T.tracksuit.resText.replace('{shop}', SHOP_TXT))}</p>
+          <p class="mono res-cd">${esc(T.tracksuit.shopIn)} <b data-cd-shop>&nbsp;</b></p>
+        </div>
         <div class="rv cta-wrap c-cta">
           <button type="button" class="btn btn-light btn-block reserve-btn"><span>${esc(T.tracksuit.cta)}</span><span class="arrow" aria-hidden="true">→</span></button>
           <p class="cta-note">${esc(T.tracksuit.note)}</p>

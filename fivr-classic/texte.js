@@ -28,12 +28,11 @@ window.FIVR_TEXTE = {
     regulaer: 'Regular price after Drop 01:'
   },
   bar: {
-    vorOpen: 'Pre-order opens in',
-    live: 'Pre-order live · Shop opens in',
+    live: 'Reserve now · Shop opens in',
     offen: 'The shop is open.'
   },
   nav: {
-    menu: 'Menu', bag: 'Bag', home: 'FIVR. home', close: 'Close',
+    menu: 'Menu', bag: 'Reservation', home: 'FIVR. home', close: 'Close',
     gShop: 'Shop', gExplore: 'Explore', gService: 'Service', gLegal: 'Legal',
     tracksuit: 'Tracksuit', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
     lookbook: 'Lookbook', story: 'Story', reserve: 'Reservation',
@@ -44,17 +43,21 @@ window.FIVR_TEXTE = {
   hero: {
     kicker: 'Drop 01 — Five Leaf Clover',
     l1: 'Seductive', l2: 'Success',
-    cta: 'Shop the drop'
+    cta: 'Reserve yours'
   },
   tracksuit: {
-    kicker: 'Drop 01 · The set',
+    kicker: 'Pre-order · Drop 01',
+    badge: 'Pre-order · No payment today',
+    nurReservierung: 'Reservation only',
+    resText: 'Reserve today, pay nothing. You complete your order when the shop opens on {shop}.',
+    shopIn: 'Shop opens in',
     farbe: 'Color', groesse: 'Size', fit: 'Find your fit', onesize: 'One size',
     pick: 'Pick your size.',
     beanie: 'Free beanie included',
     beanieIn: 'in',
-    cta: 'Add to bag',
-    note: 'Free and non-binding. Pay at launch.',
-    added: 'Added to your bag.',
+    cta: 'Reserve yours',
+    note: 'Free and non-binding. No payment today.',
+    added: 'Added to your reservation.',
     voll: 'Your bag holds up to 3 pieces.',
     doppelt: 'Already in your bag.',
     ansichten: { set: 'Product', hoodie: 'Hoodie', pants: 'Pants', beanie: 'Beanie', model: 'Model', ruecken: 'Back', strasse: 'Street' },
@@ -135,9 +138,9 @@ window.FIVR_TEXTE = {
     setCta: 'View the tracksuit'
   },
   bag: {
-    titel: 'Your bag', leer: 'Your bag is empty.',
-    weiter: 'Continue shopping', abschliessen: 'Complete reservation',
-    max: 'Up to 3 pieces per reservation · No payment now'
+    titel: 'Your reservation', leer: 'Nothing reserved yet.',
+    weiter: 'Keep browsing', abschliessen: 'Complete reservation',
+    max: 'Up to 3 pieces · No payment today · Pay when the shop opens'
   },
   size: {
     titel: 'Size guide',
