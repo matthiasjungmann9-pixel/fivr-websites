@@ -72,12 +72,12 @@
       surf += (dot(dayC, vec3(.3, .55, .15)) * .035 + cloud * .045) * vec3(.5, .66, 1.) * night;
       // Dämmerung (rötlicher Saum)
       float tw = exp(-pow((NL0 + .02) / .06, 2.));
-      surf += vec3(.5, .16, .04) * tw * .06;
+      surf += vec3(.5, .16, .04) * tw * .04 * smoothstep(-.08, 0., NL0);
       // Atmosphäre auf der Kugel (Streulicht zum Rand hin)
       float mu = max(n.z, .02);
       float scat = 1. - exp(-.028 / mu);
-      float lit = smoothstep(-.2, .5, NL0);
-      vec3 atmC = mix(vec3(.9, .4, .15) * .5, vec3(.25, .52, 1.), smoothstep(-.1, .15, NL0));
+      float lit = smoothstep(-.06, .5, NL0);
+      vec3 atmC = mix(vec3(.9, .4, .15) * .4, vec3(.25, .52, 1.), smoothstep(-.02, .18, NL0));
       surf = surf * (1. - scat * .5) + atmC * scat * lit * 1.25;
       col = surf; a = 1.;
     }
