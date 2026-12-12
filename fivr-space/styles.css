@@ -32,6 +32,10 @@ body.locked{overflow:hidden}
 @keyframes flare{50%{opacity:.55;transform:scaleX(.8)}}
 .gate.gone .horizon{transform:translate(-50%,60vh);transition:transform 1.4s var(--io)}
 
+.earth{position:absolute;left:0;z-index:-1;width:100%;pointer-events:none;animation:earthIn 2.6s var(--ease) both}
+@keyframes earthIn{from{transform:translateY(22vh);opacity:.2}}
+.gate.gone .earth{transform:translateY(70vh);transition:transform 1.4s var(--io)}
+
 /* Knöpfe */
 .btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 30px;font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.2em;text-transform:uppercase;overflow:hidden;isolation:isolate;border-radius:999px;transition:transform .3s var(--ease)}
 .btn i{font-style:normal;transition:transform .5s var(--ease)}

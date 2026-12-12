@@ -111,6 +111,97 @@
   }
   requestAnimationFrame(frame);
 
+  /* ---------- Erde aus dem Orbit (einmal gezeichnet): Kontinente, Wolken, Stadtlichter, Atmosphäre, Sonnenaufgang ---------- */
+  const earthCv = $('#earth');
+  function drawEarth() {
+    if (!earthCv) return;
+    const EW = innerWidth, EH = innerHeight, mob = EW < 760;
+    const D = Math.min(mob ? 1.25 : 1.5, devicePixelRatio || 1);
+    const R = mob ? EW * 2.1 : Math.max(EW * 1.55, 1500), top = EH * (mob ? .76 : .74), CX = EW * .5, CY = top + R;
+    const y0 = top - 140, h = EH - y0;
+    earthCv.width = Math.round(EW * D); earthCv.height = Math.round(h * D);
+    earthCv.style.top = y0 + 'px'; earthCv.style.height = h + 'px';
+    const g = earthCv.getContext('2d'), w = earthCv.width, hh = earthCv.height;
+    // Rauschen (Value Noise, mehrere Lagen)
+    const P = new Uint8Array(512); { const p = [...Array(256).keys()]; let s = 1337; for (let i = 255; i > 0; i--) { s = (s * 16807) % 2147483647; const j = s % (i + 1); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) P[i] = p[i & 255]; }
+    const fade = (t) => t * t * (3 - 2 * t), lerp = (a, b, t) => a + (b - a) * t;
+    const vn = (x, y, z) => { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), fx = fade(x - X), fy = fade(y - Y), fz = fade(z - Z);
+      const h3 = (a, b, c) => P[(P[(P[a & 255] + b) & 255] + c) & 255] / 255;
+      return lerp(lerp(lerp(h3(X, Y, Z), h3(X + 1, Y, Z), fx), lerp(h3(X, Y + 1, Z), h3(X + 1, Y + 1, Z), fx), fy),
+        lerp(lerp(h3(X, Y, Z + 1), h3(X + 1, Y, Z + 1), fx), lerp(h3(X, Y + 1, Z + 1), h3(X + 1, Y + 1, Z + 1), fx), fy), fz); };
+    const fbm = (x, y, z, o) => { let a = .5, f = 1, s = 0; for (let i = 0; i < o; i++) { s += a * vn(x * f, y * f, z * f); f *= 2.03; a *= .5; } return s; };
+    const img = g.createImageData(w, hh), d = img.data;
+    const sun = [.95, .12, -.32]; { const l = Math.hypot(...sun); sun[0] /= l; sun[1] /= l; sun[2] /= l; }
+    const tilt = 1.18, ct = Math.cos(tilt), st = Math.sin(tilt);
+    const city = [];
+    for (let py = 0; py < hh; py++) {
+      const Y = y0 + py / D;
+      for (let px = 0; px < w; px++) {
+        const X = px / D, nx = (X - CX) / R, ny = (Y - CY) / R, q = nx * nx + ny * ny;
+        if (q > 1) continue;
+        const nz = Math.sqrt(1 - q);
+        // Kugelpunkt, gekippt, damit der Rand wie der Blick über den Horizont wirkt
+        const yy = -ny, x3 = nx, y3 = yy * ct - nz * st, z3 = yy * st + nz * ct;
+        const s3 = 2.6;
+        const land = fbm(x3 * s3 + 11, y3 * s3, z3 * s3, 6) + .03;
+        const cloud = fbm(x3 * 6 + 40, y3 * 9, z3 * 6, 5);
+        const isLand = land > .52;
+        // Licht: Tag/Nacht mit weichem Übergang
+        const lit = nx * sun[0] + (-ny) * sun[1] + nz * sun[2];
+        const day = Math.min(1, Math.max(0, (lit + .08) / .32));
+        const rim = Math.pow(1 - nz, 7);
+        let r, gg, b;
+        if (isLand) { const t = Math.min(1, (land - .52) * 6); r = lerp(52, 96, t); gg = lerp(60, 74, t); b = lerp(36, 46, t); }
+        else { const t = Math.min(1, (.52 - land) * 4); r = lerp(10, 3, t); gg = lerp(32, 16, t); b = lerp(70, 44, t); }
+        const cl = Math.max(0, (cloud - .5) * 2.6);
+        r = lerp(r, 235, Math.min(.85, cl)); gg = lerp(gg, 238, Math.min(.85, cl)); b = lerp(b, 245, Math.min(.85, cl));
+        // Nachtseite sehr dunkel, Tagseite hell
+        const night = .035 + .03 * cl;
+        r *= lerp(night, 1, day); gg *= lerp(night, 1, day); b *= lerp(night, 1, day);
+        // Dämmerung: warmer Saum an der Tag-Nacht-Grenze
+        const dusk = Math.max(0, 1 - Math.abs(lit + .01) / .05) * (.25 + .5 * rim);
+        r += 90 * dusk; gg += 38 * dusk; b += 12 * dusk;
+        // Atmosphäre am Rand (blau)
+        const rimL = rim * (.35 + .65 * Math.max(0, lit + .3));
+        r = lerp(r, 60, rimL * .7); gg = lerp(gg, 120, rimL * .7); b = lerp(b, 255, rimL * .8);
+        const i = (py * w + px) * 4; d[i] = r; d[i + 1] = gg; d[i + 2] = b; d[i + 3] = 255;
+        // Stadtlichter auf Land in der Nacht (nicht unter dichten Wolken)
+        if (isLand && day < .2 && cl < .4 && (px & 1) === 0 && (py & 1) === 0) {
+          const dens = fbm(x3 * 30 + 7, y3 * 30, z3 * 30, 3);
+          if (dens > .48 && Math.random() < (dens - .48) * 4 * (1 - rim)) city.push([X, Y, Math.random()]);
+        }
+      }
+    }
+    g.putImageData(img, 0, 0);
+    g.setTransform(D, 0, 0, D, 0, -y0 * D);
+    // Stadtlichter mit leichtem Glühen
+    g.globalCompositeOperation = 'lighter';
+    for (const [x, y, k] of city) {
+      g.globalAlpha = .35 + .5 * k; g.fillStyle = k > .85 ? '#fff1c9' : '#ffb85c'; g.fillRect(x, y, k > .7 ? 1.3 : .9, .9);
+      if (k > .93) { const gr = g.createRadialGradient(x, y, 0, x, y, 4); gr.addColorStop(0, 'rgba(255,190,110,.35)'); gr.addColorStop(1, 'rgba(255,190,110,0)'); g.fillStyle = gr; g.fillRect(x - 4, y - 4, 8, 8); }
+    }
+    // Atmosphären-Saum außen (mehrere Lagen, zur Sonne hin heller)
+    const sunAng = -Math.PI / 2 + .55;
+    for (let k = 0; k < 26; k++) {
+      const t = k / 25, rr = R + t * (mob ? 26 : 46);
+      g.globalAlpha = Math.pow(1 - t, 2.2) * .55;
+      const grd = g.createLinearGradient(CX - R * .45, top, CX + R * .45, top);
+      grd.addColorStop(0, 'rgba(60,110,255,.5)'); grd.addColorStop(.62, 'rgba(110,170,255,1)'); grd.addColorStop(.8, 'rgba(255,220,180,1)'); grd.addColorStop(1, 'rgba(110,170,255,.7)');
+      g.strokeStyle = grd; g.lineWidth = 2.2; g.beginPath(); g.arc(CX, CY, rr, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    }
+    g.globalAlpha = .95; g.strokeStyle = 'rgba(190,220,255,.9)'; g.lineWidth = 1.1; g.beginPath(); g.arc(CX, CY, R + .5, Math.PI * 1.15, Math.PI * 1.85); g.stroke();
+    // Sonnenaufgang am Rand
+    const sxp = CX + Math.cos(sunAng) * R, syp = CY + Math.sin(sunAng) * R;
+    let gr = g.createRadialGradient(sxp, syp, 0, sxp, syp, mob ? 160 : 300);
+    gr.addColorStop(0, 'rgba(255,255,255,.95)'); gr.addColorStop(.05, 'rgba(255,240,210,.7)'); gr.addColorStop(.25, 'rgba(255,170,90,.22)'); gr.addColorStop(1, 'rgba(255,140,60,0)');
+    g.globalAlpha = 1; g.fillStyle = gr; g.fillRect(sxp - 320, syp - 320, 640, 640);
+    gr = g.createLinearGradient(sxp - 420, syp, sxp + 420, syp); gr.addColorStop(0, 'rgba(255,230,200,0)'); gr.addColorStop(.5, 'rgba(255,240,220,.55)'); gr.addColorStop(1, 'rgba(255,230,200,0)');
+    g.fillStyle = gr; g.fillRect(sxp - 420, syp - 1.2, 840, 2.4);
+    g.globalCompositeOperation = 'source-over'; g.globalAlpha = 1;
+  }
+  drawEarth();
+  let eT; addEventListener('resize', () => { clearTimeout(eT); eT = setTimeout(drawEarth, 300); });
+
   /* ---------- Countdown ---------- */
   const p2 = (n) => String(n).padStart(2, '0');
   function tick() {
