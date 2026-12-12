@@ -34,11 +34,13 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
    (Navigation / Service / Rechtliches), Service-Seiten `#/support`, `#/contact`, `#/shipping`, `#/faq`.
    Shop-Übersicht zeigt nur Produktfotos (kein Model, kein Hover-Wechsel), Produktseite mit Galerie (wischen, Pfeile, Punkte).
 
-**Live ab 12.12.2026 18 Uhr: `fivr-classic/`** = Vorbestellung (Neubau vom 12.12.2026 aus einer eigenen Claude-Sitzung mit Masterprompt), unter `/vorbestellung/`
+**Live ab 12.12.2026 18 Uhr: `fivr-classic/`** = Vorbestellung (Neubau 12.12.2026, aufgeräumt, mehrere Seiten), unter `/vorbestellung/`
    (Schalter `VORBESTELLUNG` oben in `strato-paket-bauen.py`, zurück auf `'fivr-prelaunch'` = alte Seite). Farben #090909 / #151515 /
-   #F5F4F0 / Gold #C2A46B. Countdown-Leiste, Hamburger, Bag; Intro (Kleeblatt, ca. 1 s, nur von außen, nichts gespeichert);
-   Hero · Laufband · 01 Tracksuit · 02 Colorways (alle 4 Sets gleiche Perspektive auf dunklem Studioboden) · 03 Einzelteile (`#/p/hoodie-…`, `#/p/pants-…`) ·
-   04 Made different (420 zählt hoch) · 05 Reservierung (max. 3, Brevo wie unten) · 06 Story (5. Blatt gold). Bilder über `bilder.js`, Texte/Preise/Maßtabelle über `texte.js`.
+   #F5F4F0 / Gold #C2A46B. Countdown-Leiste, Hamburger, Bag; Intro (Kleeblatt, ca. 1 s, nur von außen, nichts gespeichert).
+   Seiten per Hash: `#/` Start (Hero → direkt Tracksuit mit Ansichten Set/On model/Back/Street, Farbe, Größe, Find your fit, Add to bag →
+   Einzelteile Hoodie/Pants/Beanie → Lookbook-Streifen → Zitat), `#/p/hoodie-…`, `#/p/pants-…`, `#/p/beanie-…` (Beanie 19,99 €, One size),
+   `#/lookbook`, `#/story` (Kleeblatt + Made different), `#/reserve` (Tasche + Formular, max. 3, Brevo wie unten).
+   Produktbilder alle auf dunklem Studioboden (Beanies dafür freigestellt). Bilder über `bilder.js`, Texte/Preise/Maßtabelle über `texte.js`.
    Vorschau ohne Senden: `/intern/neu/`. `fivr-prelaunch/` bleibt als Reserve im Repository.
 
 **`fivr-drop/`** = Vorbestell-Seite im „Storm“-Look, Vorschau unter `/intern/storm/` (für später) (Vorbild: Video vom Shopify-Theme „FKX Premium“, eigene Umsetzung):

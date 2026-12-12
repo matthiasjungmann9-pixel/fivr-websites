@@ -38,7 +38,6 @@
 </div>
 
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
 
 <header class="site-head" id="head">
   <div class="topbar mono" role="status" aria-live="off"><span id="cd-label"></span> <span id="cd-time" class="cd-time"></span></div>
@@ -58,166 +57,155 @@
 <div id="top-sentinel" class="sentinel" aria-hidden="true"></div>
 
 <main id="main">
-<div id="home">
-  <!-- HERO -->
+<!-- ============ START ============ -->
+<div class="view" data-view="home">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="hero-media">
-      <img id="hero-img" class="hero-img" alt="" fetchpriority="high" decoding="async" sizes="(min-width: 900px) 50vw, 100vw">
-    </div>
-    <svg class="hero-ghost" aria-hidden="true"><use href="#clover"/></svg>
+    <div class="hero-media"><img id="hero-img" class="hero-img" alt="" fetchpriority="high" decoding="async"></div>
     <div class="hero-copy wrap">
       <p class="kicker mono rv" data-t="hero.kicker"></p>
       <h1 id="hero-title" class="display hero-title">
         <span class="line"><span data-t="hero.l1"></span></span>
         <span class="line"><span data-t="hero.l2"></span></span>
       </h1>
-      <p class="hero-text rv" data-t="hero.text"></p>
-      <a class="btn btn-light rv" href="#tracksuit"><span data-t="hero.cta"></span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-light rv" href="#/tracksuit"><span data-t="hero.cta"></span><span class="arrow" aria-hidden="true">↓</span></a>
     </div>
-    <span class="scroll-cue mono" aria-hidden="true"><i></i><span data-t="hero.scroll"></span></span>
   </section>
 
-  <!-- MARQUEE -->
-  <div class="marquee" aria-hidden="true"><div class="marquee-track"><span class="mq"></span><span class="mq"></span></div></div>
-
-  <!-- TRACKSUIT -->
-  <section class="section tracksuit" id="tracksuit" aria-labelledby="ts-title">
+  <section class="block tracksuit" id="tracksuit" aria-label="Heavyweight Tracksuit">
     <div class="wrap">
-      <div class="sec-head rv"><span class="mono num" data-t="tracksuit.nr"></span><span class="mono" data-t="tracksuit.label"></span><span class="rule"></span></div>
-      <div class="configurator" id="ts-config" data-type="set"></div>
+      <div class="configurator" id="ts-config"></div>
     </div>
   </section>
 
-  <!-- COLORWAYS -->
-  <section class="section colorways" id="colorways" aria-labelledby="cw-title">
-    <svg class="draw-clover" viewBox="-60 -60 120 120" aria-hidden="true">
-      <use href="#leaf"/><use href="#leaf" transform="rotate(72)"/><use href="#leaf" transform="rotate(144)"/><use href="#leaf" transform="rotate(216)"/><use href="#leaf" transform="rotate(288)"/>
-    </svg>
+  <section class="block pieces" aria-labelledby="pc-title">
     <div class="wrap">
-      <div class="sec-head rv"><span class="mono num" data-t="colorways.nr"></span><span class="mono" data-t="colorways.label"></span><span class="rule"></span></div>
-      <h2 id="cw-title" class="display h2 rv" data-t="colorways.titel"></h2>
-      <p class="lead rv" data-t="colorways.text"></p>
+      <div class="head-row rv"><h2 id="pc-title" class="display h2" data-t="pieces.titel"></h2><p class="muted" data-t="pieces.text"></p></div>
     </div>
-    <ul class="cw-list" id="cw-list"></ul>
+    <ul class="piece-row" id="piece-row"></ul>
   </section>
 
-  <!-- PIECES -->
-  <section class="section pieces" id="pieces" aria-labelledby="pc-title">
+  <section class="block look-teaser" aria-labelledby="lt-title">
     <div class="wrap">
-      <div class="sec-head rv"><span class="mono num" data-t="pieces.nr"></span><span class="mono" data-t="pieces.label"></span><span class="rule"></span></div>
-      <h2 id="pc-title" class="display h2 rv" data-t="pieces.titel"></h2>
-      <div class="piece-grid" id="piece-grid"></div>
+      <div class="head-row rv"><h2 id="lt-title" class="display h2" data-t="lookbook.titel"></h2><a class="more mono" href="#/lookbook"><span data-t="lookbook.alle"></span> <span aria-hidden="true">→</span></a></div>
     </div>
+    <ul class="strip" id="look-strip"></ul>
   </section>
 
-  <!-- MADE DIFFERENT -->
-  <section class="section made" id="made" aria-labelledby="md-title">
-    <div class="wrap">
-      <div class="sec-head rv"><span class="mono num" data-t="made.nr"></span><span class="mono" data-t="made.label"></span><span class="rule"></span></div>
-      <h2 id="md-title" class="display h2 rv" data-t="made.titel"></h2>
-      <div class="gsm rv">
-        <span class="gsm-num display" data-count="420">420</span>
-        <div class="gsm-side"><span class="mono gsm-unit" data-t="made.gsm"></span><p data-t="made.gsmText"></p></div>
-      </div>
-      <ul class="facts">
-        <li class="rv"><span class="display fact-n" data-t="made.f1"></span><span class="mono" data-t="made.f1t"></span></li>
-        <li class="rv"><span class="display fact-n" data-t="made.f2"></span><span class="mono" data-t="made.f2t"></span></li>
-        <li class="rv"><span class="display fact-n" data-t="made.f3"></span><span class="mono" data-t="made.f3t"></span></li>
-        <li class="rv"><span class="display fact-n" data-t="made.f4"></span><span class="mono" data-t="made.f4t"></span></li>
-        <li class="rv fact-gold"><span class="display fact-n"><span data-t="made.f5"></span><svg class="fact-clover" aria-hidden="true"><use href="#clover"/></svg></span><span class="mono" data-t="made.f5t"></span></li>
-      </ul>
-      <div class="details" id="details"></div>
-    </div>
-  </section>
-
-  <!-- RESERVATION -->
-  <section class="section reserve" id="reserve" aria-labelledby="rs-title">
-    <div class="wrap reserve-grid">
-      <div>
-        <div class="sec-head rv"><span class="mono num" data-t="reserve.nr"></span><span class="mono" data-t="reserve.label"></span><span class="rule"></span></div>
-        <h2 id="rs-title" class="display h2 rv" data-t="reserve.titel"></h2>
-        <p class="lead rv" data-t="reserve.text"></p>
-      </div>
-      <div class="reserve-box rv">
-        <div id="rs-form-wrap">
-          <h3 class="mono small-head" data-t="reserve.auswahl"></h3>
-          <ul class="sel-list" id="rs-list"></ul>
-          <p class="sel-total mono" id="rs-total"></p>
-          <form id="rs-form" novalidate>
-            <div class="hp" aria-hidden="true"><label>Website <input type="text" name="WEBSITE" tabindex="-1" autocomplete="off"></label></div>
-            <div class="field">
-              <label for="f-name" data-t="reserve.vorname"></label>
-              <input id="f-name" name="VORNAME" type="text" autocomplete="given-name" required>
-            </div>
-            <div class="field">
-              <label for="f-mail" data-t="reserve.email"></label>
-              <input id="f-mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required>
-            </div>
-            <div class="check">
-              <input id="c1" type="checkbox" required>
-              <label for="c1"><span data-t="consent.c1"></span> <button type="button" class="text-link" data-open="dlg-datenschutz" data-t="consent.c1link"></button></label>
-            </div>
-            <div class="check">
-              <input id="c2" type="checkbox">
-              <label for="c2" data-t="consent.c2"></label>
-            </div>
-            <div class="check">
-              <input id="c3" type="checkbox">
-              <label for="c3" data-t="consent.c3"></label>
-            </div>
-            <p class="form-msg" id="rs-msg" role="alert"></p>
-            <button class="btn btn-light btn-block" type="submit" id="rs-submit"><span data-t="reserve.cta"></span><span class="arrow" aria-hidden="true">→</span></button>
-            <p class="mono fine" data-t="reserve.versandInfo"></p>
-          </form>
-        </div>
-        <div class="success" id="rs-success" hidden tabindex="-1">
-          <svg class="success-clover" viewBox="-60 -60 120 120" aria-hidden="true">
-            <use href="#leaf" style="--i:0"/><use href="#leaf" transform="rotate(72)" style="--i:1"/><use href="#leaf" transform="rotate(144)" style="--i:2"/><use href="#leaf" transform="rotate(216)" style="--i:3"/><use href="#leaf" transform="rotate(288)" style="--i:4"/>
-          </svg>
-          <h3 class="display" data-t="reserve.okTitel"></h3>
-          <p data-t="reserve.ok1"></p>
-          <p class="mono fine" data-t="reserve.ok2"></p>
-          <a class="btn btn-ghost" href="#tracksuit" data-t="reserve.nochmal"></a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STORY -->
-  <section class="section story" id="story" aria-labelledby="st-title">
-    <div class="wrap story-grid">
-      <div class="story-visual">
-        <svg class="story-clover" viewBox="-60 -60 120 120" role="group" aria-label="Five leaf clover">
-          <use href="#leaf" class="sleaf" data-i="0"/>
-          <use href="#leaf" class="sleaf" data-i="1" transform="rotate(72)"/>
-          <use href="#leaf" class="sleaf" data-i="2" transform="rotate(144)"/>
-          <use href="#leaf" class="sleaf" data-i="3" transform="rotate(216)"/>
-          <use href="#leaf" class="sleaf gold" data-i="4" transform="rotate(288)"/>
-        </svg>
-        <p class="story-word display" id="story-word" aria-live="polite"></p>
-        <div class="leaf-btns" id="leaf-btns"></div>
-      </div>
-      <div class="story-copy">
-        <div class="sec-head rv"><span class="mono num" data-t="story.nr"></span><span class="mono" data-t="story.label"></span><span class="rule"></span></div>
-        <h2 id="st-title" class="display h2 story-title rv" data-t="story.titel"></h2>
-        <p class="lead rv" data-t="story.text"></p>
-      </div>
+  <section class="block quote" aria-label="Story">
+    <div class="wrap quote-in rv">
+      <svg class="quote-clover" viewBox="-60 -60 120 120" aria-hidden="true"><use href="#leaf"/><use href="#leaf" transform="rotate(72)"/><use href="#leaf" transform="rotate(144)"/><use href="#leaf" transform="rotate(216)"/><use href="#leaf" transform="rotate(288)"/></svg>
+      <p class="display quote-text" data-t="quote.text"></p>
+      <a class="more mono" href="#/story"><span data-t="quote.link"></span> <span aria-hidden="true">→</span></a>
     </div>
   </section>
 </div>
 
-<!-- PRODUCT PAGE -->
-<div id="pdp" hidden>
-  <section class="section pdp">
-    <div class="wrap">
-      <a class="back mono" href="#/"><span aria-hidden="true">←</span> <span data-t="pdp.zurueck"></span></a>
-      <div class="configurator" id="pdp-config"></div>
-      <div class="pdp-set rv">
-        <div><h2 class="display" data-t="pdp.set"></h2><p data-t="pdp.setText"></p></div>
-        <a class="btn btn-ghost" href="#tracksuit" data-t="pdp.setCta"></a>
-      </div>
+<!-- ============ PRODUKTSEITE ============ -->
+<div class="view page" data-view="product" hidden>
+  <div class="wrap">
+    <a class="back mono" href="#/" id="pdp-back"><span aria-hidden="true">←</span> <span data-t="pdp.zurueck"></span></a>
+    <div class="configurator" id="pdp-config"></div>
+    <div class="pdp-more" id="pdp-more"></div>
+  </div>
+</div>
+
+<!-- ============ LOOKBOOK ============ -->
+<div class="view page" data-view="lookbook" hidden>
+  <div class="wrap">
+    <div class="page-head rv"><p class="kicker mono" data-t="hero.kicker"></p><h1 class="display h1" data-t="lookbook.titel"></h1><p class="muted" data-t="lookbook.text"></p></div>
+    <ul class="look-grid" id="look-grid"></ul>
+  </div>
+</div>
+
+<!-- ============ STORY ============ -->
+<div class="view page" data-view="story" hidden>
+  <section class="wrap story-grid">
+    <div class="story-visual">
+      <svg class="story-clover" viewBox="-60 -60 120 120" role="group" aria-label="Five leaf clover">
+        <use href="#leaf" class="sleaf" data-i="0"/>
+        <use href="#leaf" class="sleaf" data-i="1" transform="rotate(72)"/>
+        <use href="#leaf" class="sleaf" data-i="2" transform="rotate(144)"/>
+        <use href="#leaf" class="sleaf" data-i="3" transform="rotate(216)"/>
+        <use href="#leaf" class="sleaf gold" data-i="4" transform="rotate(288)"/>
+      </svg>
+      <p class="story-word display" id="story-word" aria-live="polite"></p>
+      <div class="leaf-btns" id="leaf-btns"></div>
+    </div>
+    <div class="story-copy">
+      <p class="kicker mono rv" data-t="story.kicker"></p>
+      <h1 class="display h1 story-title rv" data-t="story.titel"></h1>
+      <p class="lead rv" data-t="story.text"></p>
     </div>
   </section>
+  <section class="wrap made" aria-labelledby="md-title">
+    <h2 id="md-title" class="display h2 rv" data-t="made.titel"></h2>
+    <div class="gsm rv">
+      <span class="gsm-num display" data-count="420">420</span>
+      <div class="gsm-side"><span class="mono gsm-unit" data-t="made.gsm"></span><p data-t="made.gsmText"></p></div>
+    </div>
+    <ul class="facts">
+      <li class="rv"><span class="display fact-n" data-t="made.f1"></span><span class="mono" data-t="made.f1t"></span></li>
+      <li class="rv"><span class="display fact-n" data-t="made.f2"></span><span class="mono" data-t="made.f2t"></span></li>
+      <li class="rv"><span class="display fact-n" data-t="made.f3"></span><span class="mono" data-t="made.f3t"></span></li>
+      <li class="rv"><span class="display fact-n" data-t="made.f4"></span><span class="mono" data-t="made.f4t"></span></li>
+      <li class="rv fact-gold"><span class="display fact-n"><span data-t="made.f5"></span><svg class="fact-clover" aria-hidden="true"><use href="#clover"/></svg></span><span class="mono" data-t="made.f5t"></span></li>
+    </ul>
+    <div class="details" id="details"></div>
+  </section>
+</div>
+
+<!-- ============ RESERVIERUNG ============ -->
+<div class="view page" data-view="reserve" hidden>
+  <div class="wrap reserve-grid">
+    <div>
+      <p class="kicker mono rv" data-t="hero.kicker"></p>
+      <h1 class="display h1 rv" data-t="reserve.titel"></h1>
+      <p class="lead rv" data-t="reserve.text"></p>
+      <ul class="sel-list rs-list" id="rs-list"></ul>
+      <p class="sel-total mono" id="rs-total"></p>
+      <a class="btn btn-ghost" href="#/tracksuit" id="rs-empty-cta" hidden><span data-t="reserve.leerCta"></span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="reserve-box rv">
+      <div id="rs-form-wrap">
+        <h2 class="mono small-head" data-t="reserve.deine"></h2>
+        <form id="rs-form" novalidate>
+          <div class="hp" aria-hidden="true"><label>Website <input type="text" name="WEBSITE" tabindex="-1" autocomplete="off"></label></div>
+          <div class="field">
+            <label for="f-name" data-t="reserve.vorname"></label>
+            <input id="f-name" name="VORNAME" type="text" autocomplete="given-name" required>
+          </div>
+          <div class="field">
+            <label for="f-mail" data-t="reserve.email"></label>
+            <input id="f-mail" name="EMAIL" type="email" autocomplete="email" inputmode="email" required>
+          </div>
+          <div class="check">
+            <input id="c1" type="checkbox" required>
+            <label for="c1" lang="de"><span data-t="consent.c1"></span> <button type="button" class="text-link" data-open="dlg-datenschutz" data-t="consent.c1link"></button></label>
+          </div>
+          <div class="check">
+            <input id="c2" type="checkbox">
+            <label for="c2" lang="de" data-t="consent.c2"></label>
+          </div>
+          <div class="check">
+            <input id="c3" type="checkbox">
+            <label for="c3" data-t="consent.c3"></label>
+          </div>
+          <p class="form-msg" id="rs-msg" role="alert"></p>
+          <button class="btn btn-light btn-block" type="submit" id="rs-submit"><span data-t="reserve.cta"></span><span class="arrow" aria-hidden="true">→</span></button>
+          <p class="mono fine" data-t="reserve.versandInfo"></p>
+        </form>
+      </div>
+      <div class="success" id="rs-success" hidden tabindex="-1">
+        <svg class="success-clover" viewBox="-60 -60 120 120" aria-hidden="true">
+          <use href="#leaf" style="--i:0"/><use href="#leaf" transform="rotate(72)" style="--i:1"/><use href="#leaf" transform="rotate(144)" style="--i:2"/><use href="#leaf" transform="rotate(216)" style="--i:3"/><use href="#leaf" transform="rotate(288)" style="--i:4"/>
+        </svg>
+        <h2 class="display" data-t="reserve.okTitel"></h2>
+        <p data-t="reserve.ok1"></p>
+        <p class="mono fine" data-t="reserve.ok2"></p>
+        <a class="btn btn-ghost" href="#/" data-t="reserve.nochmal"></a>
+      </div>
+    </div>
+  </div>
 </div>
 </main>
 
@@ -255,14 +243,18 @@
 <dialog class="drawer drawer-left" id="dlg-menu" aria-label="Menu">
   <div class="dlg-head"><span class="mono" data-t="nav.menu"></span><button class="icon-btn close" type="button" data-close data-t-aria="nav.close">✕</button></div>
   <div class="menu-body">
-    <p class="mono menu-g" data-t="nav.gNav"></p>
+    <p class="mono menu-g" data-t="nav.gShop"></p>
     <ul class="menu-main">
-      <li><a href="#tracksuit" data-t="nav.tracksuit"></a></li>
-      <li><a href="#colorways" data-t="nav.colorways"></a></li>
-      <li><a href="#pieces" data-t="nav.pieces"></a></li>
-      <li><a href="#made" data-t="nav.made"></a></li>
-      <li><a href="#reserve" data-t="nav.reserve"></a></li>
-      <li><a href="#story" data-t="nav.story"></a></li>
+      <li><a href="#/tracksuit" data-t="nav.tracksuit"></a></li>
+      <li><a href="#/p/hoodie-black" data-t="nav.hoodie"></a></li>
+      <li><a href="#/p/pants-black" data-t="nav.pants"></a></li>
+      <li><a href="#/p/beanie-black" data-t="nav.beanie"></a></li>
+    </ul>
+    <p class="mono menu-g" data-t="nav.gExplore"></p>
+    <ul class="menu-main menu-main--sm">
+      <li><a href="#/lookbook" data-t="nav.lookbook"></a></li>
+      <li><a href="#/story" data-t="nav.story"></a></li>
+      <li><a href="#/reserve" data-t="nav.reserve"></a></li>
     </ul>
     <p class="mono menu-g" data-t="nav.gService"></p>
     <ul class="menu-sub">
@@ -288,7 +280,7 @@
   </div>
   <div class="bag-foot">
     <button class="btn btn-ghost btn-block" type="button" data-close data-t="bag.weiter"></button>
-    <a class="btn btn-light btn-block" href="#reserve" id="bag-go"><span data-t="bag.abschliessen"></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="btn btn-light btn-block" href="#/reserve" id="bag-go"><span data-t="bag.abschliessen"></span><span class="arrow" aria-hidden="true">→</span></a>
   </div>
 </dialog>
 

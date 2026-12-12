@@ -204,8 +204,8 @@ Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-
 ## Vorbestell-Seite (fivr-classic/)
 
 Seit 12.12.2026 die Seite unter https://fivr-clothing.com/vorbestellung/ (Neubau mit Masterprompt, dunkles Premium-Design).
-Eine lange Startseite: Hero · 01 Tracksuit (Farbe, Größe, Reserve now) · 02 Colorways · 03 Einzelteile · 04 Made different ·
-05 Reservierung (bis zu 3 Teile) · 06 Story. Einzelteile unter `#/p/hoodie-black`, `#/p/pants-grey` usw.
+Mehrere Seiten: Start (Hero, direkt darunter der Tracksuit mit Ansichten, Farbe, Größe und Größenrechner, dann Hoodie, Pants und Beanie
+einzeln, Lookbook-Streifen), Produktseiten `#/p/hoodie-black`, `#/p/pants-grey`, `#/p/beanie-navy`, `#/lookbook`, `#/story`, `#/reserve` (Tasche + Formular).
 Vorschau ohne Senden: https://fivr-clothing.com/intern/neu/ (Passwort wie intern).
 
 - Einstellungen oben in `fivr-classic/app.js` (Termine, Brevo-Formular, `MAX_ITEMS = 3`).

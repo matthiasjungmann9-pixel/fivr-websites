@@ -4,7 +4,7 @@
    Name OHNE Endung (z. B. 'img/hero') = zwei Dateien im Ordner img/:
      hero-800.webp und hero-1600.webp  (lädt schnell am Handy)
    Anführungszeichen und Kommas stehen lassen.
-   Wichtig: alle vier Farben mit gleicher Perspektive, gleicher Größe und gleichem Boden.
+   Wichtig: Set, Hoodie, Hose und Beanie je Farbe mit gleicher Perspektive und gleichem Boden.
    ========================================================================= */
 
 window.FIVR_BILDER = {
@@ -12,17 +12,36 @@ window.FIVR_BILDER = {
   // Erster Bildschirm (großes Kampagnenbild)
   hero: 'img/hero',
 
-  // Komplettes Set je Farbe (Tracksuit-Galerie, „Four colorways“, Tasche)
-  set:    { black: 'img/set-black',    navy: 'img/set-navy',    burgundy: 'img/set-burgundy',    grey: 'img/set-grey' },
-  // Einzelteile je Farbe (Galerie, Karten, Produktseiten)
-  hoodie: { black: 'img/hoodie-black', navy: 'img/hoodie-navy', burgundy: 'img/hoodie-burgundy', grey: 'img/hoodie-grey' },
-  pants:  { black: 'img/pants-black',  navy: 'img/pants-navy',  burgundy: 'img/pants-burgundy',  grey: 'img/pants-grey' },
-  // Model im Studio je Farbe (zweites Galeriebild)
-  model:  { black: 'img/model-black',  navy: 'img/model-navy',  burgundy: 'img/model-burgundy',  grey: 'img/model-grey' },
-  // Gratis-Beanie je Farbe
-  beanie: { black: 'img/beanie-black', navy: 'img/beanie-navy', burgundy: 'img/beanie-burgundy', grey: 'img/beanie-grey' },
+  // Produktbilder auf dunklem Studioboden, je Farbe
+  set:    { black: 'img/set-black',           navy: 'img/set-navy',           burgundy: 'img/set-burgundy',           grey: 'img/set-grey' },
+  hoodie: { black: 'img/hoodie-black',        navy: 'img/hoodie-navy',        burgundy: 'img/hoodie-burgundy',        grey: 'img/hoodie-grey' },
+  pants:  { black: 'img/pants-black',         navy: 'img/pants-navy',         burgundy: 'img/pants-burgundy',         grey: 'img/pants-grey' },
+  beanie: { black: 'img/beanie-studio-black', navy: 'img/beanie-studio-navy', burgundy: 'img/beanie-studio-burgundy', grey: 'img/beanie-studio-grey' },
 
-  // „Made different“: drei Detailfotos
+  // Weitere Ansichten je Farbe (Galerie: „On model“, „Back“, „Street“)
+  model:   { black: 'img/model-black', navy: 'img/model-navy',  burgundy: 'img/model-burgundy', grey: 'img/model-grey' },
+  ruecken: { black: 'img/black-back',  navy: 'img/navy-back',   burgundy: 'img/burgundy-back',  grey: 'img/grey-back' },
+  strasse: { black: 'img/kampagne',    navy: 'img/navy-subway', burgundy: 'img/burgundy-wall',  grey: 'img/hero' },
+
+  // Lookbook (eigene Seite + Vorschau auf der Startseite).
+  // Text = kleine Beschriftung. Beginnt sie mit der Farbe (Black, Navy, Burgundy, Grey),
+  // erscheint das Bild auch auf der Produktseite dieser Farbe.
+  lookbook: [
+    { bild: 'img/kampagne',       text: 'Black · Parking level' },
+    { bild: 'img/navy-subway',    text: 'Navy · Subway' },
+    { bild: 'img/burgundy-walk',  text: 'Burgundy · Studio' },
+    { bild: 'img/navy-wall',      text: 'Navy · Concrete' },
+    { bild: 'img/burgundy-man',   text: 'Burgundy · Front' },
+    { bild: 'img/navy-woman',     text: 'Navy · Studio' },
+    { bild: 'img/hero',           text: 'Grey · Underpass' },
+    { bild: 'img/burgundy-back',  text: 'Burgundy · Back' },
+    { bild: 'img/navy-man',       text: 'Navy · Front' },
+    { bild: 'img/burgundy-woman', text: 'Burgundy · Walk' },
+    { bild: 'img/navy-back',      text: 'Navy · Back' },
+    { bild: 'img/burgundy-wall',  text: 'Burgundy · Wall' },
+  ],
+
+  // „Made different“ (Story-Seite): drei Detailfotos
   details: {
     kleeblatt: 'img/detail-clover',
     zipper:    'img/detail-zip',
