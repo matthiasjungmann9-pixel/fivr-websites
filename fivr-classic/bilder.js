@@ -9,8 +9,8 @@
 
 window.FIVR_BILDER = {
 
-  // Startbildschirm mit Logo (Hintergrund, stark abgedunkelt)
-  splash: 'img/kampagne',
+  // Startbildschirm mit Logo (Beton-Akzentbild)
+  splash: 'img/beton',
 
   // Erstes Bild der Startseite (großes Kampagnenbild)
   hero: 'img/hero',
@@ -19,6 +19,7 @@ window.FIVR_BILDER = {
   set:    { black: 'img/set-black',           navy: 'img/set-navy',           burgundy: 'img/set-burgundy',           grey: 'img/set-grey' },
   hoodie: { black: 'img/hoodie-black',        navy: 'img/hoodie-navy',        burgundy: 'img/hoodie-burgundy',        grey: 'img/hoodie-grey' },
   pants:  { black: 'img/pants-black',         navy: 'img/pants-navy',         burgundy: 'img/pants-burgundy',         grey: 'img/pants-grey' },
+  // beanie = kleines Bild beim Hinweis „Free beanie included“
   beanie: { black: 'img/beanie-studio-black', navy: 'img/beanie-studio-navy', burgundy: 'img/beanie-studio-burgundy', grey: 'img/beanie-studio-grey' },
 
   // Weitere Ansichten je Farbe (Galerie: „Model“, „Back“, „Street“).

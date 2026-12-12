@@ -1,5 +1,5 @@
 /* FIVR. — Drop 01 · Vorbestellung · app.js
-   Seiten (Hash): #/ Start · #/tracksuit · #/p/hoodie-black · #/p/pants-navy · #/p/beanie-grey
+   Seiten (Hash): #/ Start · #/tracksuit · #/p/hoodie-black · #/p/pants-navy
                   #/lookbook · #/story · #/reserve */
 /* ===== Einstellungen ===== */
 const OPEN_DATE = '2026-12-12T18:00:00+01:00';   // Vorbestellung offen ab (Berlin)
@@ -189,7 +189,6 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     set: ['model', 'ruecken', 'strasse', 'set'],
     hoodie: ['hoodie', 'model', 'ruecken', 'set'],
     pants: ['pants', 'model', 'strasse', 'set'],
-    beanie: ['beanie'],
   };
   const viewName = (v) => T.tracksuit.ansichten[v] || v;
   const altFor = (type, color, v) => {
@@ -324,7 +323,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   const ts = buildConfigurator($('#ts-config'), 'set', { state: tsState });
 
   /* ===== Startseite: Einzelteile ===== */
-  const PIECES = [['hoodie', 'black'], ['pants', 'navy'], ['beanie', 'burgundy']];
+  const PIECES = [['hoodie', 'black'], ['pants', 'navy']];   // Beanie nur gratis zum Set, nicht einzeln
   $('#piece-row').innerHTML = PIECES.map(([t, c], i) => `
     <li><a class="piece" href="#/p/${t}-${c}">
       <div class="piece-media mask" style="--d:${i * 0.1}s"><img ${imgAttrs(B[t][c], '(min-width: 900px) 30vw, 76vw')} alt="${esc(T.produkte[t].name)} in ${esc(cname(c))}" loading="lazy" decoding="async" width="1280" height="1600"></div>
@@ -513,11 +512,9 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   let pdpCtl = null;
   const pdpState = { color: 'black', size: null };
   function pdpMore(type, color) {
-    const box = type === 'beanie'
-      ? `<div class="set-box rv"><div><h2 class="display">${esc(T.pdp.beanieBox)}</h2><p>${esc(T.pdp.beanieBoxText)}</p></div><a class="btn btn-ghost" href="#/tracksuit"><span>${esc(T.pdp.setCta)}</span><span class="arrow" aria-hidden="true">→</span></a></div>`
-      : `<div class="set-box rv"><div><h2 class="display">${esc(T.pdp.set)}</h2><p>${esc(T.pdp.setText.replace('{set}', eur(T.preise.set)))}</p></div><a class="btn btn-ghost" href="#/tracksuit"><span>${esc(T.pdp.setCta)}</span><span class="arrow" aria-hidden="true">→</span></a></div>`;
+    const box = `<div class="set-box rv"><div><h2 class="display">${esc(T.pdp.set)}</h2><p>${esc(T.pdp.setText.replace('{set}', eur(T.preise.set)))}</p></div><a class="btn btn-ghost" href="#/tracksuit"><span>${esc(T.pdp.setCta)}</span><span class="arrow" aria-hidden="true">→</span></a></div>`;
     const looks = LOOK.filter((it) => it.text.toLowerCase().startsWith(short(color).toLowerCase())).slice(0, 3);
-    const others = ['hoodie', 'pants', 'beanie'].filter((t) => t !== type);
+    const others = ['hoodie', 'pants'].filter((t) => t !== type);
     return box
       + (looks.length ? `<div class="pdp-looks"><p class="mono kicker rv">${esc(T.lookbook.farbe)} ${esc(cname(color))}</p><ul class="pl-row">${looks.map((it, i) => `<li><button type="button" class="lg-btn" data-zoom="${esc(it.bild)}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(it.text)}"><div class="mask" style="--d:${i * 0.1}s"><img ${imgAttrs(it.bild, '(min-width: 900px) 30vw, 70vw')} alt="${esc(lookAlt(it))}" loading="lazy" decoding="async"></div></button></li>`).join('')}</ul></div>` : '')
       + `<ul class="pdp-others">${others.map((t) => `<li><a class="other rv" href="#/p/${t}-${color}"><img src="${B[t][color]}-800.webp" alt="" loading="lazy" width="96" height="120"><span><b class="display">${esc(T.produkte[t].kurz)}</b><span class="price">${eur(priceOf(t))}</span></span><span aria-hidden="true">→</span></a></li>`).join('')}</ul>`;
@@ -534,7 +531,8 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     if (!h.startsWith('#/')) return;   // z. B. #main
     if (lastView) logoTurn(72);
     let m;
-    if ((m = h.match(/^#\/p\/(hoodie|pants|beanie)-(black|navy|burgundy|grey)$/))) {
+    if (/^#\/p\/beanie-/.test(h)) { location.replace('#/tracksuit'); return; }   // Beanie gibt es nur gratis zum Set
+    if ((m = h.match(/^#\/p\/(hoodie|pants)-(black|navy|burgundy|grey)$/))) {
       const [, type, color] = m;
       show('product');
       if (!pdpCtl || pdpCtl.type !== type) {

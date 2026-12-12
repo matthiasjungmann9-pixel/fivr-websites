@@ -36,11 +36,11 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
 
 **Live ab 12.12.2026 18 Uhr: `fivr-classic/`** = Vorbestellung (Neubau 12.12.2026, aufgeräumt, mehrere Seiten), unter `/vorbestellung/`
    (Schalter `VORBESTELLUNG` oben in `strato-paket-bauen.py`, zurück auf `'fivr-prelaunch'` = alte Seite). Farben #090909 / #151515 /
-   #F5F4F0 / Gold #C2A46B. Countdown-Leiste, Hamburger, Bag. Startbildschirm (Kleeblatt + FIVR., Knöpfe „Shop“ / „View Drop 01“,
+   #F5F4F0 / Gold #C2A46B. Countdown-Leiste, Hamburger, Bag. Startbildschirm (helles Beton-Bild `img/beton`, schwarzes Kleeblatt + FIVR., Knopf „View Drop 01“,
    bei `#/` oder ohne Hash, nichts gespeichert) fährt mit Slide nach oben weg, die Startseite steigt als Fläche auf.
    Seiten per Hash: `#/` Start (Hero → Tracksuit: großes Modelbild mit Ansichten Model/Back/Street/Product, darunter minimal Farbe,
    Größe und Lineal-Symbol für den Größenrechner (Schieberegler, animierte Größe), dann Titel, Preis, Add to bag →
-   Einzelteile Hoodie/Pants/Beanie → Lookbook-Streifen → Zitat), `#/p/hoodie-…`, `#/p/pants-…`, `#/p/beanie-…` (Beanie 19,99 €, One size),
+   Einzelteile Hoodie/Pants → Lookbook-Streifen → Zitat), `#/p/hoodie-…`, `#/p/pants-…` (Beanie nur gratis zum Set, nicht einzeln reservierbar),
    `#/lookbook`, `#/story` (Kleeblatt + Made different), `#/reserve` (Tasche + Formular, max. 3, Brevo wie unten).
    Modelbilder je Farbe angeglichen (gleiche Größe, Füße auf gleicher Höhe, gleiche Helligkeit).
    Produktbilder alle auf dunklem Studioboden (Beanies dafür freigestellt). Bilder über `bilder.js`, Texte/Preise/Maßtabelle über `texte.js`.

@@ -2,7 +2,7 @@
    Preise in Euro als Text ('89,99'). Die Seite übernimmt alles automatisch.
    {set} im Text = Set-Preis. */
 window.FIVR_TEXTE = {
-  preise: { set: '89,99', setRegulaer: '104,99', hoodie: '44,99', pants: '34,99', beanie: '19,99' },
+  preise: { set: '89,99', setRegulaer: '104,99', hoodie: '44,99', pants: '34,99' },   // Beanie gratis zum Set
   versand: {
     kosten: '4,99',
     gratisAb: '120',
@@ -21,8 +21,7 @@ window.FIVR_TEXTE = {
               fakten: ['420 gsm · 100 % cotton French terry', 'Boxy fit, dropped shoulders, 2-way metal zipper', 'FIVR. embroidered on the chest', 'Five leaf clover and SEDUCTIVE SUCCESS on the back'] },
     pants:  { name: 'Heavyweight Wide-Leg Pants', kurz: 'Wide-Leg Pants', sub: '420 GSM · Wide leg · Five leaf clover',
               fakten: ['420 gsm · 100 % cotton French terry', 'Wide leg with an open hem that sits on the shoe', 'Drawstring waist and deep pockets', 'Five leaf clover on the right leg'] },
-    beanie: { name: 'Clover Beanie', kurz: 'Beanie', sub: 'Knit beanie · Embroidered five leaf clover',
-              fakten: ['Soft knit, one size', 'Embroidered five leaf clover on the front', 'Free with every tracksuit set'] }
+    beanie: { name: 'Clover Beanie', kurz: 'Beanie' }   // nur gratis zum Set, nicht einzeln reservierbar
   },
   allgemein: {
     steuer: 'Endpreis zzgl. Versand. Gemäß § 19 UStG wird keine Umsatzsteuer berechnet.',
@@ -36,12 +35,12 @@ window.FIVR_TEXTE = {
   nav: {
     menu: 'Menu', bag: 'Bag', home: 'FIVR. home', close: 'Close',
     gShop: 'Shop', gExplore: 'Explore', gService: 'Service', gLegal: 'Legal',
-    tracksuit: 'Tracksuit', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants', beanie: 'Beanie',
+    tracksuit: 'Tracksuit', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
     lookbook: 'Lookbook', story: 'Story', reserve: 'Reservation',
     size: 'Size guide', shipping: 'Shipping', faq: 'FAQ', contact: 'Contact',
     impressum: 'Impressum', datenschutz: 'Datenschutz'
   },
-  splash: { claim: 'Seductive Success · Drop 01', shop: 'Shop', drop: 'View Drop 01' },
+  splash: { claim: 'Seductive Success · Drop 01', drop: 'View Drop 01' },
   hero: {
     kicker: 'Drop 01 — Five Leaf Clover',
     l1: 'Seductive', l2: 'Success',
@@ -133,9 +132,7 @@ window.FIVR_TEXTE = {
     details: 'Details',
     set: 'Complete the set',
     setText: 'Hoodie + Pants together for {set}, with a free beanie.',
-    setCta: 'View the tracksuit',
-    beanieBox: 'Free with every set',
-    beanieBoxText: 'Reserve the tracksuit and get the beanie in the same color for free.'
+    setCta: 'View the tracksuit'
   },
   bag: {
     titel: 'Your bag', leer: 'Your bag is empty.',
@@ -173,7 +170,7 @@ window.FIVR_TEXTE = {
       ['What happens after I reserve?', 'We save your selection and email you when Drop 01 goes live, so you can complete your order.'],
       ['Can I change my size or color?', 'Yes. Your reservation is non-binding — you choose your final pieces when the shop opens.'],
       ['How does it fit?', 'Boxy and oversized, with wide-leg pants. Use “Find your fit” to get a recommendation.'],
-      ['Is the beanie really free?', 'Yes. Every tracksuit set comes with a beanie in the color of the set. You can also reserve it on its own.'],
+      ['Is the beanie really free?', 'Yes. Every tracksuit set comes with a beanie in the color of the set.'],
       ['How long does delivery take?', '20–30 days after shop launch, shipped with DHL, Hermes or DPD. If it is more than 10 days late, you get a discount code.'],
       ['How do I cancel?', 'You can withdraw any time — just email support@fivr-clothing.com.']
     ]
