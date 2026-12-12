@@ -9,6 +9,9 @@ const MAX_ITEMS = 3;                              // höchstens 3 verschiedene T
 // Brevo-Formular „Vorbestellung“ (Liste #4). Mehrere Teile mit " | " zusammengefasst.
 const FORM_ENDPOINT = 'https://ed8cd1ec.sibforms.com/serve/MUIFAC_nMt3DPrkuySYKO8yNerrSBkRn0d1TG7Ab6rR3kA6hlOfQIpCSHUxA9RWzAE9MyXbP2vhAjVfv0cOHzZmBJHdCwgLQiviJEHHvW1M6hZqTMRYCcPCSsU3OhbNAEqceHRixc0UXK6DZI_jvDxEGsUxHxkgPQtAhWUUfT4ZYmV1EnrK1ssW5BQ3MVYvF5CBtZtekkgxQOSAUvA==';
 const BREVO_FELDER = { email: 'EMAIL', name: 'VORNAME', teil: 'TEIL', farbe: 'FARBE', size: 'GROESSE', marketing: 'MARKETING', account: 'KONTO' };
+// Geschätzter Preis für die Bestätigungs-Mail. Erst auf true setzen, wenn das Brevo-Formular „Vorbestellung“ das Feld SUMME hat.
+const SUMME_SENDEN = false;
+if (SUMME_SENDEN) BREVO_FELDER.summe = 'SUMME';
 const VORSCHAU = /\/intern\//.test(location.pathname);   // interne Vorschau: nichts senden
 // Größenrechner (abgestimmt: 175 cm / 60 kg = S)
 const FIT = { chestEase: 22, hipEase: 4, waistStretch: 1.3 };
@@ -494,6 +497,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         farbe: bag.map((i) => cname(i.color)).join(' | '),
         size: bag.map((i) => i.size).join(' | '),
         marketing: c2.checked, account: c3.checked,
+        summe: fmt(bag.reduce((s, i) => s + num(priceOf(i.type)), 0)),
       };
       const label = $('span', btn), old = label.textContent;
       btn.disabled = true; label.textContent = T.reserve.senden;
