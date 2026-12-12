@@ -38,14 +38,15 @@ const SITES = {
     },
   },
   'fivr-classic': {
-    name: 'Vorbestellung (neues Design)', url: '../vorbestellung/', leer: false,
+    name: 'Vorbestellung', url: '../vorbestellung/', leer: false,
     sections: {
-      kampagne: ['Erster Bildschirm', 'Handy: nur „bild“. Desktop: „bild“ links und „desktop“ rechts nebeneinander.'],
-      farben: ['Fotos je Farbe', 'studio = Model vorne, ruecken = Rückseite, szene = Streetfoto, set/hoodie/pants = Produkt auf hellgrauem Grund, beanie = Gratis-Beanie.'],
-      colorways: ['„Four colorways. One signature.“', '4 Bilder in der Reihenfolge Black, Navy, Burgundy, Grey.'],
-      details: ['Made different', 'Detailfotos: Reißverschluss, Stoff, Hose, Kleeblatt.'],
-      stadt: ['Bildstreifen „Worn in the city“', 'Beliebig viele Streetfotos.'],
-      hintergrund: ['Dunkler Hintergrund', 'Hinter der Story, wird automatisch abgedunkelt.'],
+      hero: ['Erster Bildschirm', 'Großes Kampagnenbild ganz oben.'],
+      set: ['Komplettes Set je Farbe', 'Tracksuit-Galerie und „Four colorways“. Alle vier mit gleicher Perspektive, Größe und Boden.'],
+      hoodie: ['Zip Hoodie je Farbe', 'Gleicher Hintergrund wie beim Set.'],
+      pants: ['Pants je Farbe', 'Gleicher Hintergrund wie beim Set.'],
+      model: ['Model je Farbe', 'Zweites Bild in der Galerie (Studio).'],
+      beanie: ['Gratis-Beanie je Farbe', 'Kleines Bild beim Hinweis „Free beanie included“.'],
+      details: ['Made different', 'Drei Detailfotos: Kleeblatt, Reißverschluss, Rücken.'],
     },
   },
   'fivr-shop': {

@@ -1,82 +1,18 @@
-/* =========================================================================
-   FIVR. Drop 01 — Vorbestell-Seite im klassischen Design (Masterplan V3)
-   Eine lange Startseite: Kampagne · Tracksuit · Colorways · Einzelteile ·
-   Made different · Reservierung · Story. Einzelteile unter #/p/hoodie-black usw.
-   ========================================================================= */
-
-// ---- Einstellungen ----
+/* FIVR. — Drop 01 · Vorbestellung · app.js */
+/* ===== Einstellungen ===== */
 const OPEN_DATE = '2026-12-12T18:00:00+01:00';   // Vorbestellung offen ab (Berlin)
 const SHOP_DATE = '2027-01-05T18:00:00+01:00';   // Shop-Start
 const TEASER_URL = '../';                         // vor OPEN_DATE ohne Zugang dorthin
 const MAX_ITEMS = 3;                              // höchstens 3 verschiedene Teile
-
 // Brevo-Formular „Vorbestellung“ (Liste #4). Mehrere Teile mit " | " zusammengefasst.
 const FORM_ENDPOINT = 'https://ed8cd1ec.sibforms.com/serve/MUIFAC_nMt3DPrkuySYKO8yNerrSBkRn0d1TG7Ab6rR3kA6hlOfQIpCSHUxA9RWzAE9MyXbP2vhAjVfv0cOHzZmBJHdCwgLQiviJEHHvW1M6hZqTMRYCcPCSsU3OhbNAEqceHRixc0UXK6DZI_jvDxEGsUxHxkgPQtAhWUUfT4ZYmV1EnrK1ssW5BQ3MVYvF5CBtZtekkgxQOSAUvA==';
 const BREVO_FELDER = { email: 'EMAIL', name: 'VORNAME', teil: 'TEIL', farbe: 'FARBE', size: 'GROESSE', marketing: 'MARKETING', account: 'KONTO' };
 const VORSCHAU = /\/intern\//.test(location.pathname);   // interne Vorschau: nichts senden
+// Größenrechner (abgestimmt: 175 cm / 60 kg = S)
+const FIT = { chestEase: 22, hipEase: 4, waistStretch: 1.3 };
+function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; return { chest: 52 + 1.9 * bmi + 0.15 * d, waist: 18 + 2.9 * bmi + 0.25 * d, hip: 60 + 1.6 * bmi + 0.1 * d }; }
 
-const COLORS = {
-  black:    { name: 'Black',         swatch: '#111111' },
-  navy:     { name: 'Midnight Navy', swatch: '#1c2436' },
-  burgundy: { name: 'Burgundy',      swatch: '#4e1a24' },
-  grey:     { name: 'Heather Grey',  swatch: '#a9a9a7' },
-};
-const SIZES = ['S', 'M', 'L', 'XL'];
-const PRODUCTS = {
-  set: {
-    name: 'Heavyweight Tracksuit', short: 'Set', price: 'set', thumb: 'studio',
-    gallery: ['studio', 'ruecken', 'szene', 'set'],
-    sub: 'Zip hoodie + wide-leg pants · 420 gsm French terry',
-  },
-  hoodie: {
-    name: 'Zip Hoodie', short: 'Hoodie', price: 'hoodie', thumb: 'hoodie',
-    gallery: ['hoodie', 'studio', 'ruecken'],
-    sub: 'Boxy fit · two-way zipper · 420 gsm',
-    facts: ['420 gsm · 100 % French terry cotton', 'Boxy fit, dropped shoulders, two-way zipper', 'FIVR. embroidered on the chest', 'Five-leaf clover and SEDUCTIVE SUCCESS on the back'],
-  },
-  pants: {
-    name: 'Wide-Leg Pants', short: 'Pants', price: 'pants', thumb: 'pants',
-    gallery: ['pants', 'studio', 'szene'],
-    sub: 'Wide leg · open hem · 420 gsm',
-    facts: ['420 gsm · 100 % French terry cotton', 'Wide leg, open hem that sits on the shoe', 'Drawstring waist, side and back pockets', 'Five-leaf clover wrapped around the right leg'],
-  },
-};
-const SIZE_CHART = [
-  { size: 'S',  chest: 57, shoulder: 55, sleeve: 56, length: 67, plength: 100, waist: 33, hip: 49, opening: 24 },
-  { size: 'M',  chest: 59, shoulder: 57, sleeve: 57, length: 69, plength: 101, waist: 35, hip: 51, opening: 25 },
-  { size: 'L',  chest: 61, shoulder: 59, sleeve: 58, length: 71, plength: 102, waist: 37, hip: 53, opening: 26 },
-  { size: 'XL', chest: 63, shoulder: 61, sleeve: 59, length: 73, plength: 103, waist: 39, hip: 55, opening: 27 },
-];
-const LEAVES = ['Faith', 'Hope', 'Love', 'Luck', 'Seductive Success'];
-
-// ---- Hilfen ----
-const $ = (s, el = document) => el.querySelector(s);
-const $$ = (s, el = document) => [...el.querySelectorAll(s)];
-const T = window.FIVR_TEXTE || {};
-const B = window.FIVR_BILDER || {};
-const get = (o, p) => p.split('.').reduce((x, k) => (x && x[k] != null ? x[k] : null), o);
-const txt = (p) => get(T, p);
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const euro = (v) => { const n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? String(v) : n.toLocaleString('de-DE', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; };
-const price = (k) => euro(txt('preise.' + k) || '');
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const LEAF = $('#leaf').getAttribute('d');
-const shopDate = new Date(SHOP_DATE);
-const isFile = (r) => /\.\w{3,4}$/.test(r);
-// Bild-Attribute aus einem bilder.js-Eintrag
-function srcAttrs(ref, sizes = '100vw') {
-  if (!ref) return '';
-  if (isFile(ref)) return `src="${esc(ref)}"`;
-  return `src="${esc(ref)}-800.webp" srcset="${esc(ref)}-800.webp 800w, ${esc(ref)}-1600.webp 1600w" sizes="${esc(sizes)}"`;
-}
-function setImg(img, ref) {
-  if (!ref) { img.hidden = true; return; }
-  if (isFile(ref)) { img.src = ref; img.removeAttribute('srcset'); return; }
-  img.srcset = `${ref}-800.webp 800w, ${ref}-1600.webp 1600w`; img.src = `${ref}-800.webp`;
-}
-const colorImg = (c, slot) => get(B, `farben.${c}.${slot}`);
-
-// ---- Zugang vor dem Start (Passwort auf Coming soon setzt fivr_zugang, wie bisher) ----
+// ---- Zugang vor dem Start (Passwort auf Coming soon setzt fivr_zugang) ----
 (function gate() {
   if (VORSCHAU || Date.now() >= new Date(OPEN_DATE).getTime()) return;
   let ok = false;
@@ -84,317 +20,523 @@ const colorImg = (c, slot) => get(B, `farben.${c}.${slot}`);
   if (!ok) location.replace(TEASER_URL);
 })();
 
-// ---- Texte, Preise, Bilder aus texte.js / bilder.js ----
-$$('[data-t]').forEach(el => { const v = txt(el.dataset.t); if (v) el.textContent = v; });
-$$('[data-versand]').forEach(el => { const k = el.dataset.versand, v = txt('versand.' + k); if (v) el.textContent = k === 'lieferzeit' ? v : euro(v); });
-$$('[data-shop-date]').forEach(el => { el.textContent = shopDate.toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }); });
-$$('img[data-img]').forEach(img => setImg(img, get(B, img.dataset.img)));
-$$('[data-bg]').forEach(el => { const r = get(B, el.dataset.bg); if (r) el.style.backgroundImage = `url("${isFile(r) ? r : r + '-1600.webp'}")`; });
-const footTpl = $('[data-foot-tpl]');
-$$('[data-foot]').forEach(f => f.appendChild(footTpl.content.cloneNode(true)));
+(function () {
+  'use strict';
+  const T = window.FIVR_TEXTE, B = window.FIVR_BILDER;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['black', 'navy', 'burgundy', 'grey'];
+  const SIZES = ['S', 'M', 'L', 'XL'];
+  const get = (path) => path.split('.').reduce((o, k) => (o == null ? o : o[k]), T);
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const eur = (s) => s + ' €';
+  const num = (s) => parseFloat(String(s).replace(',', '.'));
+  const fmt = (n) => n.toFixed(2).replace('.', ',') + ' €';
+  const priceOf = (type) => T.preise[type];
+  const cname = (c) => T.farben[c].name;
 
-// ---- Intro: Kleeblatt setzt sich zusammen (nur beim Betreten von außen) ----
-(function intro() {
-  const box = $('[data-intro]');
-  let fromOutside = true;
-  try { fromOutside = !document.referrer || new URL(document.referrer).origin !== location.origin; } catch (e) { /* egal */ }
-  if (reduce || !fromOutside || location.hash.length > 2) return;
-  $('[data-intro-mark]').innerHTML = LEAVES.map((_, i) => `<g transform="rotate(${i * 72})"><path class="il" style="--i:${i}" d="${LEAF}"/></g>`).join('');
-  box.hidden = false; document.documentElement.classList.add('is-intro');
-  setTimeout(() => { box.classList.add('is-out'); document.documentElement.classList.remove('is-intro'); }, 1250);
-  setTimeout(() => { box.hidden = true; }, 1900);
-})();
-
-// ---- Countdown-Leiste ----
-(function countdown() {
-  const out = $('[data-cd]'), lbl = $('[data-cd-label]');
-  const tick = () => {
-    const open = new Date(OPEN_DATE).getTime(), now = Date.now(), ziel = now < open ? open : shopDate.getTime();
-    if (now >= shopDate.getTime()) { lbl.textContent = 'Drop 01'; out.textContent = 'Shop open'; return; }
-    lbl.textContent = now < open ? 'Pre-order opens in' : 'Pre-order live · Shop opens in';
-    let s = Math.max(0, Math.floor((ziel - now) / 1000));
-    const d = Math.floor(s / 86400); s %= 86400; const h = Math.floor(s / 3600); s %= 3600; const m = Math.floor(s / 60); s %= 60;
-    out.textContent = `${d}d ${String(h).padStart(2, '0')}h ${String(m).padStart(2, '0')}m ${String(s).padStart(2, '0')}s`;
-  };
-  tick(); setInterval(tick, 1000);
-})();
-
-// ---- Navigation: transparent → dunkel beim Scrollen ----
-const topBar = $('[data-top]');
-const onScroll = () => topBar.classList.toggle('is-solid', scrollY > 40 || document.body.dataset.view !== 'home');
-addEventListener('scroll', onScroll, { passive: true });
-
-// ======================================================================
-//  Dialoge
-// ======================================================================
-function openSheet(id) {
-  const d = document.getElementById(id); if (!d) return;
-  $$('dialog[open]').forEach(x => { if (x !== d) x.close(); });
-  if (!d.open) d.showModal();
-}
-function scrollToId(id) {
-  const go = () => { const el = document.getElementById(id); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); };
-  if (document.body.dataset.view !== 'home') { history.pushState(null, '', '#/'); route(); requestAnimationFrame(() => requestAnimationFrame(go)); } else go();
-}
-document.addEventListener('click', (e) => {
-  const o = e.target.closest('[data-open]');
-  if (o) { e.preventDefault(); openSheet(o.dataset.open); return; }
-  const s = e.target.closest('a[data-scroll]');
-  if (s) { e.preventDefault(); const d = s.closest('dialog'); if (d) d.close(); scrollToId(s.getAttribute('href').slice(1)); return; }
-  const c = e.target.closest('[data-close]');
-  if (c) { const d = c.closest('dialog'); if (d) d.close(); }
-});
-$$('dialog').forEach(d => d.addEventListener('click', (e) => { if (e.target === d) d.close(); }));
-
-// ======================================================================
-//  Reservierung (nur im Speicher dieser Seite, nichts im Browser gespeichert)
-// ======================================================================
-const bag = [];
-const keyOf = (it) => `${it.p}|${it.c}|${it.s}`;
-function addToBag(it) {
-  const msg = $('[data-bag-msg]');
-  if (bag.some(x => keyOf(x) === keyOf(it))) msg.textContent = 'Already in your reservation.';
-  else if (bag.length >= MAX_ITEMS) msg.textContent = `Up to ${MAX_ITEMS} pieces per reservation. Remove one to add another.`;
-  else { bag.push(it); msg.textContent = 'Added. No payment now.'; const b = $('.nav__bag'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump'); }
-  renderBag(); openSheet('bag');
-}
-function lineHtml(it, i) {
-  const p = PRODUCTS[it.p], c = COLORS[it.c];
-  return `<li class="line"><span class="line__img"><img ${srcAttrs(colorImg(it.c, p.thumb), '80px')} alt=""></span>
-    <div><p class="line__name">${p.name}</p><p class="line__meta">${c.name} · ${it.s} · ${price(p.price)}</p>${it.p === 'set' ? `<p class="line__gift">+ free beanie · ${c.name}</p>` : ''}</div>
-    <button class="x" type="button" data-remove="${i}" aria-label="Remove ${p.name}, ${c.name}, ${it.s}"><svg><use href="#i-close"/></svg></button></li>`;
-}
-function renderBag() {
-  const html = bag.map(lineHtml).join('');
-  $('[data-bag-lines]').innerHTML = html; $('[data-lines]').innerHTML = html;
-  $('[data-bag-empty]').hidden = $('[data-lines-empty]').hidden = bag.length > 0;
-  $('[data-bag-go]').hidden = !bag.length;
-  $('[data-count]').textContent = bag.length;
-  $('[data-count-txt]').textContent = bag.length ? `· ${bag.length}/${MAX_ITEMS}` : '';
-}
-document.addEventListener('click', (e) => {
-  const r = e.target.closest('[data-remove]');
-  if (r) { bag.splice(+r.dataset.remove, 1); $('[data-bag-msg]').textContent = ''; renderBag(); }
-});
-
-// ======================================================================
-//  Galerie (wischen, Pfeile, Punkte, Vollbild)
-// ======================================================================
-function Gallery(root) {
-  const gal = $('[data-gal]', root), dots = $('[data-gal-dots]', root);
-  let n = 0;
-  const idx = () => Math.round(gal.scrollLeft / Math.max(1, gal.clientWidth));
-  const go = (i) => gal.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * gal.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-  const mark = () => { const i = idx(); $$('[data-dot]', dots).forEach(d => d.setAttribute('aria-current', +d.dataset.dot === i)); root.dataset.first = i === 0; root.dataset.last = i === n - 1; };
-  gal.addEventListener('scroll', mark, { passive: true });
-  dots.addEventListener('click', (e) => { const d = e.target.closest('[data-dot]'); if (d) go(+d.dataset.dot); });
-  $('[data-gal-prev]', root).addEventListener('click', () => go(idx() - 1));
-  $('[data-gal-next]', root).addEventListener('click', () => go(idx() + 1));
-  gal.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(idx() + 1); if (e.key === 'ArrowLeft') go(idx() - 1); });
-  gal.addEventListener('click', (e) => {
-    const img = e.target.closest('img'); if (!img) return;
-    const z = $('[data-zoom-img]'); z.src = img.dataset.full || img.currentSrc; z.alt = img.alt; openSheet('zoom');
-  });
-  return {
-    set(items, keep) {
-      const at = keep ? idx() : 0;
-      n = items.length;
-      gal.innerHTML = items.map((it, i) => `<figure class="${it.stone ? 'is-stone' : ''}"><img ${srcAttrs(it.ref, '(min-width: 900px) 55vw, 100vw')} data-full="${esc(isFile(it.ref) ? it.ref : it.ref + '-1600.webp')}" alt="${esc(it.alt)}" ${i ? 'loading="lazy"' : ''} draggable="false"></figure>`).join('');
-      dots.innerHTML = n > 1 ? items.map((_, i) => `<button type="button" aria-label="Image ${i + 1}" data-dot="${i}"></button>`).join('') : '';
-      gal.scrollLeft = Math.min(at, n - 1) * gal.clientWidth; mark();
-    },
-  };
-}
-
-// ======================================================================
-//  Auswahl (Tracksuit auf der Startseite, Einzelteile auf der Produktseite)
-// ======================================================================
-const VIEW_ALT = { studio: 'on model, front', ruecken: 'back view with the five-leaf clover', szene: 'street photo', set: 'product photo', hoodie: 'product photo', pants: 'product photo' };
-function Configurator(root) {
-  const st = { p: root.dataset.cfg, c: 'black', s: null };
-  const g = Gallery(root);
-  const colorsEl = $('[data-colors]', root), sizesEl = $('[data-sizes]', root), hint = $('[data-hint]', root);
-  function render(keepIdx) {
-    const P = PRODUCTS[st.p], C = COLORS[st.c];
-    $('[data-color-name]', root).textContent = C.name;
-    $('[data-price]', root).textContent = price(P.price);
-    $('[data-price-note]', root).textContent = st.p === 'set' ? `Drop 01 price · regular ${price('setRegulaer')} after Drop 01` : '';
-    const nm = $('[data-name]', root); if (nm) nm.textContent = P.name;
-    const sub = $('[data-sub]', root); if (sub) sub.textContent = P.sub;
-    const facts = $('[data-facts]', root); if (facts) facts.innerHTML = (P.facts || []).map(f => `<li>${f}</li>`).join('');
-    colorsEl.innerHTML = Object.entries(COLORS).map(([k, c]) =>
-      `<button class="sw" type="button" role="radio" aria-checked="${k === st.c}" aria-label="${c.name}" data-c="${k}"><i style="--c:${c.swatch}"></i></button>`).join('');
-    sizesEl.innerHTML = SIZES.map(s => `<button class="sz" type="button" role="radio" aria-checked="${s === st.s}" data-s="${s}">${s}</button>`).join('');
-    const items = P.gallery.map(slot => ({ ref: colorImg(st.c, slot), alt: `${P.name} in ${C.name}, ${VIEW_ALT[slot]}`, stone: ['set', 'hoodie', 'pants'].includes(slot) })).filter(x => x.ref);
-    g.set(items, keepIdx);
-    const bi = $('[data-beanie-img]', root);
-    if (bi) { setImg(bi, colorImg(st.c, 'beanie')); bi.sizes = '64px'; $('[data-beanie-txt]', root).textContent = `Free · ${C.name}`; }
-    if (root.closest('[data-view-el="product"]')) document.title = `${P.name} — ${C.name} · FIVR.`;
+  /* ===== Bilder ===== */
+  function imgAttrs(base, sizes) {
+    return `src="${base}-800.webp" srcset="${base}-800.webp 800w, ${base}-1600.webp 1600w" sizes="${sizes || '100vw'}"`;
   }
-  colorsEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-c]'); if (!b || b.dataset.c === st.c) return;
-    st.c = b.dataset.c; root.classList.remove('is-swap'); void root.offsetWidth; root.classList.add('is-swap');
-    if (st.p !== 'set') history.replaceState(null, '', `#/p/${st.p}-${st.c}`);
-    render(true);
-  });
-  sizesEl.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-s]'); if (!b) return;
-    st.s = b.dataset.s; $$('[data-s]', sizesEl).forEach(x => x.setAttribute('aria-checked', x === b)); hint.textContent = '';
-  });
-  $('[data-reserve]', root).addEventListener('click', () => {
-    if (!st.s) {
-      hint.textContent = 'Pick your size.';
-      sizesEl.classList.remove('shake'); void sizesEl.offsetWidth; sizesEl.classList.add('shake'); return;
+  function setImg(img, base, sizes) {
+    img.srcset = `${base}-800.webp 800w, ${base}-1600.webp 1600w`;
+    img.sizes = sizes || '100vw';
+    img.src = `${base}-800.webp`;
+  }
+
+  /* ===== Texte einsetzen ===== */
+  function applyTexts(root = document) {
+    $$('[data-t]', root).forEach((el) => { const v = get(el.dataset.t); if (typeof v === 'string') el.textContent = v.replace('{set}', eur(T.preise.set)); });
+    $$('[data-t-aria]', root).forEach((el) => { const v = get(el.dataset.tAria); if (v) el.setAttribute('aria-label', v); });
+  }
+  applyTexts();
+  $$('.mq').forEach((m) => { m.textContent = T.marquee.repeat(4); });
+  const HERO_ALT = 'Model in the FIVR. Heavyweight Tracksuit in Heather Grey, standing in a concrete underpass';
+  setImg($('#hero-img'), B.hero, '(min-width: 900px) 54vw, 100vw');
+  $('#hero-img').alt = HERO_ALT;
+
+  /* ===== Intro ===== */
+  (function intro() {
+    const el = $('#intro');
+    // Nur beim Betreten von außen, nichts wird im Browser gespeichert.
+    let fromOutside = true;
+    try { fromOutside = !document.referrer || new URL(document.referrer).origin !== location.origin; } catch (e) {}
+    const startHero = () => requestAnimationFrame(() => $('.hero').classList.add('go'));
+    if (RM || !fromOutside || location.hash) { startHero(); return; }
+    el.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    let done = false;
+    const close = () => {
+      if (done) return; done = true;
+      el.classList.add('out');
+      document.documentElement.style.overflow = '';
+      setTimeout(startHero, 150);
+      setTimeout(() => { el.hidden = true; }, 600);
+    };
+    el.addEventListener('click', close);
+    addEventListener('keydown', close, { once: true });
+    setTimeout(close, 1000);
+  })();
+
+  /* ===== Countdown ===== */
+  (function countdown() {
+    const open = new Date(OPEN_DATE).getTime(), shop = new Date(SHOP_DATE).getTime();
+    const lab = $('#cd-label'), tim = $('#cd-time');
+    const p = (n) => String(n).padStart(2, '0');
+    function tick() {
+      const now = Date.now();
+      let target, label;
+      if (now < open) { target = open; label = T.bar.vorOpen; }
+      else if (now < shop) { target = shop; label = T.bar.live; }
+      else { lab.textContent = T.bar.offen; tim.textContent = ''; return; }
+      let s = Math.max(0, Math.floor((target - now) / 1000));
+      const d = Math.floor(s / 86400); s -= d * 86400;
+      const h = Math.floor(s / 3600); s -= h * 3600;
+      const m = Math.floor(s / 60); s -= m * 60;
+      if (lab.textContent !== label) lab.textContent = label;
+      tim.textContent = `${d}d ${p(h)}h ${p(m)}m ${p(s)}s`;
     }
-    addToBag({ p: st.p, c: st.c, s: st.s });
+    tick(); setInterval(tick, 1000);
+  })();
+
+  /* ===== Navigation dunkel beim Scrollen ===== */
+  new IntersectionObserver(([e]) => $('#head').classList.toggle('scrolled', !e.isIntersecting)).observe($('#top-sentinel'));
+
+  /* ===== Reveal / Zeichnen / Hochzählen ===== */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const t = e.target;
+      t.classList.add('in');
+      (proxyOf.get(t) || []).forEach((m) => m.classList.add('in'));
+      if (t.dataset.count) countUp(t);
+      io.unobserve(t);
+    });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.12 });
+  // clip-path-Elemente sind für den Observer "unsichtbar" -> Eltern beobachten
+  const proxyOf = new WeakMap();
+  function observe(root = document) {
+    $$('.rv, .mask, .draw-clover, [data-count]', root).forEach((el) => {
+      if (RM) { el.classList.add('in'); return; }
+      if (el.classList.contains('in')) return;
+      if (el.classList.contains('mask')) { const p = el.parentElement; proxyOf.set(p, (proxyOf.get(p) || []).concat(el)); io.observe(p); }
+      else io.observe(el);
+    });
+  }
+  function countUp(el) {
+    if (RM) return;
+    const to = +el.dataset.count, dur = 1600, t0 = performance.now();
+    const step = (t) => {
+      const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = Math.round(to * e);
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+  // Staffelung in Gruppen
+  $$('.facts li').forEach((li, i) => li.style.setProperty('--d', i * 0.08 + 's'));
+
+  /* ===== Toast ===== */
+  let toastT;
+  function toast(msg) {
+    const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+    clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  /* ===== Tasche ===== */
+  let bag = [];   // nur im Speicher der Seite, nichts im Browser gespeichert
+  const keyOf = (i) => `${i.type}|${i.color}|${i.size}`;
+  function saveBag() {}
+  function addToBag(item) {
+    if (bag.some((b) => keyOf(b) === keyOf(item))) { toast(T.tracksuit.doppelt); return false; }
+    if (bag.length >= MAX_ITEMS) { toast(T.tracksuit.voll); return false; }
+    bag.push(item); saveBag(); renderBag();
+    const c = $('#bag-count'); c.classList.remove('bump'); void c.offsetWidth; c.classList.add('bump');
+    return true;
+  }
+  function removeFromBag(k) { bag = bag.filter((b) => keyOf(b) !== k); saveBag(); renderBag(); }
+  function thumbOf(i) { return (i.type === 'set' ? B.set : i.type === 'hoodie' ? B.hoodie : B.pants)[i.color]; }
+  function itemHTML(i) {
+    const p = T.produkte[i.type];
+    return `<li class="sel-item"><img src="${thumbOf(i)}-800.webp" alt="" loading="lazy" width="56" height="70">
+      <div><b>${esc(p.kurz)}</b><small>${esc(cname(i.color))} · ${esc(i.size)}</small>${i.type === 'set' ? `<span class="bn">${esc(T.reserve.beanie)} · ${esc(cname(i.color))}</span>` : ''}</div>
+      <div class="sel-right"><span class="price">${eur(priceOf(i.type))}</span><button type="button" class="rm" data-rm="${esc(keyOf(i))}" aria-label="${esc(T.reserve.entfernen + ': ' + p.kurz + ', ' + cname(i.color) + ', ' + i.size)}">${esc(T.reserve.entfernen)}</button></div></li>`;
+  }
+  function totalHTML() {
+    if (!bag.length) return '';
+    const sum = bag.reduce((a, i) => a + num(priceOf(i.type)), 0);
+    return `<span>${esc(T.reserve.summe)}</span><b>${fmt(sum)}</b>`;
+  }
+  function renderBag() {
+    $('#bag-count').textContent = bag.length;
+    const html = bag.length ? bag.map(itemHTML).join('') : '';
+    $('#bag-list').innerHTML = html || `<li class="sel-empty">${esc(T.bag.leer)}</li>`;
+    $('#rs-list').innerHTML = html || `<li class="sel-empty">${esc(T.reserve.leer)}</li>`;
+    $('#bag-total').innerHTML = totalHTML();
+    $('#rs-total').innerHTML = totalHTML();
+    $('#bag-go').hidden = !bag.length;
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-rm]'); if (b) removeFromBag(b.dataset.rm);
   });
-  render();
-  return { show(p, c) { if (st.p !== p) st.s = null; st.p = p; st.c = c; render(); }, color(c) { st.c = c; render(); } };
-}
-const setCfg = Configurator($('[data-cfg="set"]'));
-const pieceCfg = Configurator($('[data-cfg="hoodie"]'));
 
-// ---- Vier Colorways (Antippen wählt die Farbe im Tracksuit-Bereich) ----
-$('[data-cw]').innerHTML = Object.entries(COLORS).map(([k, c], i) =>
-  `<li><button class="cw__item" type="button" data-cw-c="${k}"><span class="cw__img"><img ${srcAttrs((B.colorways || [])[i] || colorImg(k, 'studio'), '(min-width: 900px) 25vw, 60vw')} alt="Model in the ${c.name} FIVR. tracksuit" loading="lazy"></span><span class="cw__name"><i style="--c:${c.swatch}"></i>${c.name}</span></button></li>`).join('');
-$('[data-cw]').addEventListener('click', (e) => { const b = e.target.closest('[data-cw-c]'); if (!b) return; setCfg.color(b.dataset.cwC); scrollToId('tracksuit'); });
+  /* ===== Konfigurator (Tracksuit + Produktseiten) ===== */
+  const state = { set: { color: 'black', size: null } };
+  function galleryFor(type, color) {
+    if (type === 'set') return [B.set[color], B.model[color], B.hoodie[color], B.pants[color]];
+    if (type === 'hoodie') return [B.hoodie[color], B.model[color], B.set[color]];
+    return [B.pants[color], B.model[color], B.set[color]];
+  }
+  function altFor(type, color, i) {
+    const p = T.produkte[type].name, c = cname(color);
+    const list = type === 'set'
+      ? [`${p} in ${c}: zip hoodie and wide-leg pants`, `Model wearing the ${p} in ${c}`, `Zip Hoodie in ${c}, front`, `Wide-Leg Pants in ${c}, front`]
+      : type === 'hoodie'
+        ? [`Zip Hoodie in ${c}, front`, `Model wearing the Zip Hoodie in ${c}`, `Full tracksuit in ${c}`]
+        : [`Wide-Leg Pants in ${c}, front`, `Model wearing the Wide-Leg Pants in ${c}`, `Full tracksuit in ${c}`];
+    return list[i];
+  }
 
-// ---- Einzelteile ----
-$('[data-cards]').innerHTML = ['hoodie', 'pants'].map(p => {
-  const P = PRODUCTS[p];
-  return `<li><a class="card" href="#/p/${p}-black">
-    <span class="card__img"><img ${srcAttrs(colorImg('black', P.thumb), '(min-width: 900px) 30vw, 50vw')} alt="${P.name} in Black" loading="lazy" data-card-img="${p}"></span>
-    <span class="card__name">${P.name}</span>
-    <span class="card__price">${price(P.price)}</span>
-    <span class="card__dots">${Object.entries(COLORS).map(([k, c]) => `<i style="--c:${c.swatch}" data-card-c="${k}" title="${c.name}"></i>`).join('')}</span>
-    <span class="card__btn">Reserve</span></a></li>`;
-}).join('');
-// Farbe auf der Karte antippen/drüberfahren = Vorschau wechseln (Link öffnet dann diese Farbe)
-const cardColor = (e) => {
-  const d = e.target.closest('[data-card-c]'); if (!d) return;
-  const a = d.closest('a'), img = $('img', a), p = img.dataset.cardImg;
-  setImg(img, colorImg(d.dataset.cardC, PRODUCTS[p].thumb)); a.href = `#/p/${p}-${d.dataset.cardC}`;
-};
-$('[data-cards]').addEventListener('pointerover', cardColor);
-$('[data-cards]').addEventListener('click', cardColor);
+  function buildConfigurator(root, type, opts) {
+    const st = opts.state;
+    const p = T.produkte[type];
+    const isSet = type === 'set';
+    const uid = root.id;
+    const SZ = '(min-width: 960px) 55vw, 100vw';
+    const slides = galleryFor(type, st.color);
+    root.innerHTML = `
+      <div class="gallery mask">
+        <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">
+          ${slides.map((s, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, i))}"><img ${imgAttrs(s, SZ)} alt="${esc(altFor(type, st.color, i))}" ${opts.eager && i === 0 ? '' : 'loading="lazy"'} decoding="async" width="1280" height="1600"></button>`).join('')}
+        </div>
+        <span class="g-count mono"><span class="gc-i">01</span> / ${String(slides.length).padStart(2, '0')}</span>
+        <div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>
+        <div class="g-dots">${slides.map((_, i) => `<button type="button" class="g-dot" data-i="${i}" aria-label="${i + 1} / ${slides.length}" aria-current="${i === 0}"></button>`).join('')}</div>
+      </div>
+      <div class="c-info">
+        ${isSet ? `<p class="mono kicker rv">${esc(T.hero.kicker)}</p>` : ''}
+        <div class="rv"><${opts.h1 ? 'h1' : 'h2'} class="display c-title" id="${isSet ? 'ts-title' : uid + '-title'}">${esc(p.name)}</${opts.h1 ? 'h1' : 'h2'}><p class="c-sub" style="margin-top:12px">${esc(isSet ? T.tracksuit.sub : p.sub)}</p></div>
+        <div class="price-row rv"><span class="price">${eur(priceOf(type))}</span>${isSet ? `<span class="price-tag mono">Drop 01</span><span class="price-hint mono">${esc(T.allgemein.regulaer + ' ' + eur(T.preise.setRegulaer))}</span>` : ''}</div>
+        <p class="tax rv">${esc(T.allgemein.steuer)}</p>
+        <div class="rv">
+          <div class="opt-label mono"><span>${esc(T.tracksuit.farbe)}</span><span class="opt-val" aria-hidden="true"><span>${esc(cname(st.color))}</span></span></div>
+          <div class="swatches" role="radiogroup" aria-label="${esc(T.tracksuit.farbe)}">
+            ${COLORS.map((c) => `<button type="button" class="swatch" role="radio" aria-checked="${c === st.color}" data-c="${c}" style="--c:${T.farben[c].hex}" aria-label="${esc(cname(c))}"><i></i></button>`).join('')}
+          </div>
+        </div>
+        <div class="rv">
+          <div class="opt-label mono"><span>${esc(T.tracksuit.groesse)}</span><button type="button" class="fit-link" data-open="dlg-size">${esc(T.tracksuit.fit)}</button></div>
+          <div class="sizes" role="radiogroup" aria-label="${esc(T.tracksuit.groesse)}">
+            ${SIZES.map((s) => `<button type="button" class="size" role="radio" aria-checked="${s === st.size}" data-s="${s}">${s}</button>`).join('')}
+          </div>
+        </div>
+        <p class="pick-msg" aria-live="polite"></p>
+        ${isSet ? `<div class="beanie rv"><div class="beanie-img"><img src="${B.beanie[st.color]}-800.webp" alt="FIVR. beanie in ${esc(cname(st.color))}" loading="lazy" width="64" height="62"></div><div><b><span class="gold-dot" aria-hidden="true"></span>${esc(T.tracksuit.beanie)}</b><span class="bn-txt">${esc(T.tracksuit.beanieIn)} ${esc(cname(st.color))}</span></div></div>` : ''}
+        <button type="button" class="btn btn-light btn-block rv reserve-btn"><span>${esc(isSet ? T.tracksuit.cta : T.pdp.cta)}</span><span class="arrow" aria-hidden="true">→</span></button>
+        <p class="cta-note rv">${esc(T.tracksuit.note)}</p>
+      </div>`;
 
-// ---- Bildstreifen ----
-$('[data-strip]').innerHTML = (B.stadt || []).map(r => `<figure><img ${srcAttrs(r, '(min-width: 900px) 30vw, 72vw')} alt="FIVR. tracksuit worn in the city" loading="lazy"></figure>`).join('');
+    const track = $('.g-track', root), dots = $$('.g-dot', root), count = $('.gc-i', root);
+    let idx = 0;
+    const go = (i) => { i = Math.max(0, Math.min(dots.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: RM ? 'auto' : 'smooth' }); };
+    track.addEventListener('scroll', () => {
+      const i = Math.round(track.scrollLeft / track.clientWidth);
+      if (i !== idx) { idx = i; dots.forEach((d, k) => d.setAttribute('aria-current', k === i)); count.textContent = String(i + 1).padStart(2, '0'); }
+    }, { passive: true });
+    track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
+    $$('.g-arrow', root).forEach((b) => b.addEventListener('click', () => go(idx + +b.dataset.dir)));
+    dots.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i)));
+    $$('.g-slide', root).forEach((s) => s.addEventListener('click', () => {
+      const img = $('img', s);
+      const lb = $('#lb-img'); lb.src = img.currentSrc.replace('-800.webp', '-1600.webp'); lb.alt = img.alt;
+      openDlg('dlg-lightbox');
+    }));
 
-// ---- Sanftes Einblenden beim Scrollen ----
-if (!reduce && 'IntersectionObserver' in window) {
-  const io = new IntersectionObserver((es) => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
-  $$('.sec__head, .row, .cw li, .cards li, .specs li, .strip figure, .display, .story__in, .reserve__in > *').forEach(el => { el.classList.add('rv'); io.observe(el); });
-}
-
-// ======================================================================
-//  Größenrechner (Schätzung aus Körpergröße + Gewicht, Kleidungsmaße)
-// ======================================================================
-const FIT = { chestEase: 22, hipEase: 4, waistStretch: 1.3 };
-function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; return { chest: 52 + 1.9 * bmi + 0.15 * d, waist: 18 + 2.9 * bmi + 0.25 * d, hip: 60 + 1.6 * bmi + 0.1 * d }; }
-function recommend(h, w, fit) {
-  const b = estimateBody(h, w), last = SIZE_CHART.length - 1;
-  const first = (ok) => { const i = SIZE_CHART.findIndex(ok); return i === -1 ? last : i; };
-  const top = first(r => r.chest * 2 >= b.chest + FIT.chestEase);
-  const bottom = first(r => r.hip * 2 >= b.hip + FIT.hipEase && r.waist * 2 * FIT.waistStretch >= b.waist);
-  let i = Math.max(top, bottom), capped = false;
-  if (fit === 'oversized') { if (i < last) i += 1; else capped = true; }
-  const over = SIZE_CHART[last].chest * 2 < b.chest + FIT.chestEase || SIZE_CHART[last].hip * 2 < b.hip + FIT.hipEase;
-  return { i, top, bottom, capped, over };
-}
-let tab = 'hoodie', recIndex = -1;
-function renderTable() {
-  const cols = tab === 'hoodie' ? [['chest', 'Chest'], ['shoulder', 'Shoulder'], ['sleeve', 'Sleeve'], ['length', 'Length']] : [['plength', 'Length'], ['waist', 'Waist'], ['hip', 'Hip'], ['opening', 'Hem']];
-  $('[data-size-table]').innerHTML = `<table class="st"><thead><tr><th>Size</th>${cols.map(c => `<th>${c[1]}</th>`).join('')}</tr></thead><tbody>${SIZE_CHART.map((r, i) => `<tr class="${i === recIndex ? 'is-rec' : ''}"><th>${r.size}</th>${cols.map(c => `<td>${r[c[0]]}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
-}
-function renderFit() {
-  const f = $('[data-fit]'), h = +f.h.value, w = +f.w.value, out = $('[data-fit-out]');
-  if (!(h >= 140 && h <= 215 && w >= 40 && w <= 160)) { out.textContent = 'Enter height (140–215 cm) and weight (40–160 kg).'; recIndex = -1; renderTable(); return; }
-  const r = recommend(h, w, f.fit.value); recIndex = r.i;
-  out.innerHTML = r.over ? `Even <b>XL</b>, our largest size in Drop 01, may sit close. Check the measurements below.`
-    : `We recommend <b>${SIZE_CHART[r.i].size}</b>.${r.top !== r.bottom ? ` Hoodie alone: ${SIZE_CHART[r.top].size}, pants alone: ${SIZE_CHART[r.bottom].size}.` : ''}${f.fit.value === 'oversized' ? (r.capped ? ' XL is our largest size.' : ' One size up for the oversized look.') : ''}`;
-  renderTable();
-}
-$('[data-fit]').addEventListener('input', renderFit);
-$('[data-fit]').addEventListener('change', renderFit);
-$('[data-fit]').addEventListener('submit', (e) => e.preventDefault());
-$$('[data-tab]').forEach(b => b.addEventListener('click', () => { tab = b.dataset.tab; $$('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b)); renderTable(); }));
-renderFit();
-
-// ======================================================================
-//  Story: fünf Blätter, das fünfte gold
-// ======================================================================
-(function story() {
-  const svg = $('[data-story-clover]'), word = $('[data-story-word]');
-  svg.innerHTML = LEAVES.map((n, i) => `<g transform="rotate(${i * 72})"><path d="${LEAF}" class="${i === 4 ? 'g5' : ''}" data-leaf="${i}"><title>${n}</title></path></g>`).join('');
-  let timers = [];
-  const set = (i) => { $$('path', svg).forEach(p => p.classList.toggle('is-on', +p.dataset.leaf <= i)); word.textContent = `0${i + 1} · ${LEAVES[i]}`; };
-  svg.addEventListener('click', (e) => { const t = e.target.closest('[data-leaf]'); if (t) { timers.forEach(clearTimeout); set(+t.dataset.leaf); } });
-  const play = () => { timers.forEach(clearTimeout); if (reduce) return set(4); timers = LEAVES.map((_, i) => setTimeout(() => set(i), 300 + 650 * i)); };
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { play(); io.disconnect(); } }, { threshold: .4 });
-    io.observe(svg);
-  } else set(4);
-})();
-
-// ======================================================================
-//  Absenden an Brevo
-// ======================================================================
-(function form() {
-  const f = $('[data-form]'), err = $('[data-err]'), btn = $('[data-submit]');
-  f.addEventListener('submit', async (e) => {
-    e.preventDefault(); err.textContent = '';
-    const name = f.vorname.value.trim(), email = f.email.value.trim();
-    if (!bag.length) { err.textContent = 'Pick at least one piece first.'; return; }
-    if (!name) { err.textContent = 'Enter your first name.'; f.vorname.focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { err.textContent = 'Enter a valid email address.'; f.email.focus(); return; }
-    if (!f.consent.checked) { err.textContent = 'Bitte bestätige die Einwilligung (Häkchen setzen).'; return; }
-    if (f._gotcha.value) { fertig(); return; }
-    const data = { email, name, teil: bag.map(x => PRODUCTS[x.p].short).join(' | '), farbe: bag.map(x => COLORS[x.c].name).join(' | '), size: bag.map(x => x.s).join(' | '), marketing: f.marketing.checked, account: f.account.checked };
-    btn.disabled = true; btn.classList.add('is-busy');
-    try {
-      if (VORSCHAU) { console.info('[FIVR.] Interne Vorschau: nichts gesendet.', data); await new Promise(r => setTimeout(r, 600)); }
+    function setColor(c, silent) {
+      if (c === st.color && !silent) return;
+      st.color = c;
+      $$('.swatch', root).forEach((b) => b.setAttribute('aria-checked', b.dataset.c === c));
+      // Bilder weich überblenden
+      const list = galleryFor(type, c);
+      $$('.g-slide', root).forEach((s, i) => {
+        const old = $('img', s);
+        const n = old.cloneNode();
+        n.removeAttribute('loading');
+        n.classList.add('fade');
+        n.alt = altFor(type, c, i);
+        s.setAttribute('aria-label', T.tracksuit.zoom + ': ' + n.alt);
+        setImg(n, list[i], SZ);
+        s.appendChild(n);
+        const show = () => requestAnimationFrame(() => { n.classList.remove('fade'); setTimeout(() => old.remove(), RM ? 0 : 850); });
+        if (n.complete) show(); else { n.onload = show; n.onerror = show; }
+      });
+      // Farbname animiert
+      const val = $('.opt-val', root), cur = $('span', val);
+      const nx = document.createElement('span'); nx.textContent = cname(c);
+      if (RM) { val.replaceChildren(nx); }
       else {
-        const body = new FormData();
-        Object.entries(BREVO_FELDER).forEach(([k, feld]) => { const v = data[k]; if (v === true) body.append(feld, '1'); else if (v !== false && v != null && v !== '') body.append(feld, String(v)); });
-        body.append('email_address_check', ''); body.append('locale', 'de');
-        const res = await fetch(FORM_ENDPOINT + (FORM_ENDPOINT.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body });
-        const out = await res.json().catch(() => ({}));
-        if (!res.ok || out.success === false) throw new Error('Brevo ' + res.status);
+        nx.className = 'enter'; nx.style.position = 'absolute'; val.style.position = 'relative';
+        val.appendChild(nx);
+        requestAnimationFrame(() => { cur.classList.add('leave'); nx.classList.remove('enter'); });
+        setTimeout(() => { cur.remove(); nx.style.position = ''; }, 560);
       }
-      fertig();
-    } catch (er) { console.warn('[FIVR.]', er); err.textContent = 'Something went wrong. Check your connection and try again.'; }
-    finally { btn.disabled = false; btn.classList.remove('is-busy'); }
-  });
-  function fertig() {
-    f.hidden = true; $('[data-lines]').hidden = true; bag.length = 0; renderBag(); $('[data-lines-empty]').hidden = true;
-    const d = $('[data-done]');
-    $('[data-done-mark]').innerHTML = LEAVES.map((_, i) => `<g transform="rotate(${i * 72})"><path class="dl${i === 4 ? ' g5' : ''}" style="--i:${i}" d="${LEAF}"/></g>`).join('');
-    d.hidden = false; d.focus({ preventScroll: true }); scrollToId('reserve');
+      if (isSet) {
+        const bi = $('.beanie-img', root), old = $('img', bi), n = old.cloneNode();
+        n.removeAttribute('loading'); n.style.opacity = 0; n.src = B.beanie[c] + '-800.webp'; n.alt = 'FIVR. beanie in ' + cname(c);
+        bi.appendChild(n); requestAnimationFrame(() => requestAnimationFrame(() => { n.style.opacity = 1; setTimeout(() => old.remove(), 700); }));
+        $('.bn-txt', root).textContent = T.tracksuit.beanieIn + ' ' + cname(c);
+      }
+      if (opts.onColor) opts.onColor(c);
+    }
+    function setSize(s) {
+      st.size = s;
+      $$('.size', root).forEach((b) => b.setAttribute('aria-checked', b.dataset.s === s));
+      $('.pick-msg', root).textContent = '';
+    }
+    $$('.swatch', root).forEach((b) => b.addEventListener('click', () => setColor(b.dataset.c)));
+    $$('.size', root).forEach((b) => b.addEventListener('click', () => setSize(b.dataset.s)));
+    radioKeys($('.swatches', root)); radioKeys($('.sizes', root));
+    $('.reserve-btn', root).addEventListener('click', () => {
+      if (!st.size) {
+        $('.pick-msg', root).textContent = T.tracksuit.pick;
+        const sz = $('.sizes', root); sz.classList.remove('shake'); void sz.offsetWidth; sz.classList.add('shake');
+        $('.size', root).focus({ preventScroll: true });
+        return;
+      }
+      if (addToBag({ type, color: st.color, size: st.size })) { toast(T.tracksuit.added); openDlg('dlg-bag'); }
+    });
+    observe(root);
+    return { setColor, setSize, root };
   }
-})();
+  function radioKeys(group) {
+    group.addEventListener('keydown', (e) => {
+      const btns = $$('[role=radio]', group), i = btns.indexOf(document.activeElement);
+      if (i < 0) return;
+      let n = null;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') n = (i + 1) % btns.length;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') n = (i - 1 + btns.length) % btns.length;
+      if (n !== null) { e.preventDefault(); btns[n].focus(); btns[n].click(); }
+    });
+  }
 
-// ======================================================================
-//  Seiten: Startseite oder Einzelteil (#/p/hoodie-black)
-// ======================================================================
-function route() {
-  const h = location.hash.replace(/^#\/?/, '');
-  let view = 'home';
-  if (h.startsWith('p/')) {
-    const [p, c] = h.slice(2).split('-');
-    if (p === 'set') { history.replaceState(null, '', '#/'); if (COLORS[c]) setCfg.color(c); requestAnimationFrame(() => scrollToId('tracksuit')); }
-    else if (PRODUCTS[p]) { pieceCfg.show(p, COLORS[c] ? c : 'black'); view = 'product'; }
+  const ts = buildConfigurator($('#ts-config'), 'set', { state: state.set });
+
+  /* ===== Colorways ===== */
+  $('#cw-list').innerHTML = COLORS.map((c, i) => `
+    <li><button type="button" class="cw-card" data-c="${c}">
+      <div class="cw-media mask" style="--d:${i * 0.12}s"><img ${imgAttrs(B.set[c], '(min-width: 760px) 25vw, 72vw')} alt="${esc(T.produkte.set.name)} in ${esc(cname(c))}" loading="lazy" decoding="async" width="1280" height="1600"></div>
+      <div class="cw-meta"><span class="mono"><span class="dot" style="--c:${T.farben[c].hex}"></span>${esc(cname(c))}</span><span class="mono go">${esc(T.colorways.waehlen)} →</span></div>
+    </button></li>`).join('');
+  $$('.cw-card').forEach((b) => b.addEventListener('click', () => {
+    ts.setColor(b.dataset.c);
+    $('#tracksuit').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  }));
+
+  /* ===== Einzelteile ===== */
+  $('#piece-grid').innerHTML = ['hoodie', 'pants'].map((t, i) => `
+    <a class="piece rv" style="--d:${i * 0.12}s" href="#/p/${t}-${t === 'hoodie' ? 'black' : 'navy'}">
+      <div class="piece-media"><img ${imgAttrs(B[t][t === 'hoodie' ? 'black' : 'navy'], '(min-width: 760px) 50vw, 100vw')} alt="${esc(T.produkte[t].name)}" loading="lazy" decoding="async" width="1280" height="1600"></div>
+      <div class="piece-meta"><div><h3 class="display">${esc(T.produkte[t].kurz)}</h3><p>${esc(T.produkte[t].sub)}</p></div><span class="price">${eur(priceOf(t))}</span></div>
+      <p class="tax">${esc(T.allgemein.steuer)}</p>
+    </a>`).join('');
+
+  /* ===== Details ===== */
+  const capKeys = ['d1', 'd2', 'd3'];
+  const DETAIL_ALT = {
+    kleeblatt: 'Close-up of the five leaf clover appliqué on the back of the black hoodie',
+    zipper: 'Folded black zip hoodie with metal 2-way zipper on concrete steps',
+    ruecken: 'Back of the Heather Grey hoodie with black clover and the words Seductive Success',
+  };
+  $('#details').innerHTML = Object.entries(B.details).map(([k, src]) => ({ src, alt: DETAIL_ALT[k] || '' })).map((d, i) => `
+    <figure class="rv" style="--d:${i * 0.1}s"><div class="d-media mask" style="--d:${i * 0.1}s"><img ${imgAttrs(d.src, i === 0 ? '(min-width: 900px) 45vw, 100vw' : '(min-width: 900px) 28vw, 50vw')} alt="${esc(d.alt)}" loading="lazy" decoding="async"></div>
+    <figcaption class="mono">${esc(T.made[capKeys[i]])}</figcaption></figure>`).join('');
+
+  /* ===== Story ===== */
+  (function story() {
+    const svg = $('.story-clover'), leaves = $$('.sleaf', svg), word = $('#story-word'), wrap = $('#leaf-btns');
+    const names = T.story.blaetter;
+    wrap.innerHTML = names.map((n, i) => `<button type="button" class="leaf-btn${i === 4 ? ' g' : ''}" aria-pressed="false" data-i="${i}">${esc(n)}</button>`).join('');
+    const btns = $$('.leaf-btn', wrap);
+    function pick(i) {
+      leaves.forEach((l, k) => { l.classList.add('on'); l.classList.toggle('active', k === i); });
+      svg.classList.add('focus');
+      btns.forEach((b, k) => b.setAttribute('aria-pressed', k === i));
+      word.textContent = names[i];
+      word.classList.toggle('gold', i === 4);
+    }
+    leaves.forEach((l, i) => {
+      l.setAttribute('tabindex', '0'); l.setAttribute('role', 'button'); l.setAttribute('aria-label', names[i]);
+      l.addEventListener('click', () => pick(i));
+      l.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(i); } });
+    });
+    btns.forEach((b, i) => b.addEventListener('click', () => pick(i)));
+    word.textContent = T.story.hint; word.classList.add('mono');
+    const fill = () => {
+      leaves.forEach((l, i) => setTimeout(() => l.classList.add('on'), RM ? 0 : i * 420));
+      setTimeout(() => { word.classList.remove('mono'); word.style.opacity = ''; }, RM ? 0 : 2200);
+    };
+    if (RM) { fill(); return; }
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { fill(); o.disconnect(); } }, { threshold: 0.45 });
+    o.observe(svg);
+  })();
+
+  /* ===== Dialoge ===== */
+  function openDlg(id) {
+    const d = document.getElementById(id); if (!d) return;
+    $$('dialog[open]').forEach((o) => { if (o !== d && o.id !== 'dlg-lightbox') o.close(); });
+    if (!d.open) d.showModal();
   }
-  const changed = document.body.dataset.view !== view;
-  document.body.dataset.view = view;
-  $$('[data-view-el]').forEach(el => { el.hidden = el.dataset.viewEl !== view; });
-  if (view === 'home') document.title = 'FIVR. Clothing — Drop 01';
-  $$('dialog[open]').forEach(d => d.close());
-  if (changed || view === 'product') scrollTo(0, 0);
-  onScroll();
-}
-addEventListener('hashchange', route);
-renderBag();
-route();
-// alte Links (#tracksuit, #reserve …) direkt anspringen
-if (/^#[a-z]+$/.test(location.hash) && document.getElementById(location.hash.slice(1))) requestAnimationFrame(() => scrollToId(location.hash.slice(1)));
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]');
+    if (o) { e.preventDefault(); openDlg(o.dataset.open); return; }
+    const c = e.target.closest('[data-close]');
+    if (c) { c.closest('dialog').close(); return; }
+  });
+  $$('dialog').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); // Klick auf Hintergrund
+    d.addEventListener('close', () => { if (d.id === 'dlg-lightbox') $('#lb-img').removeAttribute('src'); });
+  });
+  // Links in Menü/Tasche schließen den Dialog
+  $$('#dlg-menu a[href^="#"], #bag-go').forEach((a) => a.addEventListener('click', () => a.closest('dialog').close()));
+
+  // Size guide
+  const tbl = (kopf, werte) => `<thead><tr>${kopf.map((k) => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${werte.map((r) => `<tr>${r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody>`;
+  $('#tbl-hoodie').innerHTML = tbl(T.size.hoodieKopf, T.size.hoodieWerte);
+  $('#tbl-pants').innerHTML = tbl(T.size.pantsKopf, T.size.pantsWerte);
+  // Empfehlung aus geschätzten Körpermaßen und den Kleidungsmaßen in texte.js
+  const CHART = T.size.hoodieWerte.map((r, i) => ({ chest: +r[1], waist: +T.size.pantsWerte[i][2], hip: +T.size.pantsWerte[i][3] }));
+  function recommend(h, w) {
+    if (!(h >= 140 && h <= 215 && w >= 40 && w <= 160)) return null;
+    const b = estimateBody(h, w), last = CHART.length - 1;
+    const first = (ok) => { const i = CHART.findIndex(ok); return i === -1 ? last : i; };
+    const top = first((r) => r.chest * 2 >= b.chest + FIT.chestEase);
+    const bottom = first((r) => r.hip * 2 >= b.hip + FIT.hipEase && r.waist * 2 * FIT.waistStretch >= b.waist);
+    return SIZES[Math.max(top, bottom)];
+  }
+  let lastSizeCtx = null;
+  ['#s-h', '#s-w'].forEach((s) => $(s).addEventListener('input', () => {
+    const r = recommend(+$('#s-h').value, +$('#s-w').value);
+    $('#calc-out').hidden = !r;
+    if (r) $('#calc-size').textContent = r;
+  }));
+  document.addEventListener('click', (e) => {
+    const f = e.target.closest('.fit-link'); if (f) lastSizeCtx = f.closest('.configurator');
+  }, true);
+  $('#calc-use').addEventListener('click', () => {
+    const s = $('#calc-size').textContent;
+    const ctx = lastSizeCtx && lastSizeCtx.id === 'pdp-config' && pdpCtl ? pdpCtl : ts;
+    ctx.setSize(s);
+    $('#dlg-size').close();
+    toast(T.size.ergebnis + ' ' + s);
+  });
+
+  // Shipping + FAQ
+  $('#ship-list').innerHTML = T.shipping.punkte.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
+  $('#faq-list').innerHTML = T.faq.liste.map(([q, a]) => `<details class="faq-item"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
+
+  /* ===== Formular ===== */
+  (function form() {
+    const f = $('#rs-form'), msg = $('#rs-msg'), btn = $('#rs-submit');
+    const name = $('#f-name'), mail = $('#f-mail'), c1 = $('#c1'), c2 = $('#c2'), c3 = $('#c3');
+    [name, mail, c1].forEach((el) => el.addEventListener('input', () => el.removeAttribute('aria-invalid')));
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      msg.textContent = '';
+      let err = null, bad = null;
+      if (!bag.length) err = T.reserve.fehlerTeil;
+      else if (!name.value.trim()) { err = T.reserve.fehlerName; bad = name; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(mail.value.trim())) { err = T.reserve.fehlerMail; bad = mail; }
+      else if (!c1.checked) { err = T.reserve.fehlerConsent; bad = c1; }
+      if (err) {
+        msg.textContent = err;
+        if (bad) { bad.setAttribute('aria-invalid', 'true'); bad.focus(); }
+        return;
+      }
+      if (f.WEBSITE.value) { showSuccess(); return; } // Honeypot: Bot -> still "Erfolg", nichts senden
+      const data = {
+        email: mail.value.trim(), name: name.value.trim(),
+        teil: bag.map((i) => T.produkte[i.type].kurz).join(' | '),
+        farbe: bag.map((i) => cname(i.color)).join(' | '),
+        size: bag.map((i) => i.size).join(' | '),
+        marketing: c2.checked, account: c3.checked,
+      };
+      const label = $('span', btn), old = label.textContent;
+      btn.disabled = true; label.textContent = T.reserve.senden;
+      try {
+        if (VORSCHAU || !FORM_ENDPOINT) {
+          console.info('[FIVR.] Vorschau: nichts gesendet.', data);
+          await new Promise((r) => setTimeout(r, 600));
+        } else {
+          const body = new FormData();
+          Object.entries(BREVO_FELDER).forEach(([k, feld]) => { const v = data[k]; if (v === true) body.append(feld, '1'); else if (v !== false && v != null && v !== '') body.append(feld, String(v)); });
+          body.append('email_address_check', ''); body.append('locale', 'de');
+          const res = await fetch(FORM_ENDPOINT + (FORM_ENDPOINT.includes('?') ? '&' : '?') + 'isAjax=1', { method: 'POST', body });
+          const out = await res.json().catch(() => ({}));
+          if (!res.ok || out.success === false) throw new Error('Brevo ' + res.status);
+        }
+        showSuccess();
+      } catch (x) {
+        console.warn('[FIVR.]', x);
+        msg.textContent = T.reserve.fehlerSenden;
+      } finally {
+        btn.disabled = false; label.textContent = old;
+      }
+    });
+    function showSuccess() {
+      bag = []; saveBag(); renderBag(); f.reset();
+      $('#rs-form-wrap').hidden = true;
+      const s = $('#rs-success'); s.hidden = false; s.focus({ preventScroll: true });
+      $('#reserve').scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' });
+    }
+  })();
+
+  /* ===== Routing ===== */
+  let pdpCtl = null;
+  const pdpState = { color: 'black', size: null };
+  function route() {
+    const h = location.hash;
+    const m = h.match(/^#\/p\/(hoodie|pants)-(black|navy|burgundy|grey)$/);
+    const home = $('#home'), pdp = $('#pdp');
+    if (m) {
+      const [, type, color] = m;
+      home.hidden = true; pdp.hidden = false;
+      const cfg = $('#pdp-config');
+      if (!pdpCtl || cfg.dataset.type !== type) {
+        pdpState.color = color; pdpState.size = null;
+        cfg.dataset.type = type;
+        pdpCtl = buildConfigurator(cfg, type, {
+          state: pdpState, eager: true, h1: true,
+          onColor: (c) => history.replaceState(null, '', `#/p/${type}-${c}`)
+        });
+      } else if (pdpState.color !== color) pdpCtl.setColor(color);
+      document.title = `${T.produkte[type].name} — ${cname(color)} · FIVR.`;
+      observe(pdp);
+      scrollTo(0, 0);
+      return;
+    }
+    if (!home.hidden && h !== '#/' ) return;
+    const wasPdp = !pdp.hidden;
+    home.hidden = false; pdp.hidden = true;
+    document.title = 'FIVR. — Seductive Success · Drop 01';
+    if (h === '#/' || h === '') { if (wasPdp) scrollTo(0, 0); return; }
+  }
+  addEventListener('hashchange', route);
+  // Anker-Links: weich scrollen, auch von der Produktseite aus
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const href = a.getAttribute('href');
+    if (href.startsWith('#/')) return; // Router
+    const target = document.querySelector(href);
+    if (!target) return;
+    e.preventDefault();
+    if (!$('#pdp').hidden) { history.pushState(null, '', '#/'); $('#home').hidden = false; $('#pdp').hidden = true; document.title = 'FIVR. — Seductive Success · Drop 01'; }
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: RM ? 'auto' : 'smooth', block: 'start' }));
+  });
+
+  renderBag();
+  route();
+  observe();
+})();

@@ -1,46 +1,31 @@
 /* =========================================================================
-   FIVR. Drop 01 (klassisches Design) — BILDER
+   FIVR. Drop 01 (Vorbestellung) — BILDER
    =========================================================================
-   Name OHNE Endung (z. B. 'img/kampagne') = zwei Dateien im Ordner img/:
-     kampagne-800.webp und kampagne-1600.webp  (lädt schnell am Handy)
-   Name MIT Endung (z. B. 'img/eigene/foto.jpg') = Datei wird so verwendet.
+   Name OHNE Endung (z. B. 'img/hero') = zwei Dateien im Ordner img/:
+     hero-800.webp und hero-1600.webp  (lädt schnell am Handy)
    Anführungszeichen und Kommas stehen lassen.
+   Wichtig: alle vier Farben mit gleicher Perspektive, gleicher Größe und gleichem Boden.
    ========================================================================= */
 
 window.FIVR_BILDER = {
 
-  // Erster Bildschirm. Handy: nur „bild“. Desktop: „bild“ links + „desktop“ rechts.
-  kampagne: {
-    bild:    'img/kampagne',
-    desktop: 'img/navy-subway',
-  },
+  // Erster Bildschirm (großes Kampagnenbild)
+  hero: 'img/hero',
 
-  // Fotos je Farbe (Tracksuit-Bereich, Produktseiten, Warenkorb)
-  //   studio = Model vorne (helles Studio), ruecken = Rückseite, szene = Streetfoto,
-  //   set/hoodie/pants = Produkt auf hellgrauem Grund, beanie = Gratis-Beanie
-  farben: {
-    black:    { studio: 'img/black-studio',    ruecken: 'img/black-back',    szene: 'img/kampagne',       set: 'img/tracksuit-black',    hoodie: 'img/hoodie-black',    pants: 'img/pants-black',    beanie: 'img/beanie-black' },
-    navy:     { studio: 'img/navy-studio',     ruecken: 'img/navy-back',     szene: 'img/navy-subway',    set: 'img/tracksuit-navy',     hoodie: 'img/hoodie-navy',     pants: 'img/pants-navy',     beanie: 'img/beanie-navy' },
-    burgundy: { studio: 'img/burgundy-studio', ruecken: 'img/burgundy-back', szene: 'img/burgundy-walk',  set: 'img/tracksuit-burgundy', hoodie: 'img/hoodie-burgundy', pants: 'img/pants-burgundy', beanie: 'img/beanie-burgundy' },
-    grey:     { studio: 'img/grey-studio',     ruecken: 'img/grey-back',     szene: 'img/grey-underpass', set: 'img/tracksuit-grey',     hoodie: 'img/hoodie-grey',     pants: 'img/pants-grey',     beanie: 'img/beanie-grey' },
-  },
+  // Komplettes Set je Farbe (Tracksuit-Galerie, „Four colorways“, Tasche)
+  set:    { black: 'img/set-black',    navy: 'img/set-navy',    burgundy: 'img/set-burgundy',    grey: 'img/set-grey' },
+  // Einzelteile je Farbe (Galerie, Karten, Produktseiten)
+  hoodie: { black: 'img/hoodie-black', navy: 'img/hoodie-navy', burgundy: 'img/hoodie-burgundy', grey: 'img/hoodie-grey' },
+  pants:  { black: 'img/pants-black',  navy: 'img/pants-navy',  burgundy: 'img/pants-burgundy',  grey: 'img/pants-grey' },
+  // Model im Studio je Farbe (zweites Galeriebild)
+  model:  { black: 'img/model-black',  navy: 'img/model-navy',  burgundy: 'img/model-burgundy',  grey: 'img/model-grey' },
+  // Gratis-Beanie je Farbe
+  beanie: { black: 'img/beanie-black', navy: 'img/beanie-navy', burgundy: 'img/beanie-burgundy', grey: 'img/beanie-grey' },
 
-  // „Four colorways. One signature.“ (Reihenfolge: Black, Navy, Burgundy, Grey)
-  colorways: ['img/black-studio', 'img/navy-woman', 'img/burgundy-woman', 'img/grey-studio'],
-
-  // „Made different“: Detailfotos
+  // „Made different“: drei Detailfotos
   details: {
+    kleeblatt: 'img/detail-clover',
     zipper:    'img/detail-zip',
-    stoff:     'img/detail-stack',
-    hose:      'img/detail-pants',
-    kleeblatt: 'img/black-back',
-  },
-
-  // Bildstreifen „Worn in the city“
-  stadt: ['img/navy-wall', 'img/grey-underpass', 'img/burgundy-wall', 'img/navy-subway'],
-
-  // Dunkle Hintergründe (werden automatisch abgedunkelt)
-  hintergrund: {
-    story: 'img/bg-rooftop',
+    ruecken:   'img/detail-back',
   },
 };

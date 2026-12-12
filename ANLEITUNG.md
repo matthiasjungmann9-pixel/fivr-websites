@@ -201,15 +201,15 @@ Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-
 
 **In Brevo eingerichtet (05.12.2026):** Attribute `UMFRAGE`, `STIMME`, Liste „Community Vote“ #5, Formular „Community Vote“ (ohne Bestätigungs-Mail), Adresse in `VOTE_FORM_ENDPOINT`. Zur Erklärung, falls es neu gemacht werden muss: Kontakt-Attribute `UMFRAGE` und `STIMME` (Text) anlegen, Liste „Community Vote“ anlegen, Formular „Community Vote“ mit den Feldern E-Mail, UMFRAGE, STIMME, MARKETING (Liste „Community Vote“, ohne Bestätigungs-Mail). Formular-Adresse (`…sibforms.com/serve/…`) in `VOTE_FORM_ENDPOINT` (fivr-shop/app.js), Listen-Nummer in `ABSTIMMUNG_LISTE` (werkzeuge/brevo_liste.py).
 
-## Vorbestell-Seite im neuen Design (fivr-classic/)
+## Vorbestell-Seite (fivr-classic/)
 
-Seit 12.12.2026 die Seite unter https://fivr-clothing.com/vorbestellung/ (klassisches Design nach Masterplan V3).
-Eine lange Startseite: Kampagne · Tracksuit (Farbe, Größe, Reserve now) · Four colorways · Einzelteile · Made different ·
-Reservierung (bis zu 3 Teile) · Story. Einzelteile unter `#/p/hoodie-black`, `#/p/pants-grey` usw.
+Seit 12.12.2026 die Seite unter https://fivr-clothing.com/vorbestellung/ (Neubau mit Masterprompt, dunkles Premium-Design).
+Eine lange Startseite: Hero · 01 Tracksuit (Farbe, Größe, Reserve now) · 02 Colorways · 03 Einzelteile · 04 Made different ·
+05 Reservierung (bis zu 3 Teile) · 06 Story. Einzelteile unter `#/p/hoodie-black`, `#/p/pants-grey` usw.
 Vorschau ohne Senden: https://fivr-clothing.com/intern/neu/ (Passwort wie intern).
 
 - Einstellungen oben in `fivr-classic/app.js` (Termine, Brevo-Formular, `MAX_ITEMS = 3`).
-- Texte und Preise in `fivr-classic/texte.js`, Bilder in `fivr-classic/bilder.js` (im Editor unter „Vorbestellung (neues Design)“).
+- Texte und Preise in `fivr-classic/texte.js`, Bilder in `fivr-classic/bilder.js` (im Editor unter „Vorbestellung“). Größentabelle in `texte.js` → `size`.
 - **Zurückschalten auf die alte Vorbestell-Seite:** in `strato-paket-bauen.py` oben `VORBESTELLUNG = 'fivr-prelaunch'` eintragen und pushen.
 
 ## Storm-Design (fivr-drop/)
