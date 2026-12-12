@@ -219,7 +219,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       <div class="gallery">
         <span class="g-badge mono" aria-hidden="true"><i></i>${esc(T.tracksuit.badge)}</span>
         <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">
-          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(B[v][st.color], SZ)} alt="${esc(altFor(type, st.color, v))}" ${opts.eager && i === 0 ? '' : 'loading="lazy"'} decoding="async" width="1280" height="1600"></button>`).join('')}
+          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(B[v][st.color], SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1280" height="1600"></button>`).join('')}
         </div>
         ${views.length > 1 ? `<div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>` : ''}
         ${views.length > 1 ? `<div class="g-tabs" role="tablist" aria-label="Views">${views.map((v, i) => `<button type="button" class="g-tab mono" role="tab" data-i="${i}" aria-selected="${i === 0}">${esc(viewName(v))}</button>`).join('')}<span class="g-ind" aria-hidden="true"></span></div>` : ''}
