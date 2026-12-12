@@ -13,14 +13,13 @@ window.FIVR_BILDER = {
   hero: 'img/hero',
 
   // Produktbilder auf dunklem Studioboden, je Farbe
-  // outfit = Beanie, Hoodie und Hose untereinander (erstes Bild der Tracksuit-Auswahl)
-  outfit: { black: 'img/outfit-black',        navy: 'img/outfit-navy',        burgundy: 'img/outfit-burgundy',        grey: 'img/outfit-grey' },
   set:    { black: 'img/set-black',           navy: 'img/set-navy',           burgundy: 'img/set-burgundy',           grey: 'img/set-grey' },
   hoodie: { black: 'img/hoodie-black',        navy: 'img/hoodie-navy',        burgundy: 'img/hoodie-burgundy',        grey: 'img/hoodie-grey' },
   pants:  { black: 'img/pants-black',         navy: 'img/pants-navy',         burgundy: 'img/pants-burgundy',         grey: 'img/pants-grey' },
   beanie: { black: 'img/beanie-studio-black', navy: 'img/beanie-studio-navy', burgundy: 'img/beanie-studio-burgundy', grey: 'img/beanie-studio-grey' },
 
-  // Weitere Ansichten je Farbe (Galerie: „On model“, „Back“, „Street“)
+  // Weitere Ansichten je Farbe (Galerie: „Model“, „Back“, „Street“).
+  // model = erstes Bild der Tracksuit-Auswahl. Alle vier gleich: Studio, Person gleich groß, Füße auf gleicher Höhe.
   model:   { black: 'img/model-black', navy: 'img/model-navy',  burgundy: 'img/model-burgundy', grey: 'img/model-grey' },
   ruecken: { black: 'img/black-back',  navy: 'img/navy-back',   burgundy: 'img/burgundy-back',  grey: 'img/grey-back' },
   strasse: { black: 'img/kampagne',    navy: 'img/navy-subway', burgundy: 'img/burgundy-wall',  grey: 'img/hero' },

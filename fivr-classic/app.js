@@ -185,7 +185,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
 
   /* ===== Galerie-Ansichten je Produkt ===== */
   const VIEWS = {
-    set: ['outfit', 'model', 'ruecken', 'strasse'],
+    set: ['model', 'ruecken', 'strasse', 'set'],
     hoodie: ['hoodie', 'model', 'ruecken', 'set'],
     pants: ['pants', 'model', 'strasse', 'set'],
     beanie: ['beanie'],
@@ -194,7 +194,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   const altFor = (type, color, v) => {
     const c = cname(color);
     return ({ set: `${T.produkte.set.name} in ${c}: zip hoodie and wide-leg pants`, hoodie: `Zip Hoodie in ${c}, front`, pants: `Wide-Leg Pants in ${c}, front`,
-      beanie: `Clover Beanie in ${c}`, outfit: `Complete ${c} set: beanie, zip hoodie and wide-leg pants`, model: `Model wearing the tracksuit in ${c}`, ruecken: `Back of the ${c} hoodie with the five leaf clover and SEDUCTIVE SUCCESS`,
+      beanie: `Clover Beanie in ${c}`, model: `Model wearing the tracksuit in ${c}`, ruecken: `Back of the ${c} hoodie with the five leaf clover and SEDUCTIVE SUCCESS`,
       strasse: `The ${c} tracksuit worn in the city` })[v];
   };
 

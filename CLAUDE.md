@@ -40,8 +40,8 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
    Seiten per Hash: `#/` Start (Hero → direkt Tracksuit mit Ansichten Set/On model/Back/Street, Farbe, Größe, Find your fit, Add to bag →
    Einzelteile Hoodie/Pants/Beanie → Lookbook-Streifen → Zitat), `#/p/hoodie-…`, `#/p/pants-…`, `#/p/beanie-…` (Beanie 19,99 €, One size),
    `#/lookbook`, `#/story` (Kleeblatt + Made different), `#/reserve` (Tasche + Formular, max. 3, Brevo wie unten).
-   Tracksuit-Auswahl am Handy auf einem Bildschirm (Bild links = `outfit-*`: Beanie, Hoodie, Hose untereinander; rechts Preis, Farbe, Größe; darunter Add to bag).
-   Produktbilder alle auf dunklem Studioboden (Beanies und Outfits dafür freigestellt). Bilder über `bilder.js`, Texte/Preise/Maßtabelle über `texte.js`.
+   Tracksuit-Auswahl am Handy auf einem Bildschirm (Bild links = Model je Farbe, alle vier angeglichen; rechts Preis, Farbe, Größe; darunter Add to bag).
+   Produktbilder alle auf dunklem Studioboden (Beanies dafür freigestellt). Bilder über `bilder.js`, Texte/Preise/Maßtabelle über `texte.js`.
    Vorschau ohne Senden: `/intern/neu/`. `fivr-prelaunch/` bleibt als Reserve im Repository.
 
 **`fivr-drop/`** = Vorbestell-Seite im „Storm“-Look, Vorschau unter `/intern/storm/` (für später) (Vorbild: Video vom Shopify-Theme „FKX Premium“, eigene Umsetzung):
