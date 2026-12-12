@@ -655,6 +655,19 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 #bag-list .sel-item{animation:fadeUp .6s var(--ease) both;animation-delay:calc(var(--k, 0) * .07s + .15s)}
 dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 
+/* ===== Ruhiger, hochwertiger Infoblock ===== */
+.configurator .c-title{font-size:clamp(30px,8vw,52px)}
+.configurator .c-sub{font-size:13px;color:var(--muted)}
+.configurator .price-row{border-top:0;padding-top:0;gap:4px 12px}
+.configurator .price{font-size:20px;font-weight:400;letter-spacing:.04em}
+.configurator .price-hint{font-size:9.5px;color:#6f6f6d}
+.configurator .tax{font-size:10.5px;color:#6f6f6d;margin-top:-12px}
+.c-notes{list-style:none;margin:0;padding:14px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+.c-notes li{display:flex;align-items:center;gap:10px;font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#bdbcb8}
+.c-notes i{width:5px;height:5px;border-radius:50%;background:var(--gold);flex:none}
+.configurator .cta-note{font-size:11px;color:#6f6f6d}
+.configurator .c-head .kicker{font-size:10px}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
