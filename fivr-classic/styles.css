@@ -671,6 +671,12 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 .c-beanie-line{gap:14px!important}
 .bn-img{width:44px;height:auto;flex:none}
 
+.configurator .c-price .price{font-size:30px}
+.star{font-size:.5em;color:var(--gold);margin-left:2px;vertical-align:super}
+.price-reg{font-family:var(--f-mono);font-size:18px;color:#8a8986;letter-spacing:.04em}
+.price-reg .mono{font-size:9.5px;margin-right:4px}
+.price-save{width:100%;color:var(--gold);font-size:10.5px}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
