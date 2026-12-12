@@ -110,16 +110,19 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   function setRot() {
     rotQueued = false;
     if (RM) return;
-    brandSpin.style.setProperty('--rot', (turns + scrollY * 0.12) + 'deg');
+    brandClover.style.transform = `rotate(${turns}deg)`;
     const sr = $('.story-rot');
-    if (sr && lastView === 'story') sr.style.setProperty('--tilt', (tilt + scrollY * 0.05) + 'deg');
+    if (sr && lastView === 'story') sr.style.setProperty('--tilt', tilt + 'deg');
   }
   const queueRot = () => { if (!rotQueued) { rotQueued = true; requestAnimationFrame(setRot); } };
-  addEventListener('scroll', queueRot, { passive: true });
   function logoTurn(deg, pop) {
     turns += deg; queueRot();
     if (pop && !RM) { brandClover.classList.remove('pop'); void brandClover.getBoundingClientRect(); brandClover.classList.add('pop'); }
   }
+
+  /* ===== Endlos-Animationen anhalten, wenn nicht im Bild (spart Akku, kein Ruckeln) ===== */
+  const loopIO = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('is-off', !e.isIntersecting)));
+  $$('.hero-mark, .story-ring, .g-badge').forEach((el) => loopIO.observe(el));
 
   /* ===== Navigation dunkel beim Scrollen ===== */
   new IntersectionObserver(([e]) => $('#head').classList.toggle('scrolled', !e.isIntersecting)).observe($('#top-sentinel'));
