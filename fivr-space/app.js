@@ -114,7 +114,7 @@
   /* ---------- Erde aus dem Orbit (einmal gezeichnet): Kontinente, Wolken, Stadtlichter, Atmosphäre, Sonnenaufgang ---------- */
   const earthCv = $('#earth');
   function drawEarth() {
-    if (!earthCv) return;
+    if (!earthCv || document.documentElement.classList.contains('has-globe')) return;
     const EW = innerWidth, EH = innerHeight, mob = EW < 760;
     const D = Math.min(mob ? 1.25 : 1.5, devicePixelRatio || 1);
     const R = mob ? EW * 2.1 : Math.max(EW * 1.55, 1500), top = EH * (mob ? .76 : .74), CX = EW * .5, CY = top + R;
@@ -215,6 +215,7 @@
   document.body.classList.add('locked');
   $('#enter').addEventListener('click', () => {
     warpTarget = 1;
+    document.dispatchEvent(new Event('fivr:enter'));
     setTimeout(() => { $('#gate').classList.add('gone'); }, 350);
     setTimeout(() => { warpTarget = 0; document.body.classList.remove('locked'); document.body.classList.add('inside'); }, 1300);
     setTimeout(() => { $('#gate').hidden = true; }, 1900);
