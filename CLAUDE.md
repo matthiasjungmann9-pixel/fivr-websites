@@ -34,8 +34,10 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
    (Navigation / Service / Rechtliches), Service-Seiten `#/support`, `#/contact`, `#/shipping`, `#/faq`.
    Shop-Übersicht zeigt nur Produktfotos (kein Model, kein Hover-Wechsel), Produktseite mit Galerie (wischen, Pfeile, Punkte).
 
-**Neu (12.12.2026): `fivr-drop/`** = neue Vorbestell-Seite nach Masterplan V3 (Kampagne → Tracksuit mit Farbe/Größe auf einem Handy-Bildschirm →
-   Einzelteile → Reservierung mit bis zu 3 Teilen → Story). Nur S–XL. Liegt bis zur Freigabe als Vorschau unter `/intern/neu/`
+**Neu (12.12.2026): `fivr-drop/`** = neue Vorbestell-Seite im „Storm“-Look (Vorbild: Video vom Shopify-Theme „FKX Premium“, eigene Umsetzung):
+   Start = animierter Gewitterhimmel (WebGL in app.js, Blitze) mit kleinem Menü; Shop/Produkt/Reservierung/Story schwarz mit Sternen,
+   freigestellte Produkte (`img/outfit-*.webp`, `hoodie-*`, `pants-*`), Hash-Routing `#/shop`, `#/p/set-black`, `#/reserve`, `#/story`.
+   Reservierung bis zu 3 Teile. Nur S–XL. Liegt bis zur Freigabe als Vorschau unter `/intern/neu/`
    (sendet dort nichts an Brevo). Mehrere Teile gehen ins Brevo-Formular „Vorbestellung“ als `TEIL`/`FARBE`/`GROESSE` mit " | " getrennt.
    Produktbilder: Navy und Burgundy sind aus dem Grey-Bild umgefärbt (gleicher Schnitt, ohne Ziernähte), Hintergrund freigestellt.
    Intro nur beim Betreten von außen (Referrer), nichts im Browser gespeichert.
