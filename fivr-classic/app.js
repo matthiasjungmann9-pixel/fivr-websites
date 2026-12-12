@@ -174,12 +174,13 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     return `<span>${esc(T.reserve.summe)}</span><b>${fmt(bag.reduce((a, i) => a + num(priceOf(i.type)), 0))}</b>`;
   }
   function renderBag() {
-    $('#bag-count').textContent = bag.length;
+    $('#bag-count').textContent = bag.length; $('#menu-count').textContent = bag.length;
     const html = bag.map(itemHTML).join('');
     $('#bag-list').innerHTML = html || `<li class="sel-empty">${esc(T.bag.leer)}</li>`;
     $('#rs-list').innerHTML = html || `<li class="sel-empty">${esc(T.reserve.leer)}</li>`;
     $('#bag-total').innerHTML = totalHTML();
     $('#rs-total').innerHTML = totalHTML();
+    $$('#bag-list .sel-item').forEach((li, k) => li.style.setProperty('--k', k));
     $('#bag-go').hidden = !bag.length;
     $('#rs-empty-cta').hidden = !!bag.length;
   }
@@ -407,18 +408,25 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     $$('dialog[open]').forEach((o) => { if (o !== d && o.id !== 'dlg-lightbox') o.close(); });
     if (!d.open) d.showModal();
   }
+  function closeDlg(d) {
+    if (!d || !d.open) return;
+    if (RM || !d.classList.contains('drawer')) { d.close(); return; }
+    d.classList.add('closing');
+    setTimeout(() => { d.classList.remove('closing'); d.close(); }, 360);
+  }
   document.addEventListener('click', (e) => {
     const o = e.target.closest('[data-open]');
     if (o) { e.preventDefault(); openDlg(o.dataset.open); return; }
     const c = e.target.closest('[data-close]');
-    if (c) { c.closest('dialog').close(); }
+    if (c) { closeDlg(c.closest('dialog')); }
   });
   $$('dialog').forEach((d) => {
-    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+    d.addEventListener('click', (e) => { if (e.target === d) closeDlg(d); });
+    d.addEventListener('cancel', (e) => { if (d.classList.contains('drawer') && !RM) { e.preventDefault(); closeDlg(d); } });
     d.addEventListener('close', () => { if (d.id === 'dlg-lightbox') $('#lb-img').removeAttribute('src'); });
   });
   // Links in Menü und Tasche schließen den Dialog
-  document.addEventListener('click', (e) => { const a = e.target.closest('dialog a[href^="#"]'); if (a) a.closest('dialog').close(); });
+  document.addEventListener('click', (e) => { const a = e.target.closest('dialog a[href^="#"]'); if (a) closeDlg(a.closest('dialog')); });
 
   // Größentabelle + Rechner
   const tbl = (kopf, werte) => `<thead><tr>${kopf.map((k) => `<th scope="col">${esc(k)}</th>`).join('')}</tr></thead><tbody>${werte.map((r) => `<tr>${r.map((v, i) => i ? `<td>${esc(v)}</td>` : `<th scope="row">${esc(v)}</th>`).join('')}</tr>`).join('')}</tbody>`;
@@ -573,11 +581,20 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       requestAnimationFrame(go);
     } else if (wasOther) scrollTo(0, 0);
   }
+  function markMenu() {
+    const h = location.hash || '#/';
+    $$('#dlg-menu [data-route]').forEach((l) => {
+      const r = l.dataset.route, on = h === r || (r.startsWith('#/p/') && h.startsWith(r.slice(0, r.lastIndexOf('-') + 1)));
+      if (on) l.setAttribute('aria-current', 'page'); else l.removeAttribute('aria-current');
+    });
+  }
+  addEventListener('hashchange', markMenu);
   addEventListener('hashchange', route);
   // Gleicher Link nochmal angetippt (z. B. „Shop the drop“): trotzdem hinscrollen
   document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#/"]'); if (a && a.getAttribute('href') === location.hash) { e.preventDefault(); route(); } });
 
   renderBag();
   route();
+  markMenu();
   observe();
 })();

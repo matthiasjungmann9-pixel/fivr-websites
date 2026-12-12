@@ -43,7 +43,8 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
    Größe und Lineal-Symbol für den Größenrechner (Schieberegler, animierte Größe), dann Titel, Preis, Add to bag →
    Einzelteile Hoodie/Pants → Lookbook-Streifen → Zitat), `#/p/hoodie-…`, `#/p/pants-…` (Beanie nur gratis zum Set, nicht einzeln reservierbar),
    `#/lookbook`, `#/story` (Kleeblatt + Made different), `#/reserve` (Tasche + Formular, max. 3, Brevo wie unten).
-   Modelbilder je Farbe angeglichen (gleiche Größe, Füße auf gleicher Höhe, gleiche Helligkeit).
+   Modelbilder je Farbe angeglichen (gleiche Größe, Füße auf gleicher Höhe, gleiche Helligkeit); helle Studiofotos in den Lichtern gedämpft (Shop soll dunkel wirken).
+   Menü links: 01–05 groß (Tracksuit, Hoodie, Pants, Lookbook, Story), Kasten „Your reservation“, unten Service/Rechtliches klein, Timer.
    Reservierung klar gekennzeichnet: Knopf „Reserve yours“, Hinweis „Pre-order · No payment today“ auf dem Bild, Kasten „Reservation only“ mit Timer;
    Countdown-Leiste und Startbildschirm zählen immer bis zum Shop-Start 05.01.2027 18:00.
    Produktbilder alle auf dunklem Studioboden (Beanies dafür freigestellt). Bilder über `bilder.js`, Texte/Preise/Maßtabelle über `texte.js`.

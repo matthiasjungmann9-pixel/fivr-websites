@@ -35,7 +35,7 @@ window.FIVR_TEXTE = {
     menu: 'Menu', bag: 'Reservation', home: 'FIVR. home', close: 'Close',
     gShop: 'Shop', gExplore: 'Explore', gService: 'Service', gLegal: 'Legal',
     tracksuit: 'Tracksuit', hoodie: 'Zip Hoodie', pants: 'Wide-Leg Pants',
-    lookbook: 'Lookbook', story: 'Story', reserve: 'Reservation',
+    lookbook: 'Lookbook', story: 'Our story', reserve: 'Your reservation',
     size: 'Size guide', shipping: 'Shipping', faq: 'FAQ', contact: 'Contact',
     impressum: 'Impressum', datenschutz: 'Datenschutz'
   },

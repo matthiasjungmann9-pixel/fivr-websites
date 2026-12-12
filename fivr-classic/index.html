@@ -246,33 +246,35 @@
 <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
 
 <!-- DIALOGE -->
-<dialog class="drawer drawer-left" id="dlg-menu" aria-label="Menu">
-  <div class="dlg-head"><span class="mono" data-t="nav.menu"></span><button class="icon-btn close" type="button" data-close data-t-aria="nav.close">✕</button></div>
-  <div class="menu-body">
-    <p class="mono menu-g" data-t="nav.gShop"></p>
-    <ul class="menu-main">
-      <li><a href="#/tracksuit" data-t="nav.tracksuit"></a></li>
-      <li><a href="#/p/hoodie-black" data-t="nav.hoodie"></a></li>
-      <li><a href="#/p/pants-black" data-t="nav.pants"></a></li>
-    </ul>
-    <p class="mono menu-g" data-t="nav.gExplore"></p>
-    <ul class="menu-main menu-main--sm">
-      <li><a href="#/lookbook" data-t="nav.lookbook"></a></li>
-      <li><a href="#/story" data-t="nav.story"></a></li>
-      <li><a href="#/reserve" data-t="nav.reserve"></a></li>
-    </ul>
-    <p class="mono menu-g" data-t="nav.gService"></p>
-    <ul class="menu-sub">
-      <li><button type="button" class="text-link" data-open="dlg-size" data-t="nav.size"></button></li>
-      <li><button type="button" class="text-link" data-open="dlg-shipping" data-t="nav.shipping"></button></li>
-      <li><button type="button" class="text-link" data-open="dlg-faq" data-t="nav.faq"></button></li>
-      <li><a href="mailto:support@fivr-clothing.com" data-t="nav.contact"></a></li>
-    </ul>
-    <p class="mono menu-g" data-t="nav.gLegal"></p>
-    <ul class="menu-sub">
-      <li><button type="button" class="text-link" data-open="dlg-impressum" data-t="nav.impressum"></button></li>
-      <li><button type="button" class="text-link" data-open="dlg-datenschutz" data-t="nav.datenschutz"></button></li>
-    </ul>
+<dialog class="drawer drawer-left m-drawer" id="dlg-menu" aria-label="Menu">
+  <div class="dlg-head m-head">
+    <span class="m-brand"><svg viewBox="-60 -60 120 120" aria-hidden="true"><g transform="rotate(0)"><use href="#leaf"/></g><g transform="rotate(72)"><use href="#leaf"/></g><g transform="rotate(144)"><use href="#leaf"/></g><g transform="rotate(216)"><use href="#leaf"/></g><g transform="rotate(288)"><use href="#leaf"/></g></svg><span translate="no">FIVR.</span></span>
+    <button class="icon-btn close m-close" type="button" data-close data-t-aria="nav.close"><span aria-hidden="true"></span></button>
+  </div>
+  <nav class="m-body" aria-label="Main">
+    <ol class="m-list">
+      <li style="--k:0"><a href="#/tracksuit" data-route="#/tracksuit"><span class="mono m-n">01</span><span class="m-t" data-t="nav.tracksuit"></span><span class="m-a" aria-hidden="true">→</span></a></li>
+      <li style="--k:1"><a href="#/p/hoodie-black" data-route="#/p/hoodie-black"><span class="mono m-n">02</span><span class="m-t" data-t="nav.hoodie"></span><span class="m-a" aria-hidden="true">→</span></a></li>
+      <li style="--k:2"><a href="#/p/pants-black" data-route="#/p/pants-black"><span class="mono m-n">03</span><span class="m-t" data-t="nav.pants"></span><span class="m-a" aria-hidden="true">→</span></a></li>
+      <li style="--k:3"><a href="#/lookbook" data-route="#/lookbook"><span class="mono m-n">04</span><span class="m-t" data-t="nav.lookbook"></span><span class="m-a" aria-hidden="true">→</span></a></li>
+      <li style="--k:4"><a href="#/story" data-route="#/story"><span class="mono m-n">05</span><span class="m-t" data-t="nav.story"></span><span class="m-a" aria-hidden="true">→</span></a></li>
+    </ol>
+    <a class="m-res" href="#/reserve" style="--k:5"><span class="mono" data-t="nav.reserve"></span><span class="mono m-res-n"><b id="menu-count">0</b> / 3</span></a>
+  </nav>
+  <div class="m-foot">
+    <div class="m-links mono">
+      <button type="button" data-open="dlg-size" data-t="nav.size"></button>
+      <button type="button" data-open="dlg-shipping" data-t="nav.shipping"></button>
+      <button type="button" data-open="dlg-faq" data-t="nav.faq"></button>
+      <a href="mailto:support@fivr-clothing.com" data-t="nav.contact"></a>
+    </div>
+    <div class="m-links m-small mono">
+      <a href="https://instagram.com/fivr.clothing" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.tiktok.com/@fivr.clothing" target="_blank" rel="noopener">TikTok</a>
+      <button type="button" data-open="dlg-impressum" data-t="nav.impressum"></button>
+      <button type="button" data-open="dlg-datenschutz" data-t="nav.datenschutz"></button>
+    </div>
+    <p class="mono m-cd"><span data-t="tracksuit.shopIn"></span> <b data-cd-shop>&nbsp;</b></p>
   </div>
 </dialog>
 

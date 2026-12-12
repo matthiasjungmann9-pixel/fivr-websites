@@ -610,11 +610,57 @@ input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radiu
 .res-cd{color:var(--muted);font-size:10px}
 .res-cd b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
 
+/* ===== Menü: übersichtlich, minimalistisch, animiert ===== */
+.m-drawer{width:min(460px,100vw);background:#070707;border-right:1px solid var(--line)}
+.m-drawer[open]{animation:mIn .6s var(--ease-io)}
+@keyframes mIn{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.m-drawer.closing{animation:mOut .38s var(--ease-io) forwards}
+@keyframes mOut{to{clip-path:inset(0 100% 0 0)}}
+.m-head{border-bottom:0;padding:10px 10px 10px 24px}
+.m-brand{display:flex;align-items:center;gap:10px;font-family:var(--f-display);font-size:20px;letter-spacing:.06em}
+.m-brand svg{width:18px;height:18px;fill:currentColor;transition:transform 1.2s var(--ease)}
+.m-drawer[open] .m-brand svg{animation:mSpin 1.2s var(--ease) both}
+@keyframes mSpin{from{transform:rotate(-144deg) scale(.4)}}
+.m-close span{position:relative;width:20px;height:20px;display:block}
+.m-close span::before,.m-close span::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .5s var(--ease)}
+.m-close span::before{transform:rotate(45deg)}
+.m-close span::after{transform:rotate(-45deg)}
+@media (hover:hover){.m-close:hover span::before{transform:rotate(135deg)}.m-close:hover span::after{transform:rotate(45deg)}}
+.m-body{flex:1;display:flex;flex-direction:column;justify-content:center;padding:8px 24px 24px}
+.m-list{list-style:none;margin:0;padding:0;counter-reset:none}
+.m-list li{overflow:hidden}
+.m-list a{display:grid;grid-template-columns:34px 1fr auto;align-items:baseline;gap:8px;min-height:60px;padding:6px 0;text-decoration:none;color:var(--text)}
+.m-n{color:var(--muted);font-size:10px;transition:color .35s}
+.m-t{font-family:var(--f-display);text-transform:uppercase;font-size:clamp(38px,11vw,52px);line-height:1;letter-spacing:.01em;transition:transform .5s var(--ease),color .35s}
+.m-a{opacity:0;transform:translateX(-10px);transition:opacity .35s,transform .5s var(--ease);color:var(--gold)}
+.m-list a[aria-current="page"] .m-n,.m-list a[aria-current="page"] .m-t{color:var(--gold)}
+@media (hover:hover){.m-list a:hover .m-t{transform:translateX(8px)}.m-list a:hover .m-n{color:var(--gold)}.m-list a:hover .m-a{opacity:1;transform:none}}
+.m-list a:active .m-t{transform:translateX(6px)}
+.m-drawer[open] .m-list li>a{animation:mItem .8s var(--ease) both;animation-delay:calc(.12s + var(--k) * .06s)}
+@keyframes mItem{from{transform:translateY(105%)}}
+.m-res{display:flex;justify-content:space-between;align-items:center;min-height:52px;margin-top:22px;padding:0 16px;border:1px solid var(--line-2);text-decoration:none;color:var(--text);transition:border-color .3s,background-color .3s}
+.m-res-n{color:var(--muted)}
+.m-res-n b{color:var(--text);font-weight:500}
+@media (hover:hover){.m-res:hover{border-color:var(--text)}}
+.m-drawer[open] .m-res,.m-drawer[open] .m-foot{animation:fadeUp .8s var(--ease) both;animation-delay:.5s}
+.m-foot{display:grid;gap:6px;padding:18px 24px calc(20px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
+.m-links{display:flex;flex-wrap:wrap;gap:0 18px}
+.m-links a,.m-links button{font-family:var(--f-mono);text-transform:uppercase;letter-spacing:.14em;min-height:40px;display:inline-flex;align-items:center;font-size:10.5px;color:#cfcecb;text-decoration:none;transition:color .3s}
+.m-small a,.m-small button{color:var(--muted);font-size:10px}
+@media (hover:hover){.m-links a:hover,.m-links button:hover{color:var(--text)}}
+.m-cd{color:var(--muted);font-size:10px;margin-top:6px}
+.m-cd b{color:var(--text);font-weight:500;font-variant-numeric:tabular-nums}
+.drawer-right.closing{animation:bOut .38s var(--ease-io) forwards}
+@keyframes bOut{to{transform:translateX(100%)}}
+#bag-list .sel-item{animation:fadeUp .6s var(--ease) both;animation-delay:calc(var(--k, 0) * .07s + .15s)}
+dialog.closing::backdrop{opacity:0;transition:opacity .35s}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .view.enter{animation:none}
+  .m-list li>a,.m-res,.m-foot{animation:none!important}
   .js .hero-mark .lf{stroke-dashoffset:0}
   .js .quote-clover.rv{transform:none}
   .story-clover.assemble .sleaf{transform:none;opacity:1}
