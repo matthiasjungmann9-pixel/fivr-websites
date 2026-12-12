@@ -41,7 +41,7 @@ window.FIVR_TEXTE = {
     size: 'Size guide', shipping: 'Shipping', faq: 'FAQ', contact: 'Contact',
     impressum: 'Impressum', datenschutz: 'Datenschutz'
   },
-  intro: { skip: 'Tap to skip' },
+  splash: { claim: 'Seductive Success · Drop 01', shop: 'Shop', drop: 'View Drop 01' },
   hero: {
     kicker: 'Drop 01 — Five Leaf Clover',
     l1: 'Seductive', l2: 'Success',
@@ -145,9 +145,9 @@ window.FIVR_TEXTE = {
   size: {
     titel: 'Size guide',
     rechner: 'Find your fit',
-    rechnerText: 'Enter your height and weight. We recommend a size for the boxy, oversized look.',
-    hoehe: 'Height (cm)', gewicht: 'Weight (kg)',
-    ergebnis: 'Your size:', uebernehmen: 'Use this size',
+    rechnerText: 'Slide to your height and weight.',
+    hoehe: 'Height', gewicht: 'Weight', tabelle: 'Size chart (cm)',
+    ergebnis: 'Your size', uebernehmen: 'Use size',
     hinweis: 'Garment measurements laid flat, in cm, tolerance 1–3 cm. The recommendation is an estimate. Between two sizes? Take the smaller one for a cleaner fit, the larger one for more volume.',
     hoodie: 'Zip Hoodie (cm)', pants: 'Wide-Leg Pants (cm)',
     /* Kleidungsmaße flach gemessen (cm). Der Größenrechner nutzt Brust (Hoodie) sowie Bund und Hüfte (Hose). Reihenfolge der Spalten beibehalten. */

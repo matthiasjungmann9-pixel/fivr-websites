@@ -9,7 +9,10 @@
 
 window.FIVR_BILDER = {
 
-  // Erster Bildschirm (großes Kampagnenbild)
+  // Startbildschirm mit Logo (Hintergrund, stark abgedunkelt)
+  splash: 'img/kampagne',
+
+  // Erstes Bild der Startseite (großes Kampagnenbild)
   hero: 'img/hero',
 
   // Produktbilder auf dunklem Studioboden, je Farbe

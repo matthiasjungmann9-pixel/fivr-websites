@@ -55,26 +55,26 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   setImg($('#hero-img'), B.hero, '(min-width: 900px) 54vw, 100vw');
   $('#hero-img').alt = 'Model in the FIVR. Heavyweight Tracksuit in Heather Grey, standing in a concrete underpass';
 
-  /* ===== Intro (nur beim Betreten von außen, nichts gespeichert) ===== */
-  (function intro() {
-    const el = $('#intro');
-    let fromOutside = true;
-    try { fromOutside = !document.referrer || new URL(document.referrer).origin !== location.origin; } catch (e) {}
+  /* ===== Startbildschirm (Logo, Shop / View Drop 01) mit Slide-Übergang ===== */
+  (function splash() {
+    const el = $('#splash'), root = document.documentElement;
     const startHero = () => requestAnimationFrame(() => $('.hero').classList.add('go'));
-    if (RM || !fromOutside || (location.hash && location.hash !== '#/')) { startHero(); return; }
-    el.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
+    if (location.hash && location.hash !== '#/') { startHero(); return; }
+    setImg($('#splash-bg'), B.splash || B.hero, '100vw');
+    el.hidden = false; root.classList.add('splash-on');
     let done = false;
-    const close = () => {
+    function enter(shop) {
       if (done) return; done = true;
-      el.classList.add('out');
-      document.documentElement.style.overflow = '';
-      setTimeout(startHero, 150);
-      setTimeout(() => { el.hidden = true; }, 600);
-    };
-    el.addEventListener('click', close);
-    addEventListener('keydown', close, { once: true });
-    setTimeout(close, 1100);
+      if (RM) { el.hidden = true; root.classList.remove('splash-on'); startHero(); if (shop) location.hash = '#/tracksuit'; return; }
+      root.classList.add('splash-out');
+      setTimeout(startHero, 450);
+      setTimeout(() => {
+        el.hidden = true; root.classList.remove('splash-on', 'splash-out');
+        if (shop) location.hash = '#/tracksuit';
+      }, 1250);
+    }
+    $$('[data-enter]', el).forEach((b) => b.addEventListener('click', (e) => { e.preventDefault(); enter(b.getAttribute('href') === '#/tracksuit'); }));
+    addEventListener('keydown', (e) => { if (e.key === 'Enter' && !done && !el.contains(document.activeElement)) enter(false); });
   })();
 
   /* ===== Countdown ===== */
@@ -87,13 +87,14 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       let target, label;
       if (now < open) { target = open; label = T.bar.vorOpen; }
       else if (now < shop) { target = shop; label = T.bar.live; }
-      else { lab.textContent = T.bar.offen; tim.textContent = ''; return; }
+      else { lab.textContent = T.bar.offen; tim.textContent = ''; $('#splash-cd-label').textContent = T.bar.offen; $('#splash-cd').textContent = ''; return; }
       let s = Math.max(0, Math.floor((target - now) / 1000));
       const d = Math.floor(s / 86400); s -= d * 86400;
       const h = Math.floor(s / 3600); s -= h * 3600;
       const m = Math.floor(s / 60); s -= m * 60;
       if (lab.textContent !== label) lab.textContent = label;
       tim.textContent = `${d}d ${p(h)}h ${p(m)}m ${p(s)}s`;
+      $('#splash-cd-label').textContent = label; $('#splash-cd').textContent = tim.textContent;
     }
     tick(); setInterval(tick, 1000);
   })();
@@ -216,6 +217,22 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         ${views.length > 1 ? `<div class="g-tabs" role="tablist" aria-label="Views">${views.map((v, i) => `<button type="button" class="g-tab mono" role="tab" data-i="${i}" aria-selected="${i === 0}">${esc(viewName(v))}</button>`).join('')}<span class="g-ind" aria-hidden="true"></span></div>` : ''}
       </div>
       <div class="c-info">
+        <div class="c-pick">
+          <div class="pick-row">
+            <div class="swatches" role="radiogroup" aria-label="${esc(T.tracksuit.farbe)}">
+              ${COLORS.map((c) => `<button type="button" class="swatch" role="radio" aria-checked="${c === st.color}" data-c="${c}" style="--c:${T.farben[c].hex}" aria-label="${esc(cname(c))}"><i></i></button>`).join('')}
+            </div>
+            <span class="opt-val mono" aria-hidden="true"><span>${esc(cname(st.color))}</span></span>
+          </div>
+          ${isBeanie ? `<div class="pick-row"><span class="mono muted">${esc(T.tracksuit.groesse)}</span><span class="mono">${esc(T.tracksuit.onesize)}</span></div>` : `
+          <div class="pick-row">
+            <div class="sizes" role="radiogroup" aria-label="${esc(T.tracksuit.groesse)}">
+              ${SIZES.map((s) => `<button type="button" class="size" role="radio" aria-checked="${s === st.size}" data-s="${s}">${s}</button>`).join('')}
+            </div>
+            <button type="button" class="fit-btn" data-open="dlg-size" aria-label="${esc(T.tracksuit.fit)}" title="${esc(T.tracksuit.fit)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path class="ticks" d="M6 8v3.2M9 8v2M12 8v3.2M15 8v2M18 8v3.2"/></svg></button>
+          </div>
+          <p class="pick-msg" aria-live="polite"></p>`}
+        </div>
         <div class="rv c-head">
           <p class="mono kicker">${esc(isSet ? T.tracksuit.kicker : T.hero.kicker)}</p>
           <${Tag} class="display c-title">${esc(p.name).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>')}</${Tag}>
@@ -223,20 +240,6 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         </div>
         <div class="price-row rv c-price"><span class="price">${eur(priceOf(type))}</span>${isSet ? `<span class="price-tag mono">Drop 01</span><span class="price-hint mono">${esc(T.allgemein.regulaer + ' ' + eur(T.preise.setRegulaer))}</span>` : ''}</div>
         <p class="tax rv c-tax" lang="de">${esc(T.allgemein.steuer)}</p>
-        <div class="rv c-color">
-          <div class="opt-label mono"><span>${esc(T.tracksuit.farbe)}</span><span class="opt-val" aria-hidden="true"><span>${esc(cname(st.color))}</span></span></div>
-          <div class="swatches" role="radiogroup" aria-label="${esc(T.tracksuit.farbe)}">
-            ${COLORS.map((c) => `<button type="button" class="swatch" role="radio" aria-checked="${c === st.color}" data-c="${c}" style="--c:${T.farben[c].hex}" aria-label="${esc(cname(c))}"><i></i></button>`).join('')}
-          </div>
-        </div>
-        ${isBeanie ? `<div class="rv"><div class="opt-label mono"><span>${esc(T.tracksuit.groesse)}</span><span class="opt-val opt-static">${esc(T.tracksuit.onesize)}</span></div></div>` : `
-        <div class="rv c-size">
-          <div class="opt-label mono"><span>${esc(T.tracksuit.groesse)}</span><button type="button" class="fit-link" data-open="dlg-size">${esc(T.tracksuit.fit)}</button></div>
-          <div class="sizes" role="radiogroup" aria-label="${esc(T.tracksuit.groesse)}">
-            ${SIZES.map((s) => `<button type="button" class="size" role="radio" aria-checked="${s === st.size}" data-s="${s}">${s}</button>`).join('')}
-          </div>
-          <p class="pick-msg" aria-live="polite"></p>
-        </div>`}
         ${isSet ? `<div class="beanie rv c-beanie"><div class="beanie-img"><img src="${B.beanie[st.color]}-800.webp" alt="" loading="lazy" width="64" height="80"></div><div><b><span class="gold-dot" aria-hidden="true"></span>${esc(T.tracksuit.beanie)}</b><span class="bn-txt">${esc(T.tracksuit.beanieIn)} ${esc(cname(st.color))}</span></div></div>` : ''}
         <div class="rv cta-wrap c-cta">
           <button type="button" class="btn btn-light btn-block reserve-btn"><span>${esc(T.tracksuit.cta)}</span><span class="arrow" aria-hidden="true">→</span></button>
@@ -424,15 +427,31 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const bottom = first((r) => r.hip * 2 >= b.hip + FIT.hipEase && r.waist * 2 * FIT.waistStretch >= b.waist);
     return SIZES[Math.max(top, bottom)];
   }
-  ['#s-h', '#s-w'].forEach((s) => $(s).addEventListener('input', () => {
-    const r = recommend(+$('#s-h').value, +$('#s-w').value);
-    $('#calc-out').hidden = !r;
-    if (r) $('#calc-size').textContent = r;
-  }));
+  const hEl = $('#s-h'), wEl = $('#s-w'), letter = $('#fit-letter'), scale = $('#fit-scale');
+  let curLetter = $('span', letter).textContent;
+  $$('#dlg-size .fit > *').forEach((el, k) => el.style.setProperty('--k', k));
+  function updFit() {
+    const h = +hEl.value, w = +wEl.value;
+    $('#h-val').textContent = h; $('#w-val').textContent = w;
+    [hEl, wEl].forEach((el) => el.style.setProperty('--p', ((el.value - el.min) / (el.max - el.min) * 100) + '%'));
+    const r = recommend(h, w) || 'XL';
+    if (r !== curLetter) {   // Größe gleitet nach oben raus, neue kommt von unten
+      const cur = $('span:not(.leave)', letter), nx = document.createElement('span');
+      nx.textContent = r;
+      if (RM || !cur) letter.replaceChildren(nx);
+      else { nx.className = 'enter'; letter.appendChild(nx); requestAnimationFrame(() => { cur.classList.add('leave'); nx.classList.remove('enter'); }); setTimeout(() => cur.remove(), 520); }
+      curLetter = r;
+    }
+    scale.style.setProperty('--pos', SIZES.indexOf(r));
+    $$('span', scale).forEach((s) => s.classList.toggle('on', s.textContent === r));
+    $('#calc-size').textContent = r;
+  }
+  [hEl, wEl].forEach((el) => el.addEventListener('input', updFit));
+  updFit();
   let sizeTarget = null;
-  document.addEventListener('click', (e) => { const f = e.target.closest('.fit-link'); if (f) sizeTarget = f.closest('#pdp-config') && pdpCtl ? pdpCtl : ts; }, true);
+  document.addEventListener('click', (e) => { const f = e.target.closest('.fit-btn, .fit-link'); if (f) sizeTarget = f.closest('#pdp-config') && pdpCtl ? pdpCtl : ts; }, true);
   $('#calc-use').addEventListener('click', () => {
-    const s = $('#calc-size').textContent;
+    const s = curLetter;
     (sizeTarget || (lastView === 'product' && pdpCtl && pdpCtl.type !== 'beanie' ? pdpCtl : ts)).setSize(s);
     $('#dlg-size').close();
     toast(T.size.ergebnis + ' ' + s);

@@ -29,12 +29,18 @@
 </svg>
 
 <!-- Intro -->
-<div class="intro" id="intro" hidden>
-  <svg class="intro-clover" viewBox="-60 -60 120 120" aria-hidden="true">
-    <use href="#leaf" style="--i:0"/><use href="#leaf" transform="rotate(72)" style="--i:1"/><use href="#leaf" transform="rotate(144)" style="--i:2"/><use href="#leaf" transform="rotate(216)" style="--i:3"/><use href="#leaf" transform="rotate(288)" style="--i:4"/>
-  </svg>
-  <span class="intro-word">FIVR.</span>
-  <span class="intro-skip mono" data-t="intro.skip"></span>
+<div class="splash" id="splash" hidden>
+  <img class="splash-bg" id="splash-bg" alt="" decoding="async">
+  <div class="splash-in">
+    <svg class="splash-clover" viewBox="-60 -60 120 120" aria-hidden="true"><g transform="rotate(0)"><use href="#leaf" class="lf" style="--i:0"/></g><g transform="rotate(72)"><use href="#leaf" class="lf" style="--i:1"/></g><g transform="rotate(144)"><use href="#leaf" class="lf" style="--i:2"/></g><g transform="rotate(216)"><use href="#leaf" class="lf" style="--i:3"/></g><g transform="rotate(288)"><use href="#leaf" class="lf" style="--i:4"/></g></svg>
+    <p class="splash-word display" aria-label="FIVR.">FIVR.</p>
+    <p class="mono splash-claim" data-t="splash.claim"></p>
+    <div class="splash-btns">
+      <a class="btn btn-light" href="#/tracksuit" data-enter><span data-t="splash.shop"></span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="btn btn-ghost" href="#/" data-enter><span data-t="splash.drop"></span></a>
+    </div>
+  </div>
+  <p class="mono splash-cd"><span id="splash-cd-label"></span> <b id="splash-cd"></b></p>
 </div>
 
 <a class="skip-link" href="#main">Skip to content</a>
@@ -284,22 +290,29 @@
   </div>
 </dialog>
 
-<dialog class="modal" id="dlg-size" aria-labelledby="size-title">
+<dialog class="modal sheet-fit" id="dlg-size" aria-labelledby="size-title">
   <div class="dlg-head"><h2 class="mono" id="size-title" data-t="size.titel"></h2><button class="icon-btn close" type="button" data-close data-t-aria="nav.close">✕</button></div>
-  <div class="modal-body">
-    <h3 class="display h3" data-t="size.rechner"></h3>
-    <p data-t="size.rechnerText"></p>
-    <div class="calc">
-      <div class="field"><label for="s-h" data-t="size.hoehe"></label><input id="s-h" type="number" inputmode="numeric" min="140" max="215" placeholder="180"></div>
-      <div class="field"><label for="s-w" data-t="size.gewicht"></label><input id="s-w" type="number" inputmode="numeric" min="40" max="160" placeholder="75"></div>
+  <div class="modal-body fit">
+    <div class="fit-top">
+      <h3 class="display h3" data-t="size.rechner"></h3>
+      <p class="muted" data-t="size.rechnerText"></p>
     </div>
-    <div class="calc-out" id="calc-out" hidden><span class="mono" data-t="size.ergebnis"></span> <strong class="display calc-size" id="calc-size"></strong>
-      <button class="btn btn-light" type="button" id="calc-use" data-t="size.uebernehmen"></button></div>
+    <div class="fit-out" aria-live="polite">
+      <span class="mono muted" data-t="size.ergebnis"></span>
+      <span class="fit-letter display" id="fit-letter"><span>M</span></span>
+      <div class="fit-scale" id="fit-scale" aria-hidden="true"><span>S</span><span>M</span><span>L</span><span>XL</span><i class="fit-dot"></i></div>
+    </div>
+    <label class="rng"><span class="mono"><span data-t="size.hoehe"></span><b><span id="h-val">178</span> cm</b></span><input id="s-h" type="range" min="150" max="205" step="1" value="178"></label>
+    <label class="rng"><span class="mono"><span data-t="size.gewicht"></span><b><span id="w-val">72</span> kg</b></span><input id="s-w" type="range" min="45" max="130" step="1" value="72"></label>
+    <button class="btn btn-light btn-block" type="button" id="calc-use"><span data-t="size.uebernehmen"></span> <b id="calc-size">M</b></button>
+    <details class="chart">
+      <summary class="mono" data-t="size.tabelle"></summary>
+      <h4 class="mono small-head" data-t="size.hoodie"></h4>
+      <div class="table-wrap"><table id="tbl-hoodie"></table></div>
+      <h4 class="mono small-head" data-t="size.pants"></h4>
+      <div class="table-wrap"><table id="tbl-pants"></table></div>
+    </details>
     <p class="mono fine" data-t="size.hinweis"></p>
-    <h3 class="mono small-head" data-t="size.hoodie"></h3>
-    <div class="table-wrap"><table id="tbl-hoodie"></table></div>
-    <h3 class="mono small-head" data-t="size.pants"></h3>
-    <div class="table-wrap"><table id="tbl-pants"></table></div>
   </div>
 </dialog>
 
