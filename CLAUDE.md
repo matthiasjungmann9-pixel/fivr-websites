@@ -58,6 +58,9 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
    Produktbilder: Navy und Burgundy sind aus dem Grey-Bild umgefärbt (gleicher Schnitt, ohne Ziernähte), Hintergrund freigestellt.
    Intro nur beim Betreten von außen (Referrer), nichts im Browser gespeichert.
 
+**`fivr-space/`** = Weltraum-Konzept (12.12.2026), nur intern unter `/intern/space/`, sendet nichts: fester Sternenhimmel (Milchstraße, Nebel) einmal gezeichnet + funkelnde Sterne,
+   Sternschnuppen, Sprung mit Lichtstreifen, Planet-Horizont am Eingang, Chrom-Kleeblatt, Glas-Karten, freigestellte Outfits (`img/outfit-*`, Hose 30 % größer gesetzt).
+
 Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `main`) und `index.html` (Übersicht aller Links).
 
 ## Technik

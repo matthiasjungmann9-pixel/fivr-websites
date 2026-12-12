@@ -95,6 +95,7 @@ def build_intern(out):
     shutil.copytree(os.path.join(ROOT, 'fivr-teaser'), os.path.join(base, 'coming-soon'))   # enthält alt/
     shutil.copytree(os.path.join(ROOT, 'fivr-classic'), os.path.join(base, 'neu'))          # klassisches Design (Masterplan V3)
     shutil.copytree(os.path.join(ROOT, 'fivr-drop'), os.path.join(base, 'storm'))           # „Storm“-Design (Vorschau)
+    shutil.copytree(os.path.join(ROOT, 'fivr-space'), os.path.join(base, 'space'))          # „Space“-Design (Konzept, sendet nichts)
     schutz = open(os.path.join(ROOT, 'intern-schutz.js'), encoding='utf-8').read()
     open(os.path.join(base, 'intern-schutz.js'), 'w', encoding='utf-8').write(schutz)
 
@@ -106,6 +107,7 @@ def build_intern(out):
         'href="fivr-shop/"': 'href="shop/"',
         'href="bearbeiten/"': 'href="../bearbeiten/"',
         'href="fivr-drop/"': 'href="storm/"',
+        'href="fivr-space/"': 'href="space/"',
         'href="fivr-classic/"': 'href="neu/"',
     }
     for a, b in links.items():
