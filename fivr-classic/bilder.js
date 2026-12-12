@@ -13,6 +13,8 @@ window.FIVR_BILDER = {
   hero: 'img/hero',
 
   // Produktbilder auf dunklem Studioboden, je Farbe
+  // outfit = Beanie, Hoodie und Hose untereinander (erstes Bild der Tracksuit-Auswahl)
+  outfit: { black: 'img/outfit-black',        navy: 'img/outfit-navy',        burgundy: 'img/outfit-burgundy',        grey: 'img/outfit-grey' },
   set:    { black: 'img/set-black',           navy: 'img/set-navy',           burgundy: 'img/set-burgundy',           grey: 'img/set-grey' },
   hoodie: { black: 'img/hoodie-black',        navy: 'img/hoodie-navy',        burgundy: 'img/hoodie-burgundy',        grey: 'img/hoodie-grey' },
   pants:  { black: 'img/pants-black',         navy: 'img/pants-navy',         burgundy: 'img/pants-burgundy',         grey: 'img/pants-grey' },

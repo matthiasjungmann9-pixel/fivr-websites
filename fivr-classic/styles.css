@@ -490,6 +490,59 @@ th{color:var(--muted);font-weight:400;font-size:10px;letter-spacing:.12em;text-t
 .sleaf.active{transform:translateY(-6px) scale(1.03)}
 @media (hover:hover){.sleaf:hover{transform:translateY(-3px)}}
 
+/* ===== Tracksuit am Handy: alles auf einem Bildschirm ===== */
+@media (max-width:959px){
+  .tracksuit{padding-top:clamp(14px,3vw,28px)}
+  #ts-config{grid-template-columns:40% minmax(0,1fr);grid-template-rows:auto auto auto auto 1fr auto auto;grid-template-areas:"head head" "gal price" "gal color" "gal size" "gal beanie" "tax tax" "cta cta";gap:12px 14px;align-items:start}
+  #ts-config .c-info{display:contents}
+  #ts-config .c-head{grid-area:head}
+  #ts-config .c-head .kicker{margin-bottom:6px}
+  #ts-config .c-title{font-size:clamp(28px,8.4vw,40px)}
+  #ts-config .c-sub{display:none}
+  #ts-config .gallery{grid-area:gal;margin:0;align-self:stretch;display:flex;flex-direction:column;min-height:0}
+  #ts-config .g-track{flex:1;min-height:clamp(200px,calc(100svh - 440px),520px)}
+  #ts-config .g-slide{aspect-ratio:auto;height:100%}
+  #ts-config .g-tabs{padding:0;justify-content:center;gap:0;border:0}
+  #ts-config .g-tab{font-size:0;width:30px;min-height:36px;position:relative}
+  #ts-config .g-tab::after{content:"";position:absolute;left:7px;right:7px;top:50%;height:2px;background:var(--line-2);transition:background-color .3s}
+  #ts-config .g-tab[aria-selected="true"]::after{background:var(--text)}
+  #ts-config .g-ind{display:none}
+  #ts-config .c-price{grid-area:price;border:0;padding:0;gap:6px 10px}
+  #ts-config .price{font-size:22px}
+  #ts-config .price-hint{font-size:9px;letter-spacing:.06em;line-height:1.5}
+  #ts-config .c-color{grid-area:color}
+  #ts-config .c-size{grid-area:size}
+  #ts-config .opt-label{margin-bottom:6px;font-size:10px;letter-spacing:.1em}
+  #ts-config .fit-link{font-size:10px;letter-spacing:.08em;min-height:32px}
+  #ts-config .swatches{gap:4px}
+  #ts-config .swatch{width:44px;height:44px}
+  #ts-config .swatch i{width:28px;height:28px}
+  #ts-config .sizes{grid-template-columns:1fr 1fr;gap:6px}
+  #ts-config .size{min-height:44px}
+  #ts-config .pick-msg{margin-top:4px;min-height:0;font-size:10px}
+  #ts-config .c-beanie{grid-area:beanie;align-self:end;border:0;background:none;padding:0}
+  #ts-config .beanie-img{display:none}
+  #ts-config .beanie b{font-size:12px}
+  #ts-config .beanie span{font-size:12px}
+  #ts-config .c-tax{grid-area:tax;margin:0;font-size:10.5px}
+  #ts-config .c-cta{grid-area:cta;gap:8px}
+  #ts-config .cta-note{font-size:11px}
+}
+@media (max-width:959px){
+  #ts-config .c-beanie>div:last-child{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 5px}
+  #ts-config .beanie b{display:inline}
+}
+@media (max-width:959px) and (max-height:640px){
+  #ts-config{gap:8px 12px}
+  #ts-config .c-head .kicker{display:none}
+  #ts-config .c-title{font-size:26px}
+  #ts-config .price-hint{display:none}
+  #ts-config .size{min-height:40px}
+  #ts-config .cta-note{display:none}
+  #ts-config .reserve-btn{--h:48px}
+}
+@media (max-width:359px){#ts-config{grid-template-columns:38% minmax(0,1fr);gap:10px}#ts-config .swatch{width:40px;height:40px}#ts-config .swatch i{width:26px;height:26px}}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -504,3 +557,5 @@ th{color:var(--muted);font-weight:400;font-size:10px;letter-spacing:.12em;text-t
 }
 .h1.story-title{font-size:clamp(40px,5vw,80px)}
 @media (max-width:899px){.hero-mark{opacity:.18;top:22%;right:-58%}}
+@media (max-width:359px){#ts-config .price-tag{display:none}#ts-config .opt-label{font-size:9px}}
+@media (min-width:960px){.tracksuit{padding-top:24px}#ts-config .c-title{font-size:clamp(40px,4.2vw,64px)}#ts-config .g-slide{aspect-ratio:auto;height:calc(100svh - 190px);min-height:480px;max-height:900px}#ts-config .c-info{gap:16px}}

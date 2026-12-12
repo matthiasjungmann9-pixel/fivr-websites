@@ -58,7 +58,7 @@ window.FIVR_TEXTE = {
     added: 'Added to your bag.',
     voll: 'Your bag holds up to 3 pieces.',
     doppelt: 'Already in your bag.',
-    ansichten: { set: 'Set', hoodie: 'Hoodie', pants: 'Pants', beanie: 'Beanie', model: 'On model', ruecken: 'Back', strasse: 'Street' },
+    ansichten: { outfit: 'Set', set: 'Set', hoodie: 'Hoodie', pants: 'Pants', beanie: 'Beanie', model: 'On model', ruecken: 'Back', strasse: 'Street' },
     prev: 'Previous image', next: 'Next image', zoom: 'Open image in full screen'
   },
   pieces: {

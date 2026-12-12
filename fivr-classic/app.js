@@ -185,7 +185,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
 
   /* ===== Galerie-Ansichten je Produkt ===== */
   const VIEWS = {
-    set: ['set', 'model', 'ruecken', 'strasse'],
+    set: ['outfit', 'model', 'ruecken', 'strasse'],
     hoodie: ['hoodie', 'model', 'ruecken', 'set'],
     pants: ['pants', 'model', 'strasse', 'set'],
     beanie: ['beanie'],
@@ -194,7 +194,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   const altFor = (type, color, v) => {
     const c = cname(color);
     return ({ set: `${T.produkte.set.name} in ${c}: zip hoodie and wide-leg pants`, hoodie: `Zip Hoodie in ${c}, front`, pants: `Wide-Leg Pants in ${c}, front`,
-      beanie: `Clover Beanie in ${c}`, model: `Model wearing the tracksuit in ${c}`, ruecken: `Back of the ${c} hoodie with the five leaf clover and SEDUCTIVE SUCCESS`,
+      beanie: `Clover Beanie in ${c}`, outfit: `Complete ${c} set: beanie, zip hoodie and wide-leg pants`, model: `Model wearing the tracksuit in ${c}`, ruecken: `Back of the ${c} hoodie with the five leaf clover and SEDUCTIVE SUCCESS`,
       strasse: `The ${c} tracksuit worn in the city` })[v];
   };
 
@@ -216,29 +216,29 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         ${views.length > 1 ? `<div class="g-tabs" role="tablist" aria-label="Views">${views.map((v, i) => `<button type="button" class="g-tab mono" role="tab" data-i="${i}" aria-selected="${i === 0}">${esc(viewName(v))}</button>`).join('')}<span class="g-ind" aria-hidden="true"></span></div>` : ''}
       </div>
       <div class="c-info">
-        <div class="rv">
+        <div class="rv c-head">
           <p class="mono kicker">${esc(isSet ? T.tracksuit.kicker : T.hero.kicker)}</p>
           <${Tag} class="display c-title">${esc(p.name).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>')}</${Tag}>
           <p class="c-sub">${esc(p.sub)}</p>
         </div>
-        <div class="price-row rv"><span class="price">${eur(priceOf(type))}</span>${isSet ? `<span class="price-tag mono">Drop 01</span><span class="price-hint mono">${esc(T.allgemein.regulaer + ' ' + eur(T.preise.setRegulaer))}</span>` : ''}</div>
-        <p class="tax rv" lang="de">${esc(T.allgemein.steuer)}</p>
-        <div class="rv">
+        <div class="price-row rv c-price"><span class="price">${eur(priceOf(type))}</span>${isSet ? `<span class="price-tag mono">Drop 01</span><span class="price-hint mono">${esc(T.allgemein.regulaer + ' ' + eur(T.preise.setRegulaer))}</span>` : ''}</div>
+        <p class="tax rv c-tax" lang="de">${esc(T.allgemein.steuer)}</p>
+        <div class="rv c-color">
           <div class="opt-label mono"><span>${esc(T.tracksuit.farbe)}</span><span class="opt-val" aria-hidden="true"><span>${esc(cname(st.color))}</span></span></div>
           <div class="swatches" role="radiogroup" aria-label="${esc(T.tracksuit.farbe)}">
             ${COLORS.map((c) => `<button type="button" class="swatch" role="radio" aria-checked="${c === st.color}" data-c="${c}" style="--c:${T.farben[c].hex}" aria-label="${esc(cname(c))}"><i></i></button>`).join('')}
           </div>
         </div>
         ${isBeanie ? `<div class="rv"><div class="opt-label mono"><span>${esc(T.tracksuit.groesse)}</span><span class="opt-val opt-static">${esc(T.tracksuit.onesize)}</span></div></div>` : `
-        <div class="rv">
+        <div class="rv c-size">
           <div class="opt-label mono"><span>${esc(T.tracksuit.groesse)}</span><button type="button" class="fit-link" data-open="dlg-size">${esc(T.tracksuit.fit)}</button></div>
           <div class="sizes" role="radiogroup" aria-label="${esc(T.tracksuit.groesse)}">
             ${SIZES.map((s) => `<button type="button" class="size" role="radio" aria-checked="${s === st.size}" data-s="${s}">${s}</button>`).join('')}
           </div>
           <p class="pick-msg" aria-live="polite"></p>
         </div>`}
-        ${isSet ? `<div class="beanie rv"><div class="beanie-img"><img src="${B.beanie[st.color]}-800.webp" alt="" loading="lazy" width="64" height="80"></div><div><b><span class="gold-dot" aria-hidden="true"></span>${esc(T.tracksuit.beanie)}</b><span class="bn-txt">${esc(T.tracksuit.beanieIn)} ${esc(cname(st.color))}</span></div></div>` : ''}
-        <div class="rv cta-wrap">
+        ${isSet ? `<div class="beanie rv c-beanie"><div class="beanie-img"><img src="${B.beanie[st.color]}-800.webp" alt="" loading="lazy" width="64" height="80"></div><div><b><span class="gold-dot" aria-hidden="true"></span>${esc(T.tracksuit.beanie)}</b><span class="bn-txt">${esc(T.tracksuit.beanieIn)} ${esc(cname(st.color))}</span></div></div>` : ''}
+        <div class="rv cta-wrap c-cta">
           <button type="button" class="btn btn-light btn-block reserve-btn"><span>${esc(T.tracksuit.cta)}</span><span class="arrow" aria-hidden="true">→</span></button>
           <p class="cta-note">${esc(T.tracksuit.note)}</p>
         </div>
