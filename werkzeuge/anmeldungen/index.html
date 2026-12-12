@@ -183,10 +183,14 @@ function render() {
 
   // Farbe x Größe
   const farben = ['Black', 'Navy', 'Burgundy', 'Grey'], groessen = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
-  const n = (f, g) => vb.filter(x => x.farbe === f && x.groesse === g).length;
+  // Eine Vorbestellung kann mehrere Teile enthalten ("Set | Hoodie", "Black | Navy", "M | L")
+  const norm = (c) => ({ 'Midnight Navy': 'Navy', 'Heather Grey': 'Grey' })[c] || c;
+  const teile = vb.flatMap(x => { const f = String(x.farbe || '').split(' | '), g = String(x.groesse || '').split(' | ');
+    return f.map((c, i) => ({ farbe: norm(c.trim()), groesse: (g[i] || g[0] || '').trim() })); });
+  const n = (f, g) => teile.filter(x => x.farbe === f && x.groesse === g).length;
   const mmax = Math.max(1, ...farben.flatMap(f => groessen.map(g => n(f, g))));
   $('mx').innerHTML = `<thead><tr><th>Farbe</th>${groessen.map(g => `<th class="n">${g}</th>`).join('')}<th class="n">Summe</th></tr></thead><tbody>` +
-    farben.map(f => `<tr><td>${f}</td>${groessen.map(g => { const v = n(f, g); return `<td class="n" style="--o:${v ? .15 + .55 * v / mmax : 0}"><span>${v || '·'}</span></td>`; }).join('')}<td class="n">${vb.filter(x => x.farbe === f).length}</td></tr>`).join('') + '</tbody>';
+    farben.map(f => `<tr><td>${f}</td>${groessen.map(g => { const v = n(f, g); return `<td class="n" style="--o:${v ? .15 + .55 * v / mmax : 0}"><span>${v || '·'}</span></td>`; }).join('')}<td class="n">${teile.filter(x => x.farbe === f).length}</td></tr>`).join('') + '</tbody>';
   liste();
   abstimmung();
 }

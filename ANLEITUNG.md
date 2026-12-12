@@ -200,3 +200,10 @@ Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-
 **Gewinner zeigen:** Nach dem Ende in *Texte & Preise → Community Vote* eintragen: `gewinner` (Name der Option), `stimmen` (Zeile aus der Auswertung kopieren, nur wenn Ergebnisse öffentlich sein sollen), `freigegeben` = `ja` erst, wenn der Gewinner wirklich kommt (dann „Coming in Drop 02“, sonst „Community winner. Under consideration.“). Danach die Umfrage unter „Community Vote: frühere Umfragen“ ins Archiv legen.
 
 **In Brevo eingerichtet (05.12.2026):** Attribute `UMFRAGE`, `STIMME`, Liste „Community Vote“ #5, Formular „Community Vote“ (ohne Bestätigungs-Mail), Adresse in `VOTE_FORM_ENDPOINT`. Zur Erklärung, falls es neu gemacht werden muss: Kontakt-Attribute `UMFRAGE` und `STIMME` (Text) anlegen, Liste „Community Vote“ anlegen, Formular „Community Vote“ mit den Feldern E-Mail, UMFRAGE, STIMME, MARKETING (Liste „Community Vote“, ohne Bestätigungs-Mail). Formular-Adresse (`…sibforms.com/serve/…`) in `VOTE_FORM_ENDPOINT` (fivr-shop/app.js), Listen-Nummer in `ABSTIMMUNG_LISTE` (werkzeuge/brevo_liste.py).
+
+## Neue Vorbestell-Seite (fivr-drop/)
+
+Neues Design nach Masterplan V3. Vorschau: https://fivr-clothing.com/intern/neu/ (Passwort wie intern, sendet nichts an Brevo).
+Einstellungen oben in `fivr-drop/app.js` (Termine, Brevo-Formular, `MAX_ITEMS = 3`), Texte und Preise in `fivr-drop/texte.js`,
+Bilder in `fivr-drop/img/`. Zum Live-Schalten muss sie `fivr-prelaunch/` unter `/vorbestellung/` ersetzen (in `build_main()`),
+erst nach Freigabe.

@@ -88,6 +88,7 @@ def build_intern(out):
     base = os.path.join(out, 'intern')
     shutil.copytree(os.path.join(ROOT, 'fivr-shop'), os.path.join(base, 'shop'))
     shutil.copytree(os.path.join(ROOT, 'fivr-teaser'), os.path.join(base, 'coming-soon'))   # enthält alt/
+    shutil.copytree(os.path.join(ROOT, 'fivr-drop'), os.path.join(base, 'neu'))             # neue Drop-01-Seite (Vorschau)
     schutz = open(os.path.join(ROOT, 'intern-schutz.js'), encoding='utf-8').read()
     open(os.path.join(base, 'intern-schutz.js'), 'w', encoding='utf-8').write(schutz)
 
@@ -98,6 +99,7 @@ def build_intern(out):
         'href="fivr-prelaunch/"': 'href="../vorbestellung/"',
         'href="fivr-shop/"': 'href="shop/"',
         'href="bearbeiten/"': 'href="../bearbeiten/"',
+        'href="fivr-drop/"': 'href="neu/"',
     }
     for a, b in links.items():
         t = t.replace(a, b)
