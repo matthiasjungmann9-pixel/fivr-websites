@@ -677,6 +677,13 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 .price-reg .mono{font-size:9.5px;margin-right:4px}
 .price-save{width:100%;color:var(--gold);font-size:10.5px}
 
+/* Reihenfolge: Titel, Preis, Knopf zuerst, Infos darunter */
+.c-pick{order:0}.c-head{order:1}.c-price{order:2}.c-tax{order:3}.c-cta{order:4}.c-notes{order:5}.c-fine{order:6}.facts-acc{order:7}
+@media (min-width:960px){.c-head{order:1}.c-price{order:2}.c-tax{order:3}.c-pick{order:4}.c-cta{order:5}.c-notes{order:6}.c-fine{order:7}}
+.configurator .c-tax{margin-top:-14px;font-size:10px}
+.c-fine{color:#6f6f6d;font-size:9.5px;line-height:1.6;margin-top:-6px}
+.configurator .c-head .c-sub{margin-top:6px}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

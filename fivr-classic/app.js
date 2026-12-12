@@ -243,12 +243,13 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
           <${Tag} class="display c-title">${esc(p.name).replace(/(\S+-\S+)/g, '<span class="nw">$1</span>')}</${Tag}>
           <p class="c-sub">${esc(p.sub)}</p>
         </div>
-        <div class="price-row rv c-price"><span class="price">${eur(priceOf(type))}${isSet ? '<sup class="star">*</sup>' : ''}</span>${isSet ? `<span class="price-reg"><span class="mono">from launch</span> ${eur(T.preise.setRegulaer)}</span><span class="price-save mono">Save ${fmt(num(T.preise.setRegulaer) - num(T.preise.set))} with Drop 01</span><span class="price-hint mono">* Drop 01 introductory price. Regular price from shop launch.</span>` : ''}</div>
+        <div class="price-row rv c-price"><span class="price">${eur(priceOf(type))}${isSet ? '<sup class="star">*</sup>' : ''}</span>${isSet ? `<span class="price-reg"><span class="mono">from launch</span> ${eur(T.preise.setRegulaer)}</span>` : ''}</div>
         <p class="tax rv c-tax" lang="de">${esc(T.allgemein.steuer)}</p>
         <ul class="c-notes rv">
           ${isSet ? `<li class="c-beanie-line"><img class="bn-img" src="${B.beanieFrei[st.color]}" alt="" width="56" height="44"><span class="bn-txt">${esc(T.tracksuit.beanie)} · ${esc(cname(st.color))}</span></li>` : ''}
           <li><i aria-hidden="true"></i><span>${esc(T.tracksuit.nurReservierung)} · ${esc(T.tracksuit.badge.split('·').pop().trim())}</span></li>
         </ul>
+        ${isSet ? `<p class="c-fine mono rv">* Drop 01 price · save ${fmt(num(T.preise.setRegulaer) - num(T.preise.set))} · regular from shop launch</p>` : ''}
         <div class="rv cta-wrap c-cta">
           <button type="button" class="btn btn-light btn-block reserve-btn"><span>${esc(T.tracksuit.cta)}</span><span class="arrow" aria-hidden="true">→</span></button>
           <p class="cta-note">${esc(T.tracksuit.note)}</p>
