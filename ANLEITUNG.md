@@ -201,9 +201,17 @@ Gezählt werden nur Anmeldungen, nicht jeder Besuch (kein Tracking, kein Cookie-
 
 **In Brevo eingerichtet (05.12.2026):** Attribute `UMFRAGE`, `STIMME`, Liste „Community Vote“ #5, Formular „Community Vote“ (ohne Bestätigungs-Mail), Adresse in `VOTE_FORM_ENDPOINT`. Zur Erklärung, falls es neu gemacht werden muss: Kontakt-Attribute `UMFRAGE` und `STIMME` (Text) anlegen, Liste „Community Vote“ anlegen, Formular „Community Vote“ mit den Feldern E-Mail, UMFRAGE, STIMME, MARKETING (Liste „Community Vote“, ohne Bestätigungs-Mail). Formular-Adresse (`…sibforms.com/serve/…`) in `VOTE_FORM_ENDPOINT` (fivr-shop/app.js), Listen-Nummer in `ABSTIMMUNG_LISTE` (werkzeuge/brevo_liste.py).
 
-## Neue Vorbestell-Seite (fivr-drop/)
+## Vorbestell-Seite im neuen Design (fivr-classic/)
 
-Neues Design nach Masterplan V3. Vorschau: https://fivr-clothing.com/intern/neu/ (Passwort wie intern, sendet nichts an Brevo).
-Einstellungen oben in `fivr-drop/app.js` (Termine, Brevo-Formular, `MAX_ITEMS = 3`), Texte und Preise in `fivr-drop/texte.js`,
-Bilder in `fivr-drop/img/`. Zum Live-Schalten muss sie `fivr-prelaunch/` unter `/vorbestellung/` ersetzen (in `build_main()`),
-erst nach Freigabe.
+Seit 12.12.2026 die Seite unter https://fivr-clothing.com/vorbestellung/ (klassisches Design nach Masterplan V3).
+Eine lange Startseite: Kampagne · Tracksuit (Farbe, Größe, Reserve now) · Four colorways · Einzelteile · Made different ·
+Reservierung (bis zu 3 Teile) · Story. Einzelteile unter `#/p/hoodie-black`, `#/p/pants-grey` usw.
+Vorschau ohne Senden: https://fivr-clothing.com/intern/neu/ (Passwort wie intern).
+
+- Einstellungen oben in `fivr-classic/app.js` (Termine, Brevo-Formular, `MAX_ITEMS = 3`).
+- Texte und Preise in `fivr-classic/texte.js`, Bilder in `fivr-classic/bilder.js` (im Editor unter „Vorbestellung (neues Design)“).
+- **Zurückschalten auf die alte Vorbestell-Seite:** in `strato-paket-bauen.py` oben `VORBESTELLUNG = 'fivr-prelaunch'` eintragen und pushen.
+
+## Storm-Design (fivr-drop/)
+
+Besonderes Design für später (Gewitterhimmel). Vorschau: https://fivr-clothing.com/intern/storm/ (sendet nichts an Brevo).

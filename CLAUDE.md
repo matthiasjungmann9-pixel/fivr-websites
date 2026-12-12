@@ -34,10 +34,17 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
    (Navigation / Service / Rechtliches), Service-Seiten `#/support`, `#/contact`, `#/shipping`, `#/faq`.
    Shop-Übersicht zeigt nur Produktfotos (kein Model, kein Hover-Wechsel), Produktseite mit Galerie (wischen, Pfeile, Punkte).
 
-**Neu (12.12.2026): `fivr-drop/`** = neue Vorbestell-Seite im „Storm“-Look (Vorbild: Video vom Shopify-Theme „FKX Premium“, eigene Umsetzung):
+**Live ab 12.12.2026 18 Uhr: `fivr-classic/`** = Vorbestellung im klassischen Design (Masterplan V3 von Codex), unter `/vorbestellung/`
+   (Schalter `VORBESTELLUNG` oben in `strato-paket-bauen.py`, zurück auf `'fivr-prelaunch'` = alte Seite). Farben #090909 / #151515 /
+   Stone Grey #EBEBE9 / #F5F4F0 / Gold #C2A46B. Countdown-Leiste, Hamburger, Bag; Intro (Kleeblatt, ca. 1,3 s, nur von außen);
+   Kampagne (Tiefgarage) · Tracksuit-Auswahl · Four colorways · Einzelteile (`#/p/hoodie-…`, `#/p/pants-…`) · Made different ·
+   Reservierung (max. 3, Brevo wie unten) · Story (5. Blatt gold). Bilder über `bilder.js` (Quellen in `bildarchiv/`), Texte über `texte.js`.
+   Vorschau ohne Senden: `/intern/neu/`. `fivr-prelaunch/` bleibt als Reserve im Repository.
+
+**`fivr-drop/`** = Vorbestell-Seite im „Storm“-Look, Vorschau unter `/intern/storm/` (für später) (Vorbild: Video vom Shopify-Theme „FKX Premium“, eigene Umsetzung):
    Start = animierter Gewitterhimmel (WebGL in app.js, Blitze) mit kleinem Menü; Shop/Produkt/Reservierung/Story schwarz mit Sternen,
    freigestellte Produkte (`img/outfit-*.webp`, `hoodie-*`, `pants-*`), Hash-Routing `#/shop`, `#/p/set-black`, `#/reserve`, `#/story`.
-   Reservierung bis zu 3 Teile. Nur S–XL. Liegt bis zur Freigabe als Vorschau unter `/intern/neu/`
+   Reservierung bis zu 3 Teile. Nur S–XL. Vorschau unter `/intern/storm/`
    (sendet dort nichts an Brevo). Mehrere Teile gehen ins Brevo-Formular „Vorbestellung“ als `TEIL`/`FARBE`/`GROESSE` mit " | " getrennt.
    Produktbilder: Navy und Burgundy sind aus dem Grey-Bild umgefärbt (gleicher Schnitt, ohne Ziernähte), Hintergrund freigestellt.
    Intro nur beim Betreten von außen (Referrer), nichts im Browser gespeichert.
@@ -79,13 +86,13 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
 
 - Impressum/Datenschutz sind ausgefüllt (Amir Sultani, Professor-Rippel-Straße 59, 55765 Birkenfeld,
   support@fivr-clothing.com, +49 1556 2121502, Hoster GitHub Pages, Domain/E-Mail STRATO AG). Bei Änderungen **alle Seiten** anpassen:
-  `fivr-teaser/index.html`, `fivr-teaser/alt/index.html`, `fivr-prelaunch/index.html`, `LEGAL` in `fivr-shop/app.js`.
+  `fivr-teaser/index.html`, `fivr-teaser/alt/index.html`, `fivr-prelaunch/index.html`, `fivr-classic/index.html`, `fivr-drop/index.html`, `LEGAL` in `fivr-shop/app.js`.
 - Betreiber bis 05.01.2027: Amir Sultani allein. Kleinunternehmer (§ 19 UStG), Preise mit Hinweis „Kein Ausweis der USt“.
 - E-Mail-Dienst ist **Brevo**, seit 30.11.2026 verbunden (`FORM_MODE = 'brevo'`, `FORM_ENDPOINT` = sibforms-Adresse, `BREVO_FELDER` in den app.js;
   Liste „Coming soon“ #3, Liste „Vorbestellung“ #4, Brevo-Konto auf Deutsch: Vorname heißt `VORNAME`). Ist `FORM_ENDPOINT` leer, werden die Formulare
   **ausgeblendet** (kein vorgetäuschter Erfolg). Das Coming-soon-Formular in Brevo hat noch kein MARKETING-Feld (dann in `BREVO_FELDER` ergänzen). **Single-Opt-in** (Entscheidung des Betreibers am 30.11.2026 trotz Hinweis auf das Abmahnrisiko ohne Double-Opt-in): Häkchen + E-Mail = angemeldet, danach eine Begrüßungs-E-Mail mit Abmeldelink. Datenschutzerklärung beschreibt Brevo so,
   Speicherdauer 3 Monate nach Shop-Start (05.04.2027) ohne Werbe-Einwilligung, Übergabe der Vorbestellungen an Shopify.
-  Die Datenschutzerklärung ist in Coming soon, altem Design, Vorbestellung und `fivr-drop/` **identisch** (bei Änderungen alle vier anpassen).
+  Die Datenschutzerklärung ist in Coming soon, altem Design, `fivr-prelaunch/`, `fivr-classic/` und `fivr-drop/` **identisch** (bei Änderungen alle fünf anpassen).
 - Shop-Vorschau und altes Design sind bis 05.01.2027 nur im **internen Bereich** erreichbar:
   https://fivr-clothing.com/intern/ (Passwort wie Editor, `intern-schutz.js`, noindex, Band „kein Verkauf“),
   Shop unter `/intern/shop/`, altes Design unter `/intern/coming-soon/alt/`. Gebaut von `build_intern()` in `strato-paket-bauen.py`.

@@ -4,7 +4,7 @@ FIVR. — Website bauen (für GitHub Pages und für Strato)
 Baut die fertige Website so, wie sie unter fivr-clothing.com erscheinen soll:
 
   /                 -> Coming soon (fivr-teaser, neues Design)
-  /vorbestellung/   -> Vorbestellung (fivr-prelaunch), vor dem 12.12. nur mit Passwort
+  /vorbestellung/   -> Vorbestellung (VORBESTELLUNG unten, ab 12.12.2026 fivr-classic), vor dem 12.12. 18 Uhr nur mit Passwort
 
 Aufrufe (im Ordner FIVR-Websites):
   python strato-paket-bauen.py            -> strato-upload/ + FIVR-Strato-Upload.zip (zum Hochladen per SFTP)
@@ -17,6 +17,11 @@ import os, re, shutil, sys, zipfile
 DOMAIN = 'fivr-clothing.com'
 ROOT = os.path.dirname(os.path.abspath(__file__))
 GH = 'https://matthiasjungmann9-pixel.github.io/fivr-websites'
+
+# Welche Seite unter /vorbestellung/ erscheint:
+#   'fivr-classic'   = neues klassisches Design (Masterplan V3), seit 12.12.2026
+#   'fivr-prelaunch' = bisherige Vorbestell-Seite (zum Zurückschalten einfach hier eintragen)
+VORBESTELLUNG = 'fivr-classic'
 
 
 def bilder_refs(bilder_js):
@@ -60,15 +65,15 @@ def build_main(out):
     copy_site(os.path.join(ROOT, 'fivr-teaser'), out, {
         'app.js': [("const PREORDER_URL = '../fivr-prelaunch/';", "const PREORDER_URL = 'vorbestellung/';")],
     })
-    copy_site(os.path.join(ROOT, 'fivr-prelaunch'), os.path.join(out, 'vorbestellung'), {
-        'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '../';")],
+    copy_site(os.path.join(ROOT, VORBESTELLUNG), os.path.join(out, 'vorbestellung'), {
+        'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '../';")] if VORBESTELLUNG == 'fivr-prelaunch' else [],
     })
     # Bilder für die Drop-E-Mails (werden in Brevo-Mails per https://fivr-clothing.com/mail/... eingebunden)
     shutil.copytree(os.path.join(ROOT, 'mail-assets'), os.path.join(out, 'mail'), dirs_exist_ok=True)
     for f, og in [(os.path.join(out, 'index.html'), f'https://{DOMAIN}/img/og.jpg'),
                   (os.path.join(out, 'vorbestellung', 'index.html'), f'https://{DOMAIN}/vorbestellung/img/og.jpg')]:
         t = open(f, encoding='utf-8').read()
-        t = re.sub(re.escape(GH) + r'/fivr-(teaser|prelaunch)/img/og\.jpg', og, t)
+        t = re.sub(re.escape(GH) + r'/fivr-(teaser|prelaunch|classic)/img/og\.jpg', og, t)
         open(f, 'w', encoding='utf-8').write(t)
 
 
@@ -88,7 +93,8 @@ def build_intern(out):
     base = os.path.join(out, 'intern')
     shutil.copytree(os.path.join(ROOT, 'fivr-shop'), os.path.join(base, 'shop'))
     shutil.copytree(os.path.join(ROOT, 'fivr-teaser'), os.path.join(base, 'coming-soon'))   # enthält alt/
-    shutil.copytree(os.path.join(ROOT, 'fivr-drop'), os.path.join(base, 'neu'))             # neue Drop-01-Seite (Vorschau)
+    shutil.copytree(os.path.join(ROOT, 'fivr-classic'), os.path.join(base, 'neu'))          # klassisches Design (Masterplan V3)
+    shutil.copytree(os.path.join(ROOT, 'fivr-drop'), os.path.join(base, 'storm'))           # „Storm“-Design (Vorschau)
     schutz = open(os.path.join(ROOT, 'intern-schutz.js'), encoding='utf-8').read()
     open(os.path.join(base, 'intern-schutz.js'), 'w', encoding='utf-8').write(schutz)
 
@@ -99,7 +105,8 @@ def build_intern(out):
         'href="fivr-prelaunch/"': 'href="../vorbestellung/"',
         'href="fivr-shop/"': 'href="shop/"',
         'href="bearbeiten/"': 'href="../bearbeiten/"',
-        'href="fivr-drop/"': 'href="neu/"',
+        'href="fivr-drop/"': 'href="storm/"',
+        'href="fivr-classic/"': 'href="neu/"',
     }
     for a, b in links.items():
         t = t.replace(a, b)
@@ -144,7 +151,7 @@ def build_pages():
     # Arbeitsseiten unverändert dazu (Editor, Shop-Vorschau, einzelne Stufen)
     # Shop-Vorschau und altes Design sind bis zum Shop-Start (05.01.2027) NICHT öffentlich.
     # Zum Wieder-Einblenden: Namen in OEFFENTLICH ergänzen bzw. 'alt' aus dem ignore entfernen.
-    OEFFENTLICH = ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch']
+    OEFFENTLICH = ['bearbeiten', 'fivr-teaser', 'fivr-prelaunch', 'fivr-classic']
     for d in OEFFENTLICH:
         shutil.copytree(os.path.join(ROOT, d), os.path.join(out, d), ignore=shutil.ignore_patterns('alt') if d == 'fivr-teaser' else None)
     build_intern(out)

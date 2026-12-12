@@ -37,6 +37,17 @@ const SITES = {
       hintergrund: ['Dunkle Hintergründe', 'Werden automatisch stark abgedunkelt.'],
     },
   },
+  'fivr-classic': {
+    name: 'Vorbestellung (neues Design)', url: '../vorbestellung/', leer: false,
+    sections: {
+      kampagne: ['Erster Bildschirm', 'Handy: nur „bild“. Desktop: „bild“ links und „desktop“ rechts nebeneinander.'],
+      farben: ['Fotos je Farbe', 'studio = Model vorne, ruecken = Rückseite, szene = Streetfoto, set/hoodie/pants = Produkt auf hellgrauem Grund, beanie = Gratis-Beanie.'],
+      colorways: ['„Four colorways. One signature.“', '4 Bilder in der Reihenfolge Black, Navy, Burgundy, Grey.'],
+      details: ['Made different', 'Detailfotos: Reißverschluss, Stoff, Hose, Kleeblatt.'],
+      stadt: ['Bildstreifen „Worn in the city“', 'Beliebig viele Streetfotos.'],
+      hintergrund: ['Dunkler Hintergrund', 'Hinter der Story, wird automatisch abgedunkelt.'],
+    },
+  },
   'fivr-shop': {
     name: 'Shop', url: '../intern/shop/', leer: true, // interner Bereich, bis 05.01.2027 nicht öffentlich
     sections: {
