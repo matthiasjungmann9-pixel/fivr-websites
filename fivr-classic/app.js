@@ -61,7 +61,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const el = $('#splash'), root = document.documentElement;
     const startHero = () => requestAnimationFrame(() => $('.hero').classList.add('go'));
     if (location.hash && location.hash !== '#/') { startHero(); return; }
-    setImg($('#splash-bg'), B.splash || B.hero, '100vw');
+    $$('.splash-bg', el).forEach((img) => setImg(img, B.splash || B.hero, '100vw'));
     el.hidden = false; root.classList.add('splash-on');
     let done = false;
     function enter(shop) {
@@ -352,7 +352,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
 
   /* ===== Story + Made different ===== */
   const DETAIL_ALT = {
-    kleeblatt: 'Close-up of the five leaf clover appliqué on the back of the black hoodie',
+    kleeblatt: 'Close-up of the screen-printed five leaf clover with embroidered outline on the back of the black hoodie',
     zipper: 'Folded black zip hoodie with metal 2-way zipper on concrete steps',
     ruecken: 'Back of the Heather Grey hoodie with black clover and the words Seductive Success',
   };
