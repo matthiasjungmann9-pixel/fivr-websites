@@ -60,7 +60,7 @@ Ausführliche Bedienung für Menschen steht in `ANLEITUNG.md`, die Gesamtzusamme
 
 **`fivr-space/`** = Weltraum-Konzept (12.12.2026), nur intern unter `/intern/space/`, sendet nichts: fester Sternenhimmel (Milchstraße, Nebel) einmal gezeichnet + funkelnde Sterne,
    Sternschnuppen, Sprung mit Lichtstreifen, echte 3D-Erde als Hintergrund (`globe.js`, WebGL2, NASA Blue/Black Marble aus dem npm-Paket three-globe,
-   dreht sich, Wolken, Stadtlichter, Ozean-Spiegelung, Atmosphäre, Sonnenaufgang; Kamera folgt dem Scrollen; ohne WebGL2 die gezeichnete Erde), Chrom-Kleeblatt, Glas-Karten, freigestellte Outfits (`img/outfit-*`, Hose 30 % größer gesetzt).
+   dreht sich, überall Nachtseite (Sonne hinter der Erde): Stadtlichter, Mondlicht, Wolken, Atmosphärenrand, leichter Sonnenaufgang am Rand; Kamera folgt dem Scrollen; ohne WebGL2 die gezeichnete Erde), Chrom-Kleeblatt, Glas-Karten, freigestellte Outfits (`img/outfit-*`, Hose 30 % größer gesetzt).
 
 Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `main`) und `index.html` (Übersicht aller Links).
 

@@ -67,7 +67,9 @@
       // Stadtlichter auf der Nachtseite
       float night = 1. - smoothstep(-.18, .06, NL0);
       float lt = pow(lights, 1.35) * (1. - cloud * .85);
-      surf += vec3(1., .62, .28) * lt * night * 1.6 + vec3(1., .86, .62) * pow(lights, 3.) * night * 1.4;
+      surf += vec3(1., .62, .28) * lt * night * 2.3 + vec3(1., .86, .62) * pow(lights, 3.) * night * 1.8;
+      // Mondlicht: Küsten und Wolken ganz schwach erkennbar
+      surf += (dot(dayC, vec3(.3, .55, .15)) * .035 + cloud * .045) * vec3(.5, .66, 1.) * night;
       // Dämmerung (rötlicher Saum)
       float tw = exp(-pow((NL0 + .02) / .06, 2.));
       surf += vec3(.5, .16, .04) * tw * .06;
@@ -158,13 +160,13 @@
   function stations() {
     const m = W < 760, mn = Math.min(W, H);
     return {
-      gate: { R: m ? W * 2.3 : Math.max(W * 1.65, H * 2.3), top: H * (m ? .72 : .7), cx: W * .5, lat: -40, lon: -2, sun: [.42, .2, -.88], exp: 1.1, glare: 1 },
-      hero: m ? { R: W * .95, top: H * .74, cx: W * .5, lat: -34, lon: 12, sun: [-.55, .5, .67], exp: .95, glare: 0 }
-              : { R: mn * 1.02, top: H * .7, cx: W * .55, lat: -34, lon: 12, sun: [-.55, .5, .67], exp: .95, glare: 0 },
-      colors: { R: m ? W * 1.9 : W * 1.3, top: H * .9, cx: W * .5, lat: -22, lon: 72, sun: [.04, .42, -.9], exp: 1, glare: .45 },
-      look: m ? { R: W * .17, top: H * .12, cx: W * .8, lat: 22, lon: -95, sun: [.78, .22, .58], exp: 1.05, glare: 0 }
-              : { R: mn * .16, top: H * .12, cx: W * .85, lat: 22, lon: -95, sun: [.78, .22, .58], exp: 1.05, glare: 0 },
-      story: { R: m ? H * .8 : Math.max(W * 1.05, H * 1.3), top: H * (m ? .74 : .72), cx: W * .5, lat: -28, lon: 110, sun: [0, .15, -.99], exp: 1, glare: .6 },
+      gate: { R: m ? W * 2.3 : Math.max(W * 1.65, H * 2.3), top: H * (m ? .72 : .7), cx: W * .5, lat: -40, lon: 10, sun: [.34, .12, -.93], exp: .92, glare: .55 },
+      hero: m ? { R: W * .95, top: H * .74, cx: W * .5, lat: -34, lon: 14, sun: [.7, .02, -.71], exp: .9, glare: 0 }
+              : { R: mn * 1.02, top: H * .7, cx: W * .55, lat: -34, lon: 14, sun: [.7, .02, -.71], exp: .9, glare: 0 },
+      colors: { R: m ? W * 1.9 : W * 1.3, top: H * .9, cx: W * .5, lat: -22, lon: 78, sun: [0, .12, -.99], exp: .9, glare: .22 },
+      look: m ? { R: W * .17, top: H * .12, cx: W * .8, lat: 30, lon: -95, sun: [.86, .14, -.48], exp: .95, glare: 0 }
+              : { R: mn * .16, top: H * .12, cx: W * .85, lat: 30, lon: -95, sun: [.86, .14, -.48], exp: .95, glare: 0 },
+      story: { R: m ? H * .8 : Math.max(W * 1.05, H * 1.3), top: H * (m ? .74 : .72), cx: W * .5, lat: -28, lon: 116, sun: [0, .12, -.99], exp: .9, glare: .32 },
     };
   }
   const lerp = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t);
@@ -208,7 +210,7 @@
     }
     if (gateK > 0) st = mixS(st, S.gate, gateK);
     // Erde dreht sich (echte Richtung: Oberfläche wandert nach Osten), Wolken etwas schneller
-    const spin = RM ? 0 : t * .55;
+    const spin = RM ? 0 : t * .3;
     const lon = st.lon - spin, cy = st.top + st.R;
     const drift = RM ? 0 : Math.sin(t * .13) * W * .004;
     gl.uniform2f(U.uRes, cv.width, cv.height);

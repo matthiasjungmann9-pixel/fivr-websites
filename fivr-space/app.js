@@ -39,9 +39,9 @@
     const along = () => { const t = rnd(-.75, .75) * Math.hypot(SW, SH), o = gauss() * SH * .13; return [cxs + dx * t - dy * o, cys + dy * t + dx * o]; };
     g.globalCompositeOperation = 'lighter';
     const blob = (x, y, r, col) => { const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, col); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); };
-    for (let i = 0; i < 70; i++) { const [x, y] = along(); blob(x, y, rnd(90, 300), Math.random() < .5 ? 'rgba(120,135,200,.045)' : 'rgba(210,190,170,.035)'); }
+    for (let i = 0; i < 70; i++) { const [x, y] = along(); blob(x, y, rnd(90, 300), Math.random() < .5 ? 'rgba(120,135,200,.032)' : 'rgba(210,190,170,.024)'); }
     // Nebel: zwei farbige Wolken
-    for (const [nx, ny, cols] of [[SW * .18, SH * .22, ['rgba(70,90,220,.07)', 'rgba(40,160,200,.05)']], [SW * .82, SH * .7, ['rgba(170,60,150,.06)', 'rgba(220,120,90,.04)']]]) {
+    for (const [nx, ny, cols] of [[SW * .18, SH * .22, ['rgba(60,80,200,.045)', 'rgba(40,140,190,.032)']], [SW * .82, SH * .7, ['rgba(150,50,130,.038)', 'rgba(200,110,80,.025)']]]) {
       for (let i = 0; i < 26; i++) blob(nx + gauss() * SW * .14, ny + gauss() * SH * .12, rnd(60, 220), cols[i % 2]);
     }
     // Staubbahnen in der Milchstraße (dunkler)
