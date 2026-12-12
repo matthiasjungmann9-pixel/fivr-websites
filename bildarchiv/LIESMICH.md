@@ -9,3 +9,4 @@
 Prüfregel: Von vorne sitzt das Kleeblatt links im Bild (rechtes Bein), FIVR. rechts, nur EIN Kleeblatt auf der Hose.
 Hinten muss „SEDUCTIVE SUCCESS“ stehen (bisher nur bei Grey korrekt).
 Wird nicht auf der Website veröffentlicht (nicht im Pages-Build).
+- `szenen/` – Photoroom-Szenen (Tiefgarage, nasse Straße, Studio mit Beanie) aus den Vorlagen, 1200×1500, 12.12.2026.
