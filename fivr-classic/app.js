@@ -246,7 +246,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         <div class="price-row rv c-price"><span class="price">${eur(priceOf(type))}</span>${isSet ? `<span class="price-hint mono">${esc(T.allgemein.regulaer + ' ' + eur(T.preise.setRegulaer))}</span>` : ''}</div>
         <p class="tax rv c-tax" lang="de">${esc(T.allgemein.steuer)}</p>
         <ul class="c-notes rv">
-          ${isSet ? `<li><i aria-hidden="true"></i><span class="bn-txt">${esc(T.tracksuit.beanie)} · ${esc(cname(st.color))}</span></li>` : ''}
+          ${isSet ? `<li class="c-beanie-line"><img class="bn-img" src="${B.beanieFrei[st.color]}" alt="" width="56" height="44"><span class="bn-txt">${esc(T.tracksuit.beanie)} · ${esc(cname(st.color))}</span></li>` : ''}
           <li><i aria-hidden="true"></i><span>${esc(T.tracksuit.nurReservierung)} · ${esc(T.tracksuit.badge.split('·').pop().trim())}</span></li>
         </ul>
         <div class="rv cta-wrap c-cta">
@@ -294,7 +294,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         requestAnimationFrame(() => { cur.classList.add('leave'); nx.classList.remove('enter'); });
         setTimeout(() => { cur.remove(); nx.style.position = ''; }, 560);
       }
-      if (isSet) { $('.bn-txt', root).textContent = T.tracksuit.beanie + ' · ' + cname(c); }
+      if (isSet) { $('.bn-txt', root).textContent = T.tracksuit.beanie + ' · ' + cname(c); $('.bn-img', root).src = B.beanieFrei[c]; }
       if (opts.onColor) opts.onColor(c);
     }
     function setSize(s) {

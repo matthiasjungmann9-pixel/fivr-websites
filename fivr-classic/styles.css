@@ -668,6 +668,9 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 .configurator .cta-note{font-size:11px;color:#6f6f6d}
 .configurator .c-head .kicker{font-size:10px}
 
+.c-beanie-line{gap:14px!important}
+.bn-img{width:44px;height:auto;flex:none}
+
 /* Reduced motion */
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
