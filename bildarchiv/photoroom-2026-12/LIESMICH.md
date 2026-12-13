@@ -14,3 +14,11 @@ Jede Datei hat eine Nummer (A/B/C). Damit sagt der Betreiber, welche Bilder auf 
 
 Models: Photoroom-Voreinstellungen (Takumi, Djeneba, Arjun, Sora, Ayo, Aline, Shinji, Aishah; erste Runde Babatunde, Haruka, Haruto, Sienna, Sam, Abena, Arthit, Kendall).
 Hintergründe in Photoroom gespeichert als „FIVR Rolltor/Strasse/Dach Skyline/Parkhaus/Studio dunkel“.
+
+## Vorgaben für den Website-Umbau (Betreiber, 13.12.2026)
+
+1. Plain-Bilder (`../gemini-2026-12/plain/`) freistellen und auf den cleanen Beton-Hintergrund aus `../gemini-2026-12/hintergruende/` setzen (welcher genau: vorher fragen). Am besten mit Photoroom Batch, die Schnittkanten müssen sauber und natürlich aussehen.
+2. Alle Produktbilder gleich zuschneiden: Beim Durchwischen und beim Farbwechsel darf sich die Position nicht verschieben.
+3. Galerie ohne Beschriftung: Die Labels Model / Back / Street / Product unter dem Bild entfernen, nur noch cleanes Durchwischen.
+4. Höchste Bildqualität auf der Website.
+5. Modelbilder erst nach der Auswahl des Betreibers (Nummern A/B/C) einbauen.
