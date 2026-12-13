@@ -62,9 +62,8 @@ def copy_site(src_dir, dst_dir, replace):
 
 def build_main(out):
     """Coming soon ins Hauptverzeichnis, Vorbestellung nach /vorbestellung/ (relative Links: klappt überall)."""
-    copy_site(os.path.join(ROOT, 'fivr-teaser'), out, {
-        'app.js': [("const PREORDER_URL = '../fivr-prelaunch/';", "const PREORDER_URL = 'vorbestellung/';")],
-    })
+    # Seit dem Drop (12.12.2026) liegt die Vorbestellung direkt auf der Startadresse – kein Coming soon mehr davor.
+    copy_site(os.path.join(ROOT, VORBESTELLUNG), out, {})
     copy_site(os.path.join(ROOT, VORBESTELLUNG), os.path.join(out, 'vorbestellung'), {
         'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '../';")] if VORBESTELLUNG == 'fivr-prelaunch' else [],
     })

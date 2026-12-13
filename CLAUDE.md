@@ -133,7 +133,7 @@ Daneben: `bearbeiten/` (Bild-Editor im Browser, schreibt per GitHub-API auf `mai
   `git pull`. Die geplanten Claude-Aufgaben bleiben bei Claude.
 - **Veröffentlichung ist automatisch:** Bei jedem Push auf `main` baut `.github/workflows/pages.yml` mit
   `python strato-paket-bauen.py --pages` die Website und stellt sie auf GitHub Pages / fivr-clothing.com:
-  `/` = Coming soon, `/vorbestellung/` = Vorbestellung, `/uebersicht/` = Linkübersicht, dazu `/bearbeiten/`, `/fivr-shop/` usw.
+  `/` = Vorbestellung (seit dem Drop direkt, kein Coming soon mehr davor), `/vorbestellung/` = dieselbe Seite, `/uebersicht/` = Linkübersicht, dazu `/bearbeiten/`, `/fivr-shop/` usw.
   Kein Hochladen nötig. (`python strato-paket-bauen.py` ohne `--pages` baut weiterhin ein ZIP für klassisches Hosting.)
 - Exporte (`_site/`, `strato-upload/`, `*.zip`, `produktbilder-fuer-gemini/`) gehören nicht ins Repository (stehen in `.gitignore`).
 - Vor dem Abschluss im Browser testen (Playwright ist vorhanden) und Screenshots ansehen, nicht nur den Code prüfen.
