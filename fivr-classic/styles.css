@@ -711,9 +711,15 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 @media (prefers-reduced-motion:reduce){.dintro-track{animation:none}}
 
 /* ===== Galerie: Umschalter Studio dunkel / hell ===== */
-.g-studio{position:absolute;z-index:2;bottom:10px;left:12px;display:flex;padding:3px;border-radius:999px;background:rgba(9,9,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.g-studio button{min-height:30px;min-width:44px;padding:0 12px;border-radius:999px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,235,230,.6);transition:background-color .3s,color .3s}
-.g-studio button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.g-switch{position:absolute;z-index:2;display:flex;padding:3px;border-radius:999px;background:rgba(9,9,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.g-switch[hidden]{display:none}
+.g-switch button{min-height:30px;min-width:44px;padding:0 12px;border-radius:999px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,235,230,.6);transition:background-color .3s,color .3s}
+.g-switch button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.g-studio,.g-gender{bottom:10px;right:12px}
+.g-mode{bottom:10px;left:12px}
+.g-dots{bottom:58px!important}
+@media (hover:hover) and (min-width:960px){.g-arrows{bottom:58px!important}}
+@media (max-width:359px){.g-switch button{min-width:40px;padding:0 9px;font-size:9px;letter-spacing:.12em}}
 .gallery.is-hell .g-track{background:#f3f2ee}
 .model-info{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 

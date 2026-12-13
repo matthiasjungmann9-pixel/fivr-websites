@@ -195,15 +195,17 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   /* ===== Galerie-Ansichten je Produkt ===== */
   // Reihenfolge der Bilder in der Galerie (Schlüssel aus bilder.js). Jede Farbe hat dieselben Schlüssel,
   // dadurch bleibt beim Farbwechsel jedes Bild an seiner Stelle.
+  // Ansicht „Product“: Set vorne/hinten, dann die Einzelteile vorne/hinten, am Ende die Beanie.
   const VIEWS = {
-    set: ['set', 'hoodie', 'hoodieHinten', 'pants', 'pantsHinten', 'modelFrau', 'modelMann'],
-    hoodie: ['hoodie', 'hoodieHinten', 'set', 'modelFrau', 'modelMann'],
-    pants: ['pants', 'pantsHinten', 'set', 'modelFrau', 'modelMann'],
+    set: ['set', 'setHinten', 'hoodie', 'hoodieHinten', 'pants', 'pantsHinten', 'beanie'],
+    hoodie: ['hoodie', 'hoodieHinten', 'set', 'setHinten'],
+    pants: ['pants', 'pantsHinten', 'set', 'setHinten'],
   };
-  // Produktfotos gibt es in zwei Studios: dunkel (Beton) und hell (weiß). Umschalter auf dem Bild.
-  const PRODUKT = ['set', 'hoodie', 'hoodieHinten', 'pants', 'pantsHinten'];
+  // Ansicht „Model“: Frau oder Mann, jeweils vorne und hinten (Umschalter Women / Men oben auf dem Bild).
+  const MODEL_VIEWS = { frau: ['modelFrau', 'modelFrauHinten'], mann: ['modelMann', 'modelMannHinten'] };
+  // Produktfotos gibt es in zwei Studios: dunkel (Beton) und hell (weiß). Umschalter Dark / Light oben auf dem Bild.
   let studio = 'dunkel';
-  const srcOf = (v, c) => (studio === 'hell' && PRODUKT.includes(v) && B.hell && B.hell[v] ? B.hell[v][c] : B[v][c]);
+  const srcOf = (v, c) => (studio === 'hell' && B.hell && B.hell[v] ? B.hell[v][c] : B[v][c]);
   const configs = [];
   function setStudio(s) {
     if (s === studio) return;
@@ -219,7 +221,9 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     return ({ set: `${T.produkte.set.name} in ${c}: zip hoodie and wide-leg pants`, setBeanie: `${T.produkte.set.name} in ${c} with the clover beanie`,
       hoodie: `Zip Hoodie in ${c}, front`, hoodieHinten: `Zip Hoodie in ${c}, back with the five leaf clover`,
       pants: `Wide-Leg Pants in ${c}, front`, pantsHinten: `Wide-Leg Pants in ${c}, back`, beanie: `Clover Beanie in ${c}`,
-      modelFrau: `Female model wearing the tracksuit in ${c}`, modelMann: `Male model wearing the tracksuit in ${c}`, model, ruecken: back })[v];
+      setHinten: `${T.produkte.set.name} in ${c}, back`,
+      modelFrau: `Female model wearing the tracksuit in ${c}, front`, modelFrauHinten: `Female model wearing the tracksuit in ${c}, back`,
+      modelMann: `Male model wearing the tracksuit in ${c}, front`, modelMannHinten: `Male model wearing the tracksuit in ${c}, back`, model, ruecken: back })[v];
   };
 
   /* ===== Konfigurator (Tracksuit + Produktseiten) ===== */
@@ -228,18 +232,20 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const p = T.produkte[type];
     const isSet = type === 'set', isBeanie = type === 'beanie';
     if (isBeanie) st.size = ONE;
-    const views = VIEWS[type];
+    let mode = 'produkt', gender = 'frau';
+    let views = VIEWS[type];
+    const slideHtml = (v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(srcOf(v, st.color), SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1600" height="2400"></button>`;
     const SZ = '(min-width: 960px) 52vw, 100vw';
     const Tag = opts.h1 ? 'h1' : 'h2';
     root.innerHTML = `
       <div class="gallery${studio === 'hell' ? ' is-hell' : ''}">
         <span class="g-badge mono" aria-hidden="true"><i></i>${esc(T.tracksuit.badge)}</span>
-        <div class="g-studio mono" role="group" aria-label="Studio"><button type="button" data-studio="dunkel" aria-pressed="${studio === 'dunkel'}">Dark</button><button type="button" data-studio="hell" aria-pressed="${studio === 'hell'}">Light</button></div>
-        <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">
-          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(srcOf(v, st.color), SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1600" height="2400"></button>`).join('')}
-        </div>
-        ${views.length > 1 ? `<div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>` : ''}
-        ${views.length > 1 ? `<div class="g-dots" aria-hidden="true">${views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
+        <div class="g-switch g-studio mono" role="group" aria-label="Studio"><button type="button" data-studio="dunkel" aria-pressed="${studio === 'dunkel'}">Dark</button><button type="button" data-studio="hell" aria-pressed="${studio === 'hell'}">Light</button></div>
+        <div class="g-switch g-gender mono" role="group" aria-label="Model" hidden><button type="button" data-gender="frau" aria-pressed="true">Women</button><button type="button" data-gender="mann" aria-pressed="false">Men</button></div>
+        <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">${views.map(slideHtml).join('')}</div>
+        <div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>
+        <div class="g-dots" aria-hidden="true">${views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
+        <div class="g-switch g-mode mono" role="group" aria-label="View"><button type="button" data-mode="produkt" aria-pressed="true">Product</button><button type="button" data-mode="model" aria-pressed="false">Model</button></div>
       </div>
       <div class="c-info">
         <div class="c-pick">
@@ -278,7 +284,8 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         ${opts.facts ? `<details class="facts-acc rv" open><summary class="mono">${esc(T.pdp.details)}</summary><ul>${p.fakten.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details>` : ''}
       </div>`;
 
-    const track = $('.g-track', root), dots = $$('.g-dots i', root);
+    const track = $('.g-track', root);
+    let dots = $$('.g-dots i', root);
     let idx = 0;
     const go = (i) => { i = Math.max(0, Math.min(views.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: RM ? 'auto' : 'smooth' }); };
     track.addEventListener('scroll', () => {
@@ -287,11 +294,29 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     }, { passive: true });
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
     $$('.g-arrow', root).forEach((b) => b.addEventListener('click', () => go(idx + +b.dataset.dir)));
-    $$('.g-slide', root).forEach((s) => s.addEventListener('click', () => {
+    track.addEventListener('click', (e) => {
+      const s = e.target.closest('.g-slide'); if (!s) return;
       const img = $('img', s);
       $('#lb-img').src = (img.currentSrc || img.src).replace('-800.webp', '-1600.webp'); $('#lb-img').alt = img.alt;
       openDlg('dlg-lightbox');
-    }));
+    });
+    // Ansicht wechseln: Product <-> Model, bei Model Frau <-> Mann. Baut die Bilder neu und springt zum ersten.
+    function rebuild() {
+      views = mode === 'model' ? MODEL_VIEWS[gender] : VIEWS[type];
+      track.innerHTML = views.map(slideHtml).join('');
+      $('.g-dots', root).innerHTML = views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
+      dots = $$('.g-dots i', root); idx = 0; track.scrollLeft = 0;
+      $('.g-studio', root).hidden = mode === 'model';
+      $('.g-gender', root).hidden = mode !== 'model';
+    }
+    $('.g-mode', root).addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || b.dataset.mode === mode) return;
+      mode = b.dataset.mode; $$('.g-mode button', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); rebuild();
+    });
+    $('.g-gender', root).addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b || b.dataset.gender === gender) return;
+      gender = b.dataset.gender; $$('.g-gender button', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); rebuild();
+    });
 
     // Bilder der Galerie neu setzen (Farbwechsel oder Studio hell/dunkel).
     // Jede Ansicht behält genau EIN <img>. Das neue Bild wird erst vorgeladen und dann eingeblendet;

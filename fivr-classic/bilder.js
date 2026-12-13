@@ -17,12 +17,16 @@ window.FIVR_BILDER = {
 
   // Produktbilder im dunklen Studio (Beton, 1600 × 2400, alle gleich platziert), je Farbe
   set:          { black: 'img/p-set-black', navy: 'img/p-set-navy', burgundy: 'img/p-set-burgundy', grey: 'img/p-set-grey' },
+  setHinten:    { black: 'img/p-set-hinten-black', navy: 'img/p-set-hinten-navy', burgundy: 'img/p-set-hinten-burgundy', grey: 'img/p-set-hinten-grey' },
   hoodie:       { black: 'img/p-hoodie-black', navy: 'img/p-hoodie-navy', burgundy: 'img/p-hoodie-burgundy', grey: 'img/p-hoodie-grey' },
   hoodieHinten: { black: 'img/p-hoodie-hinten-black', navy: 'img/p-hoodie-hinten-navy', burgundy: 'img/p-hoodie-hinten-burgundy', grey: 'img/p-hoodie-hinten-grey' },
   pants:        { black: 'img/p-pants-black', navy: 'img/p-pants-navy', burgundy: 'img/p-pants-burgundy', grey: 'img/p-pants-grey' },
   pantsHinten:  { black: 'img/p-pants-hinten-black', navy: 'img/p-pants-hinten-navy', burgundy: 'img/p-pants-hinten-burgundy', grey: 'img/p-pants-hinten-grey' },
+  beanie:       { black: 'img/p-beanie-black', navy: 'img/p-beanie-navy', burgundy: 'img/p-beanie-burgundy', grey: 'img/p-beanie-grey' },
   // Dieselben Produktbilder im hellen Studio (weiß, gleiche Platzierung). Umschalter „Dark / Light“ auf dem Bild.
   hell: {
+    setHinten:    { black: 'img/p-hell-set-hinten-black', navy: 'img/p-hell-set-hinten-navy', burgundy: 'img/p-hell-set-hinten-burgundy', grey: 'img/p-hell-set-hinten-grey' },
+    beanie:       { black: 'img/p-hell-beanie-black', navy: 'img/p-hell-beanie-navy', burgundy: 'img/p-hell-beanie-burgundy', grey: 'img/p-hell-beanie-grey' },
     set:          { black: 'img/p-hell-set-black', navy: 'img/p-hell-set-navy', burgundy: 'img/p-hell-set-burgundy', grey: 'img/p-hell-set-grey' },
     hoodie:       { black: 'img/p-hell-hoodie-black', navy: 'img/p-hell-hoodie-navy', burgundy: 'img/p-hell-hoodie-burgundy', grey: 'img/p-hell-hoodie-grey' },
     hoodieHinten: { black: 'img/p-hell-hoodie-hinten-black', navy: 'img/p-hell-hoodie-hinten-navy', burgundy: 'img/p-hell-hoodie-hinten-burgundy', grey: 'img/p-hell-hoodie-hinten-grey' },
@@ -32,9 +36,12 @@ window.FIVR_BILDER = {
   // beanieFrei = freigestellte Mütze (mit Endung, durchsichtig) beim Hinweis „Free beanie included“
   beanieFrei: { black: 'img/beanie-cut-black.webp', navy: 'img/beanie-cut-navy.webp', burgundy: 'img/beanie-cut-burgundy.webp', grey: 'img/beanie-cut-grey.webp' },
 
-  // Modelbilder je Farbe (Nummern aus bildarchiv/photoroom-2026-12): am Ende der Galerie, erst Frau, dann Mann.
+  // Modelbilder je Farbe (Nummern aus bildarchiv/photoroom-2026-12): Galerie-Ansicht „Model“, Frau / Mann, vorne + hinten.
   modelFrau:  { black: 'img/m-a11', navy: 'img/m-b03', burgundy: 'img/m-a15', grey: 'img/m-b07' },
+  modelFrauHinten: { black: 'img/m-a12', navy: 'img/m-b04', burgundy: 'img/m-a16', grey: 'img/m-b08' },
   modelMann:  { black: 'img/m-b09', navy: 'img/m-b01', burgundy: 'img/m-b13', grey: 'img/m-b05' },
+
+  modelMannHinten: { black: 'img/m-b10', navy: 'img/m-b02', burgundy: 'img/m-b14', grey: 'img/m-b06' },
 
   // Lookbook (eigene Seite + Vorschau auf der Startseite). Bilder behalten ihr eigenes Format.
   // Text = kleine Beschriftung. Beginnt sie mit der Farbe (Black, Navy, Burgundy, Grey),
