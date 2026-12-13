@@ -56,6 +56,18 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     $$('[data-t-aria]', root).forEach((el) => { const v = get(el.dataset.tAria); if (v) el.setAttribute('aria-label', v); });
   }
   applyTexts();
+
+  /* ===== Logo oben: dreht sich langsam in 3D (Vorder- und Rückseite lesbar, dazwischen Tiefe) ===== */
+  (() => {
+    const br = $('.brand'); if (!br || br.querySelector('.brand-3d')) return;
+    const face = document.createElement('span'); face.className = 'brand-face';
+    while (br.firstChild) face.appendChild(br.firstChild);
+    const rot = document.createElement('span'); rot.className = 'brand-3d';
+    const TIEFE = 5;
+    for (let i = TIEFE; i >= 1; i--) { const d = face.cloneNode(true); d.className = 'brand-face brand-depth'; d.setAttribute('aria-hidden', 'true'); d.style.transform = `translateZ(${-i}px)`; rot.appendChild(d); }
+    const back = face.cloneNode(true); back.className = 'brand-face brand-back'; back.setAttribute('aria-hidden', 'true'); back.style.transform = `translateZ(${-TIEFE - 1}px) rotateY(180deg)`;
+    rot.appendChild(back); rot.appendChild(face); br.appendChild(rot);
+  })();
   setImg($('#hero-img'), B.hero, '(min-width: 900px) 54vw, 100vw');
   $('#hero-img').alt = 'Five people in FIVR. Heavyweight Tracksuits in Grey, Navy and Burgundy in front of a roller shutter';
 
@@ -105,19 +117,19 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
 
   let lastView = null;
   /* ===== Logo im Kopf: dreht mit dem Scrollen, ein Blatt weiter bei jedem Seitenwechsel ===== */
-  const brandClover = $('.brand-clover'), brandSpin = $('.brand-clover .spin');
+  const brandClovers = $$('.brand-clover');   // Vorderseite, Rückseite und Tiefe des 3D-Logos
   let turns = 0, tilt = 0, rotQueued = false;
   function setRot() {
     rotQueued = false;
     if (RM) return;
-    brandClover.style.transform = `rotate(${turns}deg)`;
+    brandClovers.forEach((b) => { b.style.transform = `rotate(${turns}deg)`; });
     const sr = $('.story-rot');
     if (sr && lastView === 'story') sr.style.setProperty('--tilt', tilt + 'deg');
   }
   const queueRot = () => { if (!rotQueued) { rotQueued = true; requestAnimationFrame(setRot); } };
   function logoTurn(deg, pop) {
     turns += deg; queueRot();
-    if (pop && !RM) { brandClover.classList.remove('pop'); void brandClover.getBoundingClientRect(); brandClover.classList.add('pop'); }
+    if (pop && !RM) brandClovers.forEach((b) => { b.classList.remove('pop'); void b.getBoundingClientRect(); b.classList.add('pop'); });
   }
 
   /* ===== Endlos-Animationen anhalten, wenn nicht im Bild (spart Akku, kein Ruckeln) ===== */
@@ -201,8 +213,8 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     hoodie: ['hoodie', 'hoodieHinten', 'set', 'setHinten'],
     pants: ['pants', 'pantsHinten', 'set', 'setHinten'],
   };
-  // Ansicht „Model“: Frau oder Mann, jeweils vorne und hinten (Umschalter Women / Men oben auf dem Bild).
-  const MODEL_VIEWS = { frau: ['modelFrau', 'modelFrauHinten'], mann: ['modelMann', 'modelMannHinten'] };
+  // Ansicht „Model“: Frau vorne/hinten, dann Mann vorne/hinten – einfach durchwischen.
+  const MODEL_VIEWS = ['modelFrau', 'modelFrauHinten', 'modelMann', 'modelMannHinten'];
   // Produktfotos gibt es in zwei Studios: dunkel (Beton) und hell (weiß). Umschalter Dark / Light oben auf dem Bild.
   let studio = 'dunkel';
   const srcOf = (v, c) => (studio === 'hell' && B.hell && B.hell[v] ? B.hell[v][c] : B[v][c]);
@@ -232,7 +244,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const p = T.produkte[type];
     const isSet = type === 'set', isBeanie = type === 'beanie';
     if (isBeanie) st.size = ONE;
-    let mode = 'produkt', gender = 'frau';
+    let mode = 'produkt';
     let views = VIEWS[type];
     const slideHtml = (v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(srcOf(v, st.color), SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1600" height="2400"></button>`;
     const SZ = '(min-width: 960px) 52vw, 100vw';
@@ -241,7 +253,6 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       <div class="gallery${studio === 'hell' ? ' is-hell' : ''}">
         <span class="g-badge mono" aria-hidden="true"><i></i>${esc(T.tracksuit.badge)}</span>
         <div class="g-switch g-studio mono" role="group" aria-label="Studio"><button type="button" data-studio="dunkel" aria-pressed="${studio === 'dunkel'}">Dark</button><button type="button" data-studio="hell" aria-pressed="${studio === 'hell'}">Light</button></div>
-        <div class="g-switch g-gender mono" role="group" aria-label="Model" hidden><button type="button" data-gender="frau" aria-pressed="true">Women</button><button type="button" data-gender="mann" aria-pressed="false">Men</button></div>
         <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">${views.map(slideHtml).join('')}</div>
         <div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>
         <div class="g-dots" aria-hidden="true">${views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>
@@ -302,20 +313,15 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     });
     // Ansicht wechseln: Product <-> Model, bei Model Frau <-> Mann. Baut die Bilder neu und springt zum ersten.
     function rebuild() {
-      views = mode === 'model' ? MODEL_VIEWS[gender] : VIEWS[type];
+      views = mode === 'model' ? MODEL_VIEWS : VIEWS[type];
       track.innerHTML = views.map(slideHtml).join('');
       $('.g-dots', root).innerHTML = views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('');
       dots = $$('.g-dots i', root); idx = 0; track.scrollLeft = 0;
       $('.g-studio', root).hidden = mode === 'model';
-      $('.g-gender', root).hidden = mode !== 'model';
     }
     $('.g-mode', root).addEventListener('click', (e) => {
       const b = e.target.closest('button'); if (!b || b.dataset.mode === mode) return;
       mode = b.dataset.mode; $$('.g-mode button', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); rebuild();
-    });
-    $('.g-gender', root).addEventListener('click', (e) => {
-      const b = e.target.closest('button'); if (!b || b.dataset.gender === gender) return;
-      gender = b.dataset.gender; $$('.g-gender button', root).forEach((x) => x.setAttribute('aria-pressed', x === b)); rebuild();
     });
 
     // Bilder der Galerie neu setzen (Farbwechsel oder Studio hell/dunkel).

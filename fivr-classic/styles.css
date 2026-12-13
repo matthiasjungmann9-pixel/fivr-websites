@@ -711,15 +711,21 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 @media (prefers-reduced-motion:reduce){.dintro-track{animation:none}}
 
 /* ===== Galerie: Umschalter Studio dunkel / hell ===== */
-.g-switch{position:absolute;z-index:2;display:flex;padding:3px;border-radius:999px;background:rgba(9,9,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.g-switch{position:absolute;z-index:2;display:flex;align-items:center;padding:2px;border-radius:999px;background:rgba(9,9,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .g-switch[hidden]{display:none}
-.g-switch button{min-height:30px;min-width:44px;padding:0 12px;border-radius:999px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,235,230,.6);transition:background-color .3s,color .3s}
+.g-switch button{position:relative;min-height:30px;min-width:44px;padding:0 12px;border-radius:999px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,235,230,.6);transition:background-color .3s,color .3s}
 .g-switch button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
-.g-studio,.g-gender{bottom:10px;right:12px}
 .g-mode{bottom:10px;left:12px}
+/* Dark / Light: klein und dezent, nur Text */
+.g-studio{bottom:14px;right:10px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;gap:2px}
+.g-studio button{min-height:22px;min-width:0;padding:0 6px;font-size:8px;letter-spacing:.18em;color:rgba(236,235,230,.42);background:none!important}
+.g-studio button[aria-pressed="true"]{color:rgba(236,235,230,.92);text-decoration:underline;text-underline-offset:4px}
+.g-studio button::before{content:"";position:absolute;inset:-11px -4px}
+.gallery.is-hell .g-studio button{color:rgba(20,20,20,.45)}
+.gallery.is-hell .g-studio button[aria-pressed="true"]{color:rgba(20,20,20,.9)}
 .g-dots{bottom:58px!important}
 @media (hover:hover) and (min-width:960px){.g-arrows{bottom:58px!important}}
-@media (max-width:359px){.g-switch button{min-width:40px;padding:0 9px;font-size:9px;letter-spacing:.12em}}
+@media (max-width:359px){.g-mode button{min-width:40px;padding:0 9px;font-size:9px;letter-spacing:.12em}}
 .gallery.is-hell .g-track{background:#f3f2ee}
 .model-info{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
 
@@ -737,3 +743,12 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 .look-grid .lg-item .mask,.lg-item.lg-0 .mask,.lg-item.lg-3 .mask{aspect-ratio:auto!important;height:auto!important}
 .look-grid .lg-btn img{height:auto}
 @media (min-width:900px){.look-grid{columns:3;column-gap:18px}.look-grid .lg-item{grid-column:auto;grid-row:auto}}
+
+/* ===== Logo oben in 3D ===== */
+.brand{perspective:500px}
+.brand-3d{position:relative;display:inline-flex;transform-style:preserve-3d;animation:brandSpin 14s linear infinite}
+.brand-face{display:flex;align-items:center;gap:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.brand-depth,.brand-back{position:absolute;inset:0}
+.brand-depth{backface-visibility:visible;-webkit-backface-visibility:visible;color:#5d5c58}
+@keyframes brandSpin{to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.brand-3d{animation:none}}
