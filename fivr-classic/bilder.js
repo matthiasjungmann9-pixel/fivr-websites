@@ -13,53 +13,44 @@ window.FIVR_BILDER = {
   splash: 'img/beton',
 
   // Erstes Bild der Startseite (großes Kampagnenbild)
-  hero: 'img/m-b05',
+  hero: 'img/lb-01',
 
-  // Produktbilder auf Beton (Photoroom, 1600 × 2400, alle gleich zugeschnitten), je Farbe
-  set:        { black: 'img/p-set-black', navy: 'img/p-set-navy', burgundy: 'img/p-set-burgundy', grey: 'img/p-set-grey' },
-  setBeanie:  { black: 'img/p-setbeanie-black', navy: 'img/p-setbeanie-navy', burgundy: 'img/p-setbeanie-burgundy', grey: 'img/p-setbeanie-grey' },
-  hoodie:     { black: 'img/p-hoodie-black', navy: 'img/p-hoodie-navy', burgundy: 'img/p-hoodie-burgundy', grey: 'img/p-hoodie-grey' },
+  // Produktbilder im dunklen Studio (Beton, 1600 × 2400, alle gleich platziert), je Farbe
+  set:          { black: 'img/p-set-black', navy: 'img/p-set-navy', burgundy: 'img/p-set-burgundy', grey: 'img/p-set-grey' },
+  hoodie:       { black: 'img/p-hoodie-black', navy: 'img/p-hoodie-navy', burgundy: 'img/p-hoodie-burgundy', grey: 'img/p-hoodie-grey' },
   hoodieHinten: { black: 'img/p-hoodie-hinten-black', navy: 'img/p-hoodie-hinten-navy', burgundy: 'img/p-hoodie-hinten-burgundy', grey: 'img/p-hoodie-hinten-grey' },
-  pants:      { black: 'img/p-pants-black', navy: 'img/p-pants-navy', burgundy: 'img/p-pants-burgundy', grey: 'img/p-pants-grey' },
-  pantsHinten: { black: 'img/p-pants-hinten-black', navy: 'img/p-pants-hinten-navy', burgundy: 'img/p-pants-hinten-burgundy', grey: 'img/p-pants-hinten-grey' },
+  pants:        { black: 'img/p-pants-black', navy: 'img/p-pants-navy', burgundy: 'img/p-pants-burgundy', grey: 'img/p-pants-grey' },
+  pantsHinten:  { black: 'img/p-pants-hinten-black', navy: 'img/p-pants-hinten-navy', burgundy: 'img/p-pants-hinten-burgundy', grey: 'img/p-pants-hinten-grey' },
+  // Dieselben Produktbilder im hellen Studio (weiß, gleiche Platzierung). Umschalter „Dark / Light“ auf dem Bild.
+  hell: {
+    set:          { black: 'img/p-hell-set-black', navy: 'img/p-hell-set-navy', burgundy: 'img/p-hell-set-burgundy', grey: 'img/p-hell-set-grey' },
+    hoodie:       { black: 'img/p-hell-hoodie-black', navy: 'img/p-hell-hoodie-navy', burgundy: 'img/p-hell-hoodie-burgundy', grey: 'img/p-hell-hoodie-grey' },
+    hoodieHinten: { black: 'img/p-hell-hoodie-hinten-black', navy: 'img/p-hell-hoodie-hinten-navy', burgundy: 'img/p-hell-hoodie-hinten-burgundy', grey: 'img/p-hell-hoodie-hinten-grey' },
+    pants:        { black: 'img/p-hell-pants-black', navy: 'img/p-hell-pants-navy', burgundy: 'img/p-hell-pants-burgundy', grey: 'img/p-hell-pants-grey' },
+    pantsHinten:  { black: 'img/p-hell-pants-hinten-black', navy: 'img/p-hell-pants-hinten-navy', burgundy: 'img/p-hell-pants-hinten-burgundy', grey: 'img/p-hell-pants-hinten-grey' },
+  },
   // beanieFrei = freigestellte Mütze (mit Endung, durchsichtig) beim Hinweis „Free beanie included“
   beanieFrei: { black: 'img/beanie-cut-black.webp', navy: 'img/beanie-cut-navy.webp', burgundy: 'img/beanie-cut-burgundy.webp', grey: 'img/beanie-cut-grey.webp' },
-  beanie:     { black: 'img/p-beanie-black', navy: 'img/p-beanie-navy', burgundy: 'img/p-beanie-burgundy', grey: 'img/p-beanie-grey' },
 
-  // Modelbilder je Farbe (Nummern aus bildarchiv/photoroom-2026-12). Reihenfolge in der Galerie steht in app.js (VIEWS).
-  model:    { black: 'img/m-b09', navy: 'img/m-b01', burgundy: 'img/m-b13', grey: 'img/m-b05' },
-  ruecken:  { black: 'img/m-b10', navy: 'img/m-b02', burgundy: 'img/m-b14', grey: 'img/m-b06' },
-  model2:   { black: 'img/m-a11', navy: 'img/m-b03', burgundy: 'img/m-a15', grey: 'img/m-b07' },
-  ruecken2: { black: 'img/m-a12', navy: 'img/m-b04', burgundy: 'img/m-b16', grey: 'img/m-b08' },
-  model3:   { black: 'img/m-a09', navy: 'img/m-a01', burgundy: 'img/m-a13', grey: 'img/m-a05' },
-  ruecken3: { black: 'img/m-a10', navy: 'img/m-a02', burgundy: 'img/m-a14', grey: 'img/m-a06' },
+  // Modelbilder je Farbe (Nummern aus bildarchiv/photoroom-2026-12): am Ende der Galerie, erst Frau, dann Mann.
+  modelFrau:  { black: 'img/m-a11', navy: 'img/m-b03', burgundy: 'img/m-a15', grey: 'img/m-b07' },
+  modelMann:  { black: 'img/m-b09', navy: 'img/m-b01', burgundy: 'img/m-b13', grey: 'img/m-b05' },
 
-  // Lookbook (eigene Seite + Vorschau auf der Startseite).
+  // Lookbook (eigene Seite + Vorschau auf der Startseite). Bilder behalten ihr eigenes Format.
   // Text = kleine Beschriftung. Beginnt sie mit der Farbe (Black, Navy, Burgundy, Grey),
   // erscheint das Bild auch auf der Produktseite dieser Farbe.
   lookbook: [
+    { bild: 'img/lb-03', text: 'Drop 01 · Corner store' },
+    { bild: 'img/lb-02', text: 'Drop 01 · Court' },
+    { bild: 'img/lb-04', text: 'Drop 01 · Block' },
+    { bild: 'img/lb-06', text: 'Drop 01 · Courtyard' },
+    { bild: 'img/lb-05', text: 'Drop 01 · Estate' },
+    { bild: 'img/lb-07', text: 'Drop 01 · Walkway' },
+    { bild: 'img/lb-01', text: 'Drop 01 · No parking' },
     { bild: 'img/m-b01', text: 'Navy · Shutter' },
     { bild: 'img/m-b05', text: 'Grey · Street' },
     { bild: 'img/m-b09', text: 'Black · Rooftop' },
     { bild: 'img/m-b13', text: 'Burgundy · Garage' },
-    { bild: 'img/m-c03', text: 'Burgundy · Underpass' },
-    { bild: 'img/m-b03', text: 'Navy · Rooftop' },
-    { bild: 'img/m-b07', text: 'Grey · Garage' },
-    { bild: 'img/m-b10', text: 'Black · Street' },
-    { bild: 'img/m-b14', text: 'Burgundy · Rooftop' },
-    { bild: 'img/m-b02', text: 'Navy · Street' },
-    { bild: 'img/m-b08', text: 'Grey · Rooftop' },
-    { bild: 'img/m-b16', text: 'Burgundy · Shutter' },
-    { bild: 'img/m-b04', text: 'Navy · Garage' },
-    { bild: 'img/m-b06', text: 'Grey · Shutter' },
-    { bild: 'img/m-a03', text: 'Navy · Studio' },
-    { bild: 'img/m-a07', text: 'Grey · Studio' },
-    { bild: 'img/m-a11', text: 'Black · Studio' },
-    { bild: 'img/m-a15', text: 'Burgundy · Studio' },
-    { bild: 'img/m-a04', text: 'Navy · Back' },
-    { bild: 'img/m-a08', text: 'Grey · Back' },
-    { bild: 'img/m-a12', text: 'Black · Back' },
-    { bild: 'img/m-a16', text: 'Burgundy · Back' },
   ],
 
   // „Made different“ (Story-Seite): drei Detailfotos

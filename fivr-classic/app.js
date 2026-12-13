@@ -57,7 +57,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   }
   applyTexts();
   setImg($('#hero-img'), B.hero, '(min-width: 900px) 54vw, 100vw');
-  $('#hero-img').alt = 'Model in the FIVR. Heavyweight Tracksuit in Heather Grey, standing on a city street';
+  $('#hero-img').alt = 'Five people in FIVR. Heavyweight Tracksuits in Grey, Navy and Burgundy in front of a roller shutter';
 
   /* ===== Startbildschirm (Logo, Shop / View Drop 01) mit Slide-Übergang ===== */
   (function splash() {
@@ -196,17 +196,30 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   // Reihenfolge der Bilder in der Galerie (Schlüssel aus bilder.js). Jede Farbe hat dieselben Schlüssel,
   // dadurch bleibt beim Farbwechsel jedes Bild an seiner Stelle.
   const VIEWS = {
-    set: ['model', 'ruecken', 'set', 'model2', 'ruecken2', 'setBeanie', 'model3', 'ruecken3'],
-    hoodie: ['hoodie', 'hoodieHinten', 'model', 'ruecken', 'model2', 'ruecken2'],
-    pants: ['pants', 'pantsHinten', 'model', 'model2', 'ruecken', 'ruecken2'],
+    set: ['set', 'hoodie', 'hoodieHinten', 'pants', 'pantsHinten', 'modelFrau', 'modelMann'],
+    hoodie: ['hoodie', 'hoodieHinten', 'set', 'modelFrau', 'modelMann'],
+    pants: ['pants', 'pantsHinten', 'set', 'modelFrau', 'modelMann'],
   };
+  // Produktfotos gibt es in zwei Studios: dunkel (Beton) und hell (weiß). Umschalter auf dem Bild.
+  const PRODUKT = ['set', 'hoodie', 'hoodieHinten', 'pants', 'pantsHinten'];
+  let studio = 'dunkel';
+  const srcOf = (v, c) => (studio === 'hell' && PRODUKT.includes(v) && B.hell && B.hell[v] ? B.hell[v][c] : B[v][c]);
+  const configs = [];
+  function setStudio(s) {
+    if (s === studio) return;
+    studio = s;
+    $$('.g-studio button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.studio === s));
+    $$('.gallery').forEach((g) => g.classList.toggle('is-hell', s === 'hell'));
+    configs.forEach((r) => r._refresh && r._refresh());
+  }
+  document.addEventListener('click', (e) => { const b = e.target.closest('.g-studio button'); if (b) { e.stopPropagation(); setStudio(b.dataset.studio); } });
   const altFor = (type, color, v) => {
     const c = cname(color);
     const model = `Model wearing the tracksuit in ${c}`, back = `Back of the ${c} hoodie with the five leaf clover`;
     return ({ set: `${T.produkte.set.name} in ${c}: zip hoodie and wide-leg pants`, setBeanie: `${T.produkte.set.name} in ${c} with the clover beanie`,
       hoodie: `Zip Hoodie in ${c}, front`, hoodieHinten: `Zip Hoodie in ${c}, back with the five leaf clover`,
       pants: `Wide-Leg Pants in ${c}, front`, pantsHinten: `Wide-Leg Pants in ${c}, back`, beanie: `Clover Beanie in ${c}`,
-      model, model2: model, model3: model, ruecken: back, ruecken2: back, ruecken3: back })[v];
+      modelFrau: `Female model wearing the tracksuit in ${c}`, modelMann: `Male model wearing the tracksuit in ${c}`, model, ruecken: back })[v];
   };
 
   /* ===== Konfigurator (Tracksuit + Produktseiten) ===== */
@@ -219,10 +232,11 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     const SZ = '(min-width: 960px) 52vw, 100vw';
     const Tag = opts.h1 ? 'h1' : 'h2';
     root.innerHTML = `
-      <div class="gallery">
+      <div class="gallery${studio === 'hell' ? ' is-hell' : ''}">
         <span class="g-badge mono" aria-hidden="true"><i></i>${esc(T.tracksuit.badge)}</span>
+        <div class="g-studio mono" role="group" aria-label="Studio"><button type="button" data-studio="dunkel" aria-pressed="${studio === 'dunkel'}">Dark</button><button type="button" data-studio="hell" aria-pressed="${studio === 'hell'}">Light</button></div>
         <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">
-          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(B[v][st.color], SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1600" height="2400"></button>`).join('')}
+          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(srcOf(v, st.color), SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1600" height="2400"></button>`).join('')}
         </div>
         ${views.length > 1 ? `<div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>` : ''}
         ${views.length > 1 ? `<div class="g-dots" aria-hidden="true">${views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
@@ -242,7 +256,8 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
             </div>
             <button type="button" class="fit-btn" data-open="dlg-size" aria-label="${esc(T.tracksuit.fit)}" title="${esc(T.tracksuit.fit)}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1"/><path class="ticks" d="M6 8v3.2M9 8v2M12 8v3.2M15 8v2M18 8v3.2"/></svg></button>
           </div>
-          <p class="pick-msg" aria-live="polite"></p>`}
+          <p class="pick-msg" aria-live="polite"></p>
+          ${T.tracksuit.modelInfo ? `<p class="model-info mono">${esc(T.tracksuit.modelInfo)}</p>` : ''}`}
         </div>
         <div class="rv c-head">
           <p class="mono kicker">${esc(isSet ? T.tracksuit.kicker : T.hero.kicker)}</p>
@@ -273,31 +288,44 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
     $$('.g-arrow', root).forEach((b) => b.addEventListener('click', () => go(idx + +b.dataset.dir)));
     $$('.g-slide', root).forEach((s) => s.addEventListener('click', () => {
-      const img = $('img:last-child', s);
-      $('#lb-img').src = img.currentSrc.replace('-800.webp', '-1600.webp'); $('#lb-img').alt = img.alt;
+      const img = $('img', s);
+      $('#lb-img').src = (img.currentSrc || img.src).replace('-800.webp', '-1600.webp'); $('#lb-img').alt = img.alt;
       openDlg('dlg-lightbox');
     }));
+
+    // Bilder der Galerie neu setzen (Farbwechsel oder Studio hell/dunkel).
+    // Jede Ansicht behält genau EIN <img>. Das neue Bild wird erst vorgeladen und dann eingeblendet;
+    // schnelle Klicks hintereinander können sich so nicht mehr gegenseitig die Bilder löschen.
+    function refreshSlides() {
+      const c = st.color;
+      $$('.g-slide', root).forEach((s, i) => {
+        const img = $('img', s), base = srcOf(views[i], c), alt = altFor(type, c, views[i]);
+        s.setAttribute('aria-label', T.tracksuit.zoom + ': ' + alt);
+        const tok = (s._tok || 0) + 1; s._tok = tok;
+        if (img.getAttribute('src') === `${base}-800.webp`) { img.classList.remove('fade'); return; }
+        const pre = new Image(); pre.sizes = SZ; pre.srcset = srcset(base); pre.src = `${base}-800.webp`;
+        const apply = () => {
+          if (s._tok !== tok) return;
+          img.classList.add('fade');
+          setTimeout(() => {
+            if (s._tok !== tok) return;
+            setImg(img, base, SZ); img.alt = alt;
+            requestAnimationFrame(() => img.classList.remove('fade'));
+          }, RM ? 0 : 220);
+        };
+        (pre.decode ? pre.decode() : Promise.reject()).then(apply, () => { if (pre.complete) apply(); else { pre.onload = apply; pre.onerror = apply; } });
+        setTimeout(() => { if (s._tok === tok) img.classList.remove('fade'); }, 2500);   // Sicherheitsnetz: nie unsichtbar hängen bleiben
+      });
+    }
+    root._refresh = refreshSlides; configs.push(root);
 
     function setColor(c) {
       if (c === st.color) return;
       st.color = c;
       $$('.swatch', root).forEach((b) => b.setAttribute('aria-checked', b.dataset.c === c));
-      $$('.g-slide', root).forEach((s, i) => {   // weich überblenden
-        const old = $('img:last-child', s), n = old.cloneNode();
-        n.removeAttribute('loading'); n.classList.add('fade');
-        n.alt = altFor(type, c, views[i]); s.setAttribute('aria-label', T.tracksuit.zoom + ': ' + n.alt);
-        setImg(n, B[views[i]][c], SZ); s.appendChild(n);
-        const show = () => requestAnimationFrame(() => { n.classList.remove('fade'); setTimeout(() => { $$('img', s).forEach((x) => { if (x !== n) x.remove(); }); }, RM ? 0 : 850); });
-        if (n.complete) show(); else { n.onload = show; n.onerror = show; }
-      });
-      const val = $('.opt-val', root), cur = $('span', val), nx = document.createElement('span');   // Farbname gleitet
-      nx.textContent = cname(c);
-      if (RM || !cur) val.replaceChildren(nx);
-      else {
-        nx.className = 'enter'; nx.style.position = 'absolute'; val.style.position = 'relative'; val.appendChild(nx);
-        requestAnimationFrame(() => { cur.classList.add('leave'); nx.classList.remove('enter'); });
-        setTimeout(() => { cur.remove(); nx.style.position = ''; }, 560);
-      }
+      refreshSlides();
+      const val = $('.opt-val', root), nx = document.createElement('span');
+      nx.textContent = cname(c); val.replaceChildren(nx);
       if (isSet) { $('.bn-txt', root).textContent = T.tracksuit.beanie + ' · ' + cname(c); $('.bn-img', root).src = B.beanieFrei[c]; }
       if (opts.onColor) opts.onColor(c);
     }

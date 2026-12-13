@@ -60,7 +60,8 @@ window.FIVR_TEXTE = {
     added: 'Added to your reservation.',
     voll: 'Your bag holds up to 3 pieces.',
     doppelt: 'Already in your bag.',
-    ansichten: { set: 'Product', hoodie: 'Hoodie', pants: 'Pants', beanie: 'Beanie', model: 'Model', ruecken: 'Back', strasse: 'Street' },
+    // Angabe zu den Models unter den Größen (leer = ausgeblendet). Beispiel: 'Model (w) 172 cm wears S · Model (m) 185 cm wears L'
+    modelInfo: '',
     prev: 'Previous image', next: 'Next image', zoom: 'Open image in full screen'
   },
   pieces: {

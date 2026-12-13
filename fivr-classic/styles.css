@@ -130,7 +130,7 @@ h1,h2,h3,p{margin:0}
 .g-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;background:var(--surface)}
 .g-track::-webkit-scrollbar{display:none}
 .g-slide{flex:0 0 100%;scroll-snap-align:start;position:relative;aspect-ratio:2/3;overflow:hidden;cursor:zoom-in;display:block;width:100%}
-.g-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .8s var(--ease)}
+.g-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .22s ease}
 .g-slide img.fade{opacity:0}
 .g-arrows{display:none}
 @media (hover:hover) and (min-width:960px){
@@ -554,7 +554,7 @@ html.splash-out .site-head{transform:none;transition-delay:.45s}
   .configurator .c-head{margin-top:14px}
 }
 /* Galerie: nur dezente Punkte, keine Beschriftung */
-.g-dots{position:absolute;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:6px;pointer-events:none}
+.g-dots{position:absolute;left:0;right:0;bottom:22px;display:flex;justify-content:center;gap:6px;pointer-events:none}
 .g-dots i{width:5px;height:5px;border-radius:50%;background:rgba(236,235,230,.35);transition:background-color .4s,transform .4s var(--ease)}
 .g-dots i.on{background:rgba(236,235,230,.95);transform:scale(1.2)}
 
@@ -696,3 +696,38 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 .h1.story-title{font-size:clamp(40px,5vw,80px)}
 @media (max-width:899px){.hero-mark{opacity:.18;top:22%;right:-58%}}
 @media (min-width:960px){.tracksuit{padding-top:24px}.configurator .c-title{font-size:clamp(40px,4.2vw,64px)}.configurator .gallery{width:100%;max-width:min(100%,calc((100svh - 170px) * 2 / 3));justify-self:center}}
+
+/* ===== Übergang Startbild → Tracksuit ===== */
+.dintro{background:var(--bg);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+.dintro-band{overflow:hidden;border-bottom:1px solid var(--line);padding:14px 0}
+.dintro-track{display:flex;align-items:center;gap:22px;width:max-content;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);animation:dintroMarquee 38s linear infinite}
+.dintro-track i{width:5px;height:5px;border-radius:50%;background:#c2a46b;flex:none}
+@keyframes dintroMarquee{to{transform:translateX(-50%)}}
+.dintro-body{display:grid;justify-items:center;text-align:center;gap:22px;padding-top:64px;padding-bottom:72px}
+.dintro-clover{width:64px;height:64px;fill:var(--text)}
+.dintro-line{font-size:clamp(40px,11vw,96px);line-height:.92;text-transform:uppercase;letter-spacing:.01em}
+.dintro-facts{max-width:34ch;font-size:10.5px;line-height:2;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.dintro-facts span{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.dintro-track{animation:none}}
+
+/* ===== Galerie: Umschalter Studio dunkel / hell ===== */
+.g-studio{position:absolute;z-index:2;bottom:10px;left:12px;display:flex;padding:3px;border-radius:999px;background:rgba(9,9,9,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.g-studio button{min-height:30px;min-width:44px;padding:0 12px;border-radius:999px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(236,235,230,.6);transition:background-color .3s,color .3s}
+.g-studio button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+.gallery.is-hell .g-track{background:#f3f2ee}
+.model-info{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+
+/* ===== Waagerechte Reihen: keine Aufdeck-Animation (Bilder außerhalb des Bildschirms blieben sonst schwarz) ===== */
+.js .strip .mask,.js .piece-row .mask,.js .pl-row .mask{clip-path:none;transition:none}
+.js .strip .mask img,.js .piece-row .mask img,.js .pl-row .mask img{transform:none}
+.piece-row li{min-width:0;overflow:hidden}
+.piece-meta{min-width:0}
+.piece-meta h3{min-width:0;font-size:clamp(22px,6vw,38px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.strip-item .mask,.pl-row .mask{aspect-ratio:4/5}
+
+/* ===== Lookbook-Seite: Bilder in ihrem eigenen Format, ohne Beschnitt ===== */
+.look-grid{display:block;columns:2;column-gap:10px}
+.look-grid .lg-item{break-inside:avoid;margin-bottom:18px;display:block}
+.look-grid .lg-item .mask,.lg-item.lg-0 .mask,.lg-item.lg-3 .mask{aspect-ratio:auto!important;height:auto!important}
+.look-grid .lg-btn img{height:auto}
+@media (min-width:900px){.look-grid{columns:3;column-gap:18px}.look-grid .lg-item{grid-column:auto;grid-row:auto}}
