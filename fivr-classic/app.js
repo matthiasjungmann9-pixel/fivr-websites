@@ -57,17 +57,6 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   }
   applyTexts();
 
-  /* ===== Logo oben: dreht sich langsam in 3D (Vorder- und Rückseite lesbar, dazwischen Tiefe) ===== */
-  (() => {
-    const br = $('.brand'); if (!br || br.querySelector('.brand-3d')) return;
-    const face = document.createElement('span'); face.className = 'brand-face';
-    while (br.firstChild) face.appendChild(br.firstChild);
-    const rot = document.createElement('span'); rot.className = 'brand-3d';
-    const TIEFE = 5;
-    for (let i = TIEFE; i >= 1; i--) { const d = face.cloneNode(true); d.className = 'brand-face brand-depth'; d.setAttribute('aria-hidden', 'true'); d.style.transform = `translateZ(${-i}px)`; rot.appendChild(d); }
-    const back = face.cloneNode(true); back.className = 'brand-face brand-back'; back.setAttribute('aria-hidden', 'true'); back.style.transform = `translateZ(${-TIEFE - 1}px) rotateY(180deg)`;
-    rot.appendChild(back); rot.appendChild(face); br.appendChild(rot);
-  })();
   setImg($('#hero-img'), B.hero, '(min-width: 900px) 54vw, 100vw');
   $('#hero-img').alt = 'Five people in FIVR. Heavyweight Tracksuits in Grey, Navy and Burgundy in front of a roller shutter';
 
@@ -395,10 +384,10 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   const ts = buildConfigurator($('#ts-config'), 'set', { state: tsState });
 
   /* ===== Startseite: Einzelteile ===== */
-  const PIECES = [['hoodie', 'black'], ['pants', 'navy']];   // Beanie nur gratis zum Set, nicht einzeln
+  const PIECES = [['hoodie', B.schwebendFarbe || 'burgundy'], ['pants', B.schwebendFarbe || 'burgundy']];   // beide in derselben Farbe; Beanie nur gratis zum Set
   $('#piece-row').innerHTML = PIECES.map(([t, c], i) => `
     <li><a class="piece" href="#/p/${t}-${c}">
-      <div class="piece-media mask" style="--d:${i * 0.1}s"><img ${imgAttrs(B[t][c], '(min-width: 900px) 30vw, 76vw')} alt="${esc(T.produkte[t].name)} in ${esc(cname(c))}" loading="lazy" decoding="async" width="1280" height="1600"></div>
+      <div class="piece-media${B.schwebend && B.schwebend[t] ? ' is-cut' : ''}" style="--d:${i * 0.6}s"><img ${imgAttrs(B.schwebend && B.schwebend[t] ? B.schwebend[t][c] : B[t][c], '(min-width: 900px) 30vw, 76vw')} alt="${esc(T.produkte[t].name)} in ${esc(cname(c))}" loading="lazy" decoding="async" width="1200" height="1500"></div>
       <div class="piece-meta"><h3 class="display">${esc(T.produkte[t].kurz)}</h3><span class="price">${eur(priceOf(t))}</span></div>
       <div class="piece-sub"><span class="dots">${COLORS.map((x) => `<i style="--c:${T.farben[x].hex}"></i>`).join('')}</span><span class="mono go">${esc(T.pieces.ansehen)} →</span></div>
     </a></li>`).join('');

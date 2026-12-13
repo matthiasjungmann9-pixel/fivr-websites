@@ -36,6 +36,13 @@ window.FIVR_BILDER = {
   // beanieFrei = freigestellte Mütze (mit Endung, durchsichtig) beim Hinweis „Free beanie included“
   beanieFrei: { black: 'img/beanie-cut-black.webp', navy: 'img/beanie-cut-navy.webp', burgundy: 'img/beanie-cut-burgundy.webp', grey: 'img/beanie-cut-grey.webp' },
 
+  // Startseite „The Pieces“: freigestellte Teile ohne Hintergrund (schweben auf Schwarz). Beide Karten in derselben Farbe.
+  schwebendFarbe: 'burgundy',
+  schwebend: {
+    hoodie: { navy: 'img/cut-hoodie-navy', burgundy: 'img/cut-hoodie-burgundy', grey: 'img/cut-hoodie-grey' },
+    pants:  { navy: 'img/cut-pants-navy', burgundy: 'img/cut-pants-burgundy', grey: 'img/cut-pants-grey' },
+  },
+
   // Modelbilder je Farbe (Nummern aus bildarchiv/photoroom-2026-12): Galerie-Ansicht „Model“, Frau / Mann, vorne + hinten.
   modelFrau:  { black: 'img/m-a11', navy: 'img/m-b03', burgundy: 'img/m-a15', grey: 'img/m-b07' },
   modelFrauHinten: { black: 'img/m-a12', navy: 'img/m-b04', burgundy: 'img/m-a16', grey: 'img/m-b08' },
