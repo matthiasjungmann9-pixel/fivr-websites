@@ -57,7 +57,7 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   }
   applyTexts();
   setImg($('#hero-img'), B.hero, '(min-width: 900px) 54vw, 100vw');
-  $('#hero-img').alt = 'Model in the FIVR. Heavyweight Tracksuit in Heather Grey, standing in a concrete underpass';
+  $('#hero-img').alt = 'Model in the FIVR. Heavyweight Tracksuit in Heather Grey, standing on a city street';
 
   /* ===== Startbildschirm (Logo, Shop / View Drop 01) mit Slide-Übergang ===== */
   (function splash() {
@@ -193,17 +193,20 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   document.addEventListener('click', (e) => { const b = e.target.closest('[data-rm]'); if (b) { bag = bag.filter((x) => keyOf(x) !== b.dataset.rm); renderBag(); } });
 
   /* ===== Galerie-Ansichten je Produkt ===== */
+  // Reihenfolge der Bilder in der Galerie (Schlüssel aus bilder.js). Jede Farbe hat dieselben Schlüssel,
+  // dadurch bleibt beim Farbwechsel jedes Bild an seiner Stelle.
   const VIEWS = {
-    set: ['model', 'ruecken', 'strasse', 'set'],
-    hoodie: ['hoodie', 'model', 'ruecken', 'set'],
-    pants: ['pants', 'model', 'strasse', 'set'],
+    set: ['model', 'ruecken', 'set', 'model2', 'ruecken2', 'setBeanie', 'model3', 'ruecken3'],
+    hoodie: ['hoodie', 'hoodieHinten', 'model', 'ruecken', 'model2', 'ruecken2'],
+    pants: ['pants', 'pantsHinten', 'model', 'model2', 'ruecken', 'ruecken2'],
   };
-  const viewName = (v) => T.tracksuit.ansichten[v] || v;
   const altFor = (type, color, v) => {
     const c = cname(color);
-    return ({ set: `${T.produkte.set.name} in ${c}: zip hoodie and wide-leg pants`, hoodie: `Zip Hoodie in ${c}, front`, pants: `Wide-Leg Pants in ${c}, front`,
-      beanie: `Clover Beanie in ${c}`, model: `Model wearing the tracksuit in ${c}`, ruecken: `Back of the ${c} hoodie with the five leaf clover and SEDUCTIVE SUCCESS`,
-      strasse: `The ${c} tracksuit worn in the city` })[v];
+    const model = `Model wearing the tracksuit in ${c}`, back = `Back of the ${c} hoodie with the five leaf clover`;
+    return ({ set: `${T.produkte.set.name} in ${c}: zip hoodie and wide-leg pants`, setBeanie: `${T.produkte.set.name} in ${c} with the clover beanie`,
+      hoodie: `Zip Hoodie in ${c}, front`, hoodieHinten: `Zip Hoodie in ${c}, back with the five leaf clover`,
+      pants: `Wide-Leg Pants in ${c}, front`, pantsHinten: `Wide-Leg Pants in ${c}, back`, beanie: `Clover Beanie in ${c}`,
+      model, model2: model, model3: model, ruecken: back, ruecken2: back, ruecken3: back })[v];
   };
 
   /* ===== Konfigurator (Tracksuit + Produktseiten) ===== */
@@ -219,10 +222,10 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
       <div class="gallery">
         <span class="g-badge mono" aria-hidden="true"><i></i>${esc(T.tracksuit.badge)}</span>
         <div class="g-track" tabindex="0" aria-roledescription="carousel" aria-label="${esc(p.name)}">
-          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(B[v][st.color], SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1280" height="1600"></button>`).join('')}
+          ${views.map((v, i) => `<button type="button" class="g-slide" data-i="${i}" aria-label="${esc(T.tracksuit.zoom)}: ${esc(altFor(type, st.color, v))}"><img ${imgAttrs(B[v][st.color], SZ)} alt="${esc(altFor(type, st.color, v))}" ${i === 0 ? (opts.eager ? 'fetchpriority="high"' : '') : 'fetchpriority="low"'} decoding="async" width="1600" height="2400"></button>`).join('')}
         </div>
         ${views.length > 1 ? `<div class="g-arrows"><button type="button" class="g-arrow" data-dir="-1" aria-label="${esc(T.tracksuit.prev)}">←</button><button type="button" class="g-arrow" data-dir="1" aria-label="${esc(T.tracksuit.next)}">→</button></div>` : ''}
-        ${views.length > 1 ? `<div class="g-tabs" role="tablist" aria-label="Views">${views.map((v, i) => `<button type="button" class="g-tab mono" role="tab" data-i="${i}" aria-selected="${i === 0}">${esc(viewName(v))}</button>`).join('')}<span class="g-ind" aria-hidden="true"></span></div>` : ''}
+        ${views.length > 1 ? `<div class="g-dots" aria-hidden="true">${views.map((v, i) => `<i class="${i === 0 ? 'on' : ''}"></i>`).join('')}</div>` : ''}
       </div>
       <div class="c-info">
         <div class="c-pick">
@@ -260,18 +263,15 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         ${opts.facts ? `<details class="facts-acc rv" open><summary class="mono">${esc(T.pdp.details)}</summary><ul>${p.fakten.map((f) => `<li>${esc(f)}</li>`).join('')}</ul></details>` : ''}
       </div>`;
 
-    const track = $('.g-track', root), tabs = $$('.g-tab', root), ind = $('.g-ind', root);
+    const track = $('.g-track', root), dots = $$('.g-dots i', root);
     let idx = 0;
-    const moveInd = () => { if (!ind || !tabs[idx]) return; const t = tabs[idx]; ind.style.transform = `translateX(${t.offsetLeft}px)`; ind.style.width = t.offsetWidth + 'px'; };
     const go = (i) => { i = Math.max(0, Math.min(views.length - 1, i)); track.scrollTo({ left: i * track.clientWidth, behavior: RM ? 'auto' : 'smooth' }); };
     track.addEventListener('scroll', () => {
       const i = Math.round(track.scrollLeft / track.clientWidth);
-      if (i !== idx) { idx = i; tabs.forEach((d, k) => d.setAttribute('aria-selected', k === i)); moveInd(); }
+      if (i !== idx) { idx = i; dots.forEach((d, k) => d.classList.toggle('on', k === i)); }
     }, { passive: true });
     track.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') go(idx + 1); if (e.key === 'ArrowLeft') go(idx - 1); });
     $$('.g-arrow', root).forEach((b) => b.addEventListener('click', () => go(idx + +b.dataset.dir)));
-    tabs.forEach((d) => d.addEventListener('click', () => go(+d.dataset.i)));
-    requestAnimationFrame(moveInd); addEventListener('resize', moveInd);
     $$('.g-slide', root).forEach((s) => s.addEventListener('click', () => {
       const img = $('img:last-child', s);
       $('#lb-img').src = img.currentSrc.replace('-800.webp', '-1600.webp'); $('#lb-img').alt = img.alt;
@@ -583,8 +583,11 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
     show('home'); lastView = 'home'; sizeTarget = null;
     document.title = TITLE;
     if (h === '#/tracksuit') {
-      const go = () => { const y = $('#tracksuit').getBoundingClientRect().top + scrollY - parseInt(getComputedStyle(document.documentElement).scrollPaddingTop || 0, 10); scrollTo({ top: y, behavior: RM || wasOther ? 'auto' : 'smooth' }); };
-      requestAnimationFrame(go);
+      const pad = () => parseInt(getComputedStyle(document.documentElement).scrollPaddingTop || 0, 10);
+      const go = (b) => { const y = $('#tracksuit').getBoundingClientRect().top + scrollY - pad(); scrollTo({ top: y, behavior: b || (RM || wasOther ? 'auto' : 'smooth') }); };
+      requestAnimationFrame(() => go());
+      // Falls sich das Layout darüber noch verschiebt (Bilder/Schriften laden), einmal nachkorrigieren
+      setTimeout(() => { if (location.hash === '#/tracksuit' && Math.abs($('#tracksuit').getBoundingClientRect().top - pad()) > 12) go('auto'); }, 1200);
     } else if (wasOther) scrollTo(0, 0);
   }
   function markMenu() {
