@@ -1,282 +1,656 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>FIVR. Anmeldungen</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Internes Dashboard für die Anmeldungen einer Modemarke: Coming-soon-Liste, Vorbestellungen nach Farbe und Größe, Community-Abstimmung und eine durchsuchbare Liste. Dunkle Glasoberfläche im Stil von visionOS mit animierten Kennzahlen, Balkendiagramm, Ringdiagrammen und Monatskalender. Auch Admin-Übersicht, Signup-Tracker oder Wartelisten-Dashboard.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE work: the operator's daily look at who signed up
-   IDEA the brand's own dark site turned into a back-office ledger
-   PICTURE sign-ups per day for 14 days, stacked by list, newest day lit
-   COLOUR brand ground #0e0e10, off-white ink, gold only for the new / pre-orders
-   TYPE Anton for title and big figures, Inter Tight for text, JetBrains Mono for numbers
-   LAYOUT laptop: title + figures across, chart full width, matrix beside nothing, list below; phone: stacked */
-:root{color-scheme:dark;--bg:#0e0e10;--panel:#16161a;--line:#2a2a2e;--ink:#ecebe6;--mute:#9a99a0;--gold:#c2a46b;--red:#d98a8e}
+/* FIVR. Anmeldungen: ein schwebendes Glasfenster (visionOS-Stil) über einem dunklen, langsam treibenden Markenlicht.
+   Farben: Apple-Systemblau = Coming soon, FIVR-Gold = Vorbestellung, Systemrot = abgemeldet.
+   Apple HIG: Regular-Glas für Textflächen, Vibrancy-Stufen für Text, 44-pt-Ziele, Reduce Motion schaltet Bewegung ab. */
+:root{color-scheme:dark;--bg:#09090b;--ink:#f5f5f7;--ink2:rgba(235,235,245,.64);--ink3:rgba(235,235,245,.4);--line:rgba(255,255,255,.1);
+ --glass:rgba(38,38,44,.46);--glass2:rgba(255,255,255,.07);--edge:rgba(255,255,255,.16);
+ --blue:#0a91ff;--gold:#d9b878;--red:#ff4245;--green:#30d158;--teal:#00d2e0;--e:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter Tight",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1240px;margin:0 auto}
-.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 32px}
-.brand{display:flex;align-items:center;gap:14px}
-.brand svg{width:44px;height:44px;fill:var(--ink);flex:none}
-h1{margin:0;font:400 clamp(34px,5vw,52px)/1.02 Anton,Impact,sans-serif;letter-spacing:.01em;text-transform:uppercase}
-.stand{margin:4px 0 0;color:var(--mute);font-size:14px}
-.note{margin:18px 0 0;padding:10px 14px;border:1px solid var(--gold);border-radius:12px;color:var(--gold);font-size:14px}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:12px;margin-top:22px}
-.kpi{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
-.kpi b{display:block;font:400 clamp(34px,5vw,46px)/1 Anton,Impact,sans-serif}
-.kpi span{display:block;margin-top:6px;color:var(--mute);font-size:14px}
-.kpi.gold b{color:var(--gold)}
-h2{margin:0 0 4px;font:600 20px/1.25 "Inter Tight",sans-serif}
-.sub{margin:0 0 16px;color:var(--mute);font-size:14px}
-.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:220px;padding-top:22px;border-bottom:1px solid var(--line)}
-.day{display:flex;flex-direction:column;justify-content:flex-end;height:100%;position:relative}
-.day i{display:block;border-radius:4px 4px 0 0;background:#55545a}
-.day i.v{background:var(--gold);border-radius:0}
-.day i.v:first-child{border-radius:4px 4px 0 0}
-.day.today i{background:var(--ink)}
-.day.today i.v{background:var(--gold)}
-.day em{position:absolute;left:0;right:0;text-align:center;font:500 13px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--ink)}
-.days{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin-top:6px;color:var(--mute);font:400 12px/1.2 "JetBrains Mono",monospace;text-align:center}
-.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;color:var(--mute);font-size:14px}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:6px;border-radius:2px;background:var(--c)}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-@media(min-width:900px){.grid2{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+button,input{font:inherit;color:inherit}
 .scroll{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
-th{color:var(--mute);font-weight:500}
-td.n,th.n{text-align:right;font-family:"JetBrains Mono",monospace;font-variant-numeric:tabular-nums;white-space:nowrap}
-.mx td.n{position:relative}
-.mx td.n span{position:relative}
-.mx td.n::before{content:"";position:absolute;inset:3px;border-radius:6px;background:var(--gold);opacity:var(--o,0)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.tab{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink);font:500 15px "Inter Tight",sans-serif;cursor:pointer}
-.tab[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=search]{flex:1 1 220px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:16px "Inter Tight",sans-serif}
+
+/* Raumlicht */
+.room{position:fixed;inset:0;z-index:-1;overflow:hidden;background:radial-gradient(120% 80% at 50% 110%,#17141a 0%,#09090b 60%)}
+.room i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 26s ease-in-out infinite alternate}
+.room i:nth-child(1){width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:#7a5d2c}
+.room i:nth-child(2){width:40vmax;height:40vmax;right:-14vmax;top:8vmax;background:#123a6b;animation-duration:32s}
+.room i:nth-child(3){width:38vmax;height:38vmax;left:30vmax;bottom:-22vmax;background:#5a1d2a;animation-duration:38s}
+.room::after{content:"";position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translate(6vmax,4vmax) scale(1.12)}}
+
+/* Fenster */
+.win{position:relative;max-width:1320px;margin:clamp(14px,3vw,40px) auto;padding:clamp(16px,2.4vw,30px);border-radius:clamp(26px,3vw,40px);
+ background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.03));border:1px solid var(--edge);
+ -webkit-backdrop-filter:blur(50px) saturate(170%);backdrop-filter:blur(50px) saturate(170%);
+ box-shadow:0 40px 120px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.18);margin-inline:max(12px,calc((100vw - 1320px)/2))}
+@media(min-width:1180px){.win{margin-left:max(96px,calc((100vw - 1320px)/2))}}
+
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:52px;height:52px;flex:none;border-radius:16px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04));border:1px solid var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.logo svg{width:34px;height:34px;fill:var(--ink)}
+h1{margin:0;font:700 clamp(28px,3.6vw,38px)/1.05 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.02em}
+h1 small{font:400 .62em/1 Anton,Impact,sans-serif;letter-spacing:.04em;color:var(--ink2);margin-right:.35em;vertical-align:.12em}
+.stand{margin:4px 0 0;color:var(--ink2);font-size:14px}
+.acts{display:flex;align-items:center;gap:10px}
+.live{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--glass2);border:1px solid var(--line);color:var(--ink2);font-size:13px}
+.live b{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(48,209,88,.6);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(48,209,88,0)}100%{box-shadow:0 0 0 0 rgba(48,209,88,0)}}
+.ib{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);background:var(--glass2);cursor:pointer;transition:background .2s,transform .2s var(--e)}
+.ib:hover{background:rgba(255,255,255,.14)}.ib:active{transform:scale(.94)}
+.ib svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ib.spin svg{animation:spin .9s var(--e)}
+@keyframes spin{to{transform:rotate(360deg)}}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+.note{margin:0 0 18px;padding:10px 16px;border-radius:16px;border:1px solid rgba(217,184,120,.5);color:var(--gold);font-size:14px;background:rgba(217,184,120,.08)}
+
+/* Karten */
+.grid{display:grid;gap:16px}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin-bottom:16px}
+.r1,.r2,.r3{grid-template-columns:minmax(0,1fr);margin-bottom:16px}
+@media(min-width:960px){.r1{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.r2{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.r3{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.card{position:relative;padding:20px 22px;border-radius:24px;background:var(--glass);border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.08);overflow:hidden;
+ opacity:0;transform:translateY(18px) scale(.985);transition:opacity .8s var(--e),transform .8s var(--e),border-color .3s;transition-delay:calc(var(--d,0)*70ms)}
+.card.in{opacity:1;transform:none}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;opacity:0;transition:opacity .35s;
+ background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.075),transparent 60%)}
+.card:hover{border-color:rgba(255,255,255,.18)}.card:hover::after{opacity:1}
+.ch{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+h2{margin:0;font:600 19px/1.25 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.01em}
+.sub{margin:2px 0 0;color:var(--ink2);font-size:13px}
+
+.kpi{padding:18px 20px}
+.kpi .k{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:13px}
+.kpi .k svg{width:30px;height:30px;padding:6px;border-radius:10px;background:var(--glass2);fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.kpi b{display:block;margin-top:12px;font:700 clamp(32px,3.4vw,42px)/1 -apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,sans-serif;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi.gold b{color:var(--gold)}
+.kpi .spark{display:block;width:100%;height:30px;margin-top:10px}
+.spark path{fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--e) .3s}
+.in .spark path{stroke-dashoffset:0}
+.kpi .k2{margin-top:6px;color:var(--ink3);font-size:12px}
+
+/* Segmente */
+.seg{display:inline-flex;padding:3px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line)}
+.seg button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--ink2);font-size:13px;font-weight:500;cursor:pointer;transition:background .3s var(--e),color .3s}
+.seg button[aria-pressed=true]{background:rgba(255,255,255,.16);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+
+/* Aktivität */
+.act{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+@media(min-width:640px){.act{grid-template-columns:minmax(0,1fr) 150px}}
+.bars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:clamp(3px,.8vw,10px);height:230px;align-items:end}
+.col{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;cursor:default;outline-offset:4px;border-radius:999px}
+.track{position:absolute;inset:0 0 22px;border-radius:999px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.05)}
+.fill{position:relative;width:100%;margin-bottom:22px;border-radius:999px;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;height:0;transition:height 1s var(--e);transition-delay:calc(var(--i)*35ms + 150ms)}
+.in .fill{height:var(--h)}
+.fill i{display:block;width:100%;flex:none}
+.fill .cs{background:linear-gradient(180deg,#56b6ff,var(--blue))}
+.fill .vb{background:linear-gradient(180deg,#f1d9a4,var(--gold));border-bottom:2px solid rgba(0,0,0,.35)}
+.col em{position:absolute;bottom:0;font:500 11px/1 Inter,sans-serif;font-style:normal;color:var(--ink3);white-space:nowrap}
+.col.today em{color:var(--ink)}
+.col.today .track{border-color:rgba(255,255,255,.28)}
+.col:hover .track,.col:focus-visible .track{background:rgba(255,255,255,.1)}
+.side{display:grid;gap:10px;align-content:start}
+.mini{display:flex;align-items:center;gap:12px;padding:12px;border-radius:18px;background:var(--glass2);border:1px solid var(--line)}
+.mini svg{width:34px;height:34px;padding:8px;border-radius:50%;background:rgba(255,255,255,.08);fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.mini b{display:block;font-size:18px;font-weight:600;line-height:1.1;font-variant-numeric:tabular-nums}
+.mini span{color:var(--ink2);font-size:12px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;color:var(--ink2);font-size:13px}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:50%;background:var(--c);vertical-align:-1px}
+
+/* Überblick: Ring */
+.ov{display:flex;flex-wrap:wrap;align-items:center;gap:22px}
+.donut{position:relative;width:200px;height:200px;flex:none;margin:auto}
+.donut svg{width:100%;height:100%;transform:rotate(-90deg)}
+.donut circle{fill:none;stroke-width:16;stroke-linecap:round}
+.donut .bg{stroke:rgba(255,255,255,.07);stroke-linecap:butt}
+.donut .sg{stroke-dasharray:0 100;transition:stroke-dasharray 1.4s var(--e);transition-delay:calc(var(--i)*180ms + 200ms)}
+.in .donut .sg{stroke-dasharray:var(--s) 100}
+.donut .mid{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.donut .mid b{font-size:40px;font-weight:700;letter-spacing:-.03em;line-height:1}
+.donut .mid span{color:var(--ink2);font-size:13px;margin-top:4px}
+.ovl{flex:1 1 180px;display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.ovl li{display:grid;grid-template-columns:12px minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.ovl li::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.ovl b{font-variant-numeric:tabular-nums;font-weight:600}
+.ovl small{display:block;color:var(--ink3);font-size:12px}
+
+/* Quoten */
+.qs{display:grid;gap:10px}
+.q{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:10px 12px;border-radius:18px;background:var(--glass2);border:1px solid var(--line)}
+.ring{width:44px;height:44px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:5;stroke-linecap:round}
+.ring .bg{stroke:rgba(255,255,255,.1)}
+.ring .p{stroke-dasharray:0 100;transition:stroke-dasharray 1.3s var(--e);transition-delay:calc(var(--i)*120ms + 200ms)}
+.in .ring .p{stroke-dasharray:var(--p) 100}
+.q b{display:block;font-weight:500;font-size:14px}
+.q span{color:var(--ink3);font-size:12px;font-variant-numeric:tabular-nums}
+.pill{min-width:64px;padding:5px 11px;border-radius:999px;text-align:center;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums;color:#111;background:var(--c)}
+
+/* Kalender */
+.calh{display:flex;align-items:center;gap:8px}
+.calh .ib{width:38px;height:38px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center}
+.cal .wd{color:var(--ink3);font-size:12px;padding-bottom:4px}
+.cal button{position:relative;aspect-ratio:1/1;max-height:54px;min-height:36px;border:1px solid transparent;border-radius:14px;background:rgba(255,255,255,.035);color:var(--ink2);font-size:14px;font-variant-numeric:tabular-nums;cursor:pointer;transition:background .25s,transform .25s var(--e),border-color .25s}
+.cal button:hover{background:rgba(255,255,255,.1)}
+.cal button.has{color:var(--ink);background:rgba(10,145,255,var(--a))}
+.cal button.hasv{box-shadow:inset 0 -3px 0 var(--gold)}
+.cal button.today{border-color:rgba(255,255,255,.55)}
+.cal button[aria-pressed=true]{background:var(--ink);color:#111;transform:scale(1.06)}
+.cal button sup{position:absolute;top:4px;right:6px;font-size:10px;font-weight:600;color:var(--ink)}
+.cal button[aria-pressed=true] sup{color:#111}
+.cal .x{visibility:hidden}
+.dayl{margin-top:14px;min-height:44px;padding:12px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--line);font-size:14px;color:var(--ink2)}
+.dayl b{color:var(--ink)}
+.dayl ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.dayl li{display:flex;justify-content:space-between;gap:12px;overflow-wrap:anywhere}
+.tag{flex:none;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:600;color:#111;background:var(--c)}
+
+/* Matrix */
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px}
+th,td{padding:10px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--ink3);font-weight:500;font-size:13px}
+.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.mx{border-spacing:5px;border-collapse:separate}
+.mx th,.mx td{border:0;padding:0}
+.mx th{padding:0 4px 4px}
+.mx td:first-child{padding-right:8px;white-space:nowrap;color:var(--ink2);vertical-align:middle}
+.cell{display:grid;place-items:center;height:42px;min-width:34px;border-radius:12px;background:rgba(255,255,255,.04);font-variant-numeric:tabular-nums;font-weight:600;color:var(--ink3);position:relative;overflow:hidden}
+.cell::before{content:"";position:absolute;inset:0;background:var(--gold);opacity:0;transition:opacity 1s var(--e);transition-delay:calc(var(--i)*25ms + 200ms)}
+.in .cell::before{opacity:var(--o)}
+.cell span{position:relative}
+.cell.on{color:#fff}
+.mx .sum{color:var(--ink);font-weight:600;text-align:right;padding-right:4px;vertical-align:middle}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;background:var(--c);border:1px solid rgba(255,255,255,.3);vertical-align:-1px}
+
+/* Balkenlisten (Teile, Vote) */
+.hb{display:grid;gap:14px}
+.hb .row{display:grid;gap:7px}
+.hb .lab{display:flex;justify-content:space-between;gap:12px;font-size:14px}
+.hb .lab span:last-child{color:var(--ink2);font-variant-numeric:tabular-nums}
+.hb .tr{height:12px;border-radius:999px;background:rgba(255,255,255,.07);overflow:hidden}
+.hb .tr i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.35),rgba(255,255,255,.7));transition:width 1.2s var(--e);transition-delay:calc(var(--i)*110ms + 200ms)}
+.in .hb .tr i{width:var(--w)}
+.hb .top1 .tr i{background:linear-gradient(90deg,#a98a52,var(--gold))}
+.hb .top1 .lab span:first-child{color:var(--gold);font-weight:600}
+.btn{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass2);font-size:14px;font-weight:500;cursor:pointer;transition:background .2s}
+.btn:hover{background:rgba(255,255,255,.14)}
+code.copy{display:block;margin-top:8px;padding:12px 14px;border-radius:14px;background:rgba(0,0,0,.3);border:1px solid var(--line);font:13px/1.5 ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere;user-select:all;cursor:copy}
+.vgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media(min-width:960px){.vgrid{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.vk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-bottom:18px}
+.vk div{padding:12px 14px;border-radius:16px;background:var(--glass2);border:1px solid var(--line)}
+.vk b{display:block;font-size:24px;font-weight:700;letter-spacing:-.02em;overflow-wrap:anywhere}
+.vk .g b{color:var(--gold)}
+.vk span{color:var(--ink2);font-size:12px}
+.vb7{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;height:110px;align-items:end;margin-top:8px}
+.vb7 i{display:block;border-radius:6px 6px 3px 3px;background:rgba(255,255,255,.18);height:0;transition:height 1s var(--e);transition-delay:calc(var(--i)*30ms + 200ms);min-height:2px}
+.in .vb7 i{height:var(--h)}
+.vb7 i.on{background:linear-gradient(180deg,#f1d9a4,var(--gold))}
+
+/* Liste */
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.search{flex:1 1 220px;position:relative}
+.search svg{position:absolute;left:14px;top:50%;width:18px;height:18px;transform:translateY(-50%);fill:none;stroke:var(--ink3);stroke-width:2;stroke-linecap:round}
+.search input{width:100%;min-height:44px;padding:0 14px 0 40px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.28);font-size:16px}
+.search input::placeholder{color:var(--ink3)}
+.list tbody tr{transition:background .2s}
+.list tbody tr:hover{background:rgba(255,255,255,.04)}
+.list td{font-size:14px}
 .mail{overflow-wrap:anywhere}
-.new{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold);color:#141210;font-size:12px;font-weight:600}
-.off{color:var(--red)}
-.empty{padding:22px 0;color:var(--mute)}
-.yes{color:var(--ink)}.no{color:var(--mute)}
-.vote-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 24px;margin-bottom:16px}
-.vbar{position:relative;height:8px;border-radius:4px;background:var(--line);overflow:hidden;min-width:80px}
-.vbar span{position:absolute;inset:0 auto 0 0;background:#55545a;border-radius:4px}
-tr.win .vbar span{background:var(--gold)}
-tr.win td:first-child{color:var(--gold)}
-.btn{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:500 15px "Inter Tight",sans-serif;cursor:pointer}
-.btn:hover{border-color:var(--ink)}
-code.copy{display:block;margin-top:8px;padding:10px 12px;border-radius:10px;background:var(--panel);border:1px solid var(--line);font:13px/1.5 "JetBrains Mono",monospace;overflow-wrap:anywhere;user-select:all}
-.vchart{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:4px;align-items:end;height:120px;padding-top:18px;border-bottom:1px solid var(--line)}
-.vchart div{position:relative;background:#55545a;border-radius:3px 3px 0 0;min-height:1px}
-.vchart div em{position:absolute;left:0;right:0;top:-16px;text-align:center;font:500 11px/1 "JetBrains Mono",monospace;font-style:normal;color:var(--mute)}
+.new{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:var(--gold);color:#141210;font-size:11px;font-weight:700;vertical-align:1px}
+.yes{color:var(--ink)}.no{color:var(--ink3)}.off{color:var(--red)}
+.empty{padding:24px 8px;color:var(--ink2)}
+
+/* Ornament (Tableiste links, auf dem Handy unten) */
+.orn{position:fixed;z-index:5;display:flex;gap:6px;padding:7px;border-radius:999px;background:rgba(40,40,46,.55);border:1px solid var(--edge);
+ -webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);box-shadow:0 18px 50px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);
+ left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translateX(-50%)}
+.orn a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;color:var(--ink2);transition:background .3s var(--e),color .3s}
+.orn a:hover{background:rgba(255,255,255,.1);color:var(--ink)}
+.orn a[aria-current=true]{background:rgba(255,255,255,.2);color:var(--ink)}
+.orn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+@media(min-width:1180px){.orn{flex-direction:column;left:max(20px,calc((100vw - 1320px)/2 - 76px));top:50%;bottom:auto;transform:translateY(-50%)}}
+@media(max-width:1179px){body{padding-bottom:84px}}
+
+#tip{position:fixed;z-index:9;pointer-events:none;padding:9px 12px;border-radius:14px;background:rgba(30,30,34,.85);border:1px solid var(--edge);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:13px;line-height:1.45;box-shadow:0 12px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s}
+#tip.on{opacity:1;transform:none}
+#tip b{display:block;font-size:14px}
+#toast{position:fixed;z-index:9;left:50%;top:18px;transform:translate(-50%,-160%);padding:10px 18px;border-radius:999px;background:rgba(30,30,34,.85);border:1px solid var(--edge);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);font-size:14px;transition:transform .5s var(--e)}
+#toast.on{transform:translate(-50%,0)}
+
 @media(max-width:600px){
- table{font-size:13px}th,td{padding:6px 4px}
+ .bars{height:190px}.col em{font-size:10px}.bars .col:nth-child(even) em{visibility:hidden}
  .stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}
- .stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0}
- .stack td::before{content:attr(data-l);color:var(--mute)}
- .days span:nth-child(even){visibility:hidden}
- .chart,.days{gap:3px}
+ .stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}
+ .stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink3)}
+ .cell{height:34px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation:none!important}
+ .card{transform:none}html{scroll-behavior:auto}
 }
 </style>
+</head>
+<body>
+<div class="room" aria-hidden="true"><i></i><i></i><i></i></div>
 
-<header class="band"><div class="wrap">
-  <div class="head">
-    <div class="brand">
-      <svg viewBox="-60 -60 120 120" aria-hidden="true" id="mark"></svg>
-      <div><h1>Anmeldungen</h1><p class="stand" id="stand">Lade …</p></div>
-    </div>
-  </div>
-  <p class="note" id="note" hidden>Beispieldaten: So sieht die Liste aus. Ab dem ersten täglichen Abruf aus Brevo stehen hier die echten Anmeldungen.</p>
-  <div class="kpis" id="kpis"></div>
-</div></header>
+<nav class="orn" aria-label="Bereiche">
+ <a href="#uebersicht" data-s="uebersicht" aria-label="Übersicht" aria-current="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></a>
+ <a href="#kalender" data-s="kalender" aria-label="Kalender"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></a>
+ <a href="#vorbestellungen" data-s="vorbestellungen" aria-label="Vorbestellungen"><svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></a>
+ <a href="#vote" data-s="vote" aria-label="Community Vote"><svg viewBox="0 0 24 24"><path d="M5 20V12M12 20V5M19 20v-6"/></svg></a>
+ <a href="#liste" data-s="liste" aria-label="Liste"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".6"/><circle cx="4.5" cy="12" r=".6"/><circle cx="4.5" cy="18" r=".6"/></svg></a>
+</nav>
 
-<section class="band" style="padding-top:0"><div class="wrap grid2">
-  <div>
-    <h2 id="chartTitle">Anmeldungen pro Tag</h2>
-    <p class="sub">Letzte 14 Tage, nach dem Tag der Anmeldung</p>
-    <div class="chart" id="chart"></div>
-    <div class="days" id="days"></div>
-    <div class="legend"><span style="--c:#55545a">Coming soon</span><span style="--c:var(--gold)">Vorbestellung</span></div>
+<main class="win">
+ <header class="top" id="uebersicht">
+  <div class="brand">
+   <div class="logo"><svg viewBox="-60 -60 120 120" aria-hidden="true" id="mark"></svg></div>
+   <div><h1><small>FIVR.</small>Anmeldungen</h1><p class="stand" id="stand">Lade …</p></div>
   </div>
-  <div>
-    <h2>Vorbestellungen nach Farbe und Größe</h2>
-    <p class="sub">Hilft bei der Planung der Stückzahlen</p>
-    <div class="scroll"><table class="mx" id="mx"></table></div>
+  <div class="acts">
+   <span class="live" id="live"><b></b><span id="liveT">Live</span></span>
+   <button class="ib" id="reload" type="button" aria-label="Jetzt aktualisieren"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg></button>
   </div>
-</div></section>
+ </header>
+ <p class="note" id="note" hidden>Beispieldaten: So sieht die Übersicht aus. Ab dem ersten Abruf aus Brevo stehen hier die echten Anmeldungen.</p>
 
-<section class="band" style="padding-top:0" id="voteBand" hidden><div class="wrap">
-  <div class="vote-head">
-    <div><h2>Community Vote</h2><p class="sub" id="vSub" style="margin:0"></p></div>
-    <button class="btn" id="vCsv" type="button">Ergebnisse als CSV</button>
-  </div>
-  <div class="kpis" id="vKpis" style="margin-top:0;margin-bottom:22px"></div>
-  <div class="grid2">
-    <div>
-      <h2>Stimmen je Option</h2>
-      <p class="sub">Nur Stimmen bis zum Ende der Abstimmung. Eine Stimme pro E-Mail (die letzte zählt).</p>
-      <div class="scroll"><table id="vTable"></table></div>
-      <p class="sub" style="margin:18px 0 0">Für die Website (Bearbeitungsmodus → Texte &amp; Preise → Community Vote → „Echte Stimmen“):</p>
-      <code class="copy" id="vCopy"></code>
-    </div>
-    <div>
-      <h2>Stimmen pro Tag</h2>
-      <p class="sub" id="vChartSub">Letzte 14 Tage</p>
-      <div class="vchart" id="vChart"></div>
-      <div class="days" id="vDays" style="grid-template-columns:repeat(14,minmax(0,1fr))"></div>
-      <div id="vPast"></div>
-    </div>
-  </div>
-</div></section>
+ <section class="grid kpis" id="kpis" aria-label="Kennzahlen"></section>
 
-<section class="band" style="padding-top:0"><div class="wrap">
+ <section class="grid r1">
+  <div class="card" style="--d:1">
+   <div class="ch">
+    <div><h2 id="actT">Anmeldungen pro Tag</h2><p class="sub">nach dem Tag der Anmeldung</p></div>
+    <div class="seg" role="group" aria-label="Zeitraum"><button type="button" data-r="7" aria-pressed="false">7 Tage</button><button type="button" data-r="14" aria-pressed="true">14 Tage</button><button type="button" data-r="30" aria-pressed="false">30 Tage</button></div>
+   </div>
+   <div class="act">
+    <div><div class="bars" id="bars"></div>
+     <div class="legend"><span style="--c:var(--blue)">Coming soon</span><span style="--c:var(--gold)">Vorbestellung</span></div></div>
+    <div class="side" id="side"></div>
+   </div>
+  </div>
+  <div class="card" style="--d:2">
+   <div class="ch"><div><h2>Überblick</h2><p class="sub">Alle Kontakte in Brevo</p></div></div>
+   <div class="ov"><div class="donut" id="donut"></div><ul class="ovl" id="ovl"></ul></div>
+  </div>
+ </section>
+
+ <section class="grid r2" id="kalender">
+  <div class="card" style="--d:1">
+   <div class="ch"><div><h2>Quoten</h2><p class="sub">Wie gut die Liste ist, nicht nur wie groß</p></div></div>
+   <div class="qs" id="qs"></div>
+  </div>
+  <div class="card" style="--d:2">
+   <div class="ch"><div><h2 id="calT">Kalender</h2><p class="sub">Tag antippen für die Anmeldungen</p></div>
+    <div class="calh"><button class="ib" id="calP" type="button" aria-label="Voriger Monat"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button class="ib" id="calN" type="button" aria-label="Nächster Monat"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+   <div class="cal" id="cal"></div>
+   <div class="dayl" id="dayl" aria-live="polite"></div>
+  </div>
+ </section>
+
+ <section class="grid r3" id="vorbestellungen">
+  <div class="card" style="--d:1">
+   <div class="ch"><div><h2 id="mxT">Vorbestellungen nach Farbe und Größe</h2><p class="sub">Hilft bei der Planung der Stückzahlen</p></div></div>
+   <div class="scroll"><table class="mx" id="mx"></table></div>
+  </div>
+  <div class="card" style="--d:2">
+   <div class="ch"><div><h2>Nach Teil</h2><p class="sub">Welche Pieces vorbestellt werden</p></div></div>
+   <div class="hb" id="teile"></div>
+  </div>
+ </section>
+
+ <section class="card" id="vote" style="--d:1;margin-bottom:16px" hidden>
+  <div class="ch"><div><h2>Community Vote</h2><p class="sub" id="vSub"></p></div><button class="btn" id="vCsv" type="button">Ergebnis als CSV kopieren</button></div>
+  <div class="vk" id="vKpis"></div>
+  <div class="vgrid">
+   <div>
+    <div class="hb" id="vBars"></div>
+    <p class="sub" style="margin-top:18px">Für die Website (Bearbeitungsmodus → Texte &amp; Preise → Community Vote → „Echte Stimmen“), zum Kopieren antippen:</p>
+    <code class="copy" id="vCopy" tabindex="0"></code>
+   </div>
+   <div>
+    <h2 style="font-size:16px">Stimmen pro Tag</h2><p class="sub">Letzte 14 Tage</p>
+    <div class="vb7" id="vChart"></div>
+    <div id="vPast"></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="card" id="liste" style="--d:1">
+  <div class="ch"><div><h2>Alle Anmeldungen</h2><p class="sub" id="cnt"></p></div></div>
   <div class="tools">
-    <button class="tab" id="t-cs" aria-pressed="true">Coming soon</button>
-    <button class="tab" id="t-vb" aria-pressed="false">Vorbestellung</button>
-    <label for="q" style="position:absolute;left:-9999px">Suchen</label>
-    <input type="search" id="q" placeholder="Suchen (E-Mail, Name, Farbe …)">
+   <div class="seg" role="group" aria-label="Liste"><button type="button" id="t-cs" aria-pressed="true">Coming soon</button><button type="button" id="t-vb" aria-pressed="false">Vorbestellung</button></div>
+   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4 4"/></svg><span style="position:absolute;left:-9999px">Suchen</span><input type="search" id="q" placeholder="Suchen (E-Mail, Name, Farbe …)"></label>
   </div>
-  <div class="scroll"><table class="stack" id="list"></table></div>
-</div></section>
+  <div class="scroll"><table class="stack list" id="list"></table></div>
+ </section>
+</main>
+
+<div id="tip" role="tooltip"></div>
+<div id="toast" role="status"></div>
 
 <script>
 {
 const LEAF = 'M0.8 -1.9C1.3 -2.2 1.8 -3.3 2.4 -4C2.9 -4.8 3.4 -5.5 3.9 -6.2C4.3 -6.9 4.8 -7.6 5.1 -8.4C5.3 -9.2 5.1 -10.2 5.3 -11.1C5.5 -11.9 6 -12.7 6.3 -13.4C6.7 -14.2 7 -15 7.4 -15.8C7.8 -16.6 8.1 -17.4 8.5 -18.1C8.9 -18.9 9.4 -19.6 9.9 -20.3C10.4 -21 10.9 -21.8 11.5 -22.4C12.1 -23.1 12.8 -23.8 13.4 -24.5C14 -25.1 14.6 -25.8 15.2 -26.5C15.8 -27.2 16.4 -27.9 17 -28.5C17.6 -29.2 18.1 -29.9 18.6 -30.6C19.2 -31.4 19.6 -32.1 20.1 -32.9C20.5 -33.6 20.9 -34.4 21.3 -35.1C21.6 -35.9 21.9 -36.7 22.2 -37.5C22.5 -38.4 22.7 -39.2 22.9 -40.1C23 -40.9 23.1 -41.9 23.1 -42.7C23.1 -43.6 23 -44.6 22.8 -45.4C22.6 -46.3 22.3 -47.1 21.9 -47.8C21.5 -48.6 21 -49.3 20.4 -50C19.8 -50.7 19.2 -51.4 18.5 -52C17.8 -52.6 17.1 -53 16.3 -53.4C15.5 -53.7 14.6 -53.8 13.7 -53.9C12.8 -54 11.9 -54 11 -53.9C10.1 -53.9 9.2 -53.8 8.4 -53.5C7.5 -53.3 6.8 -52.9 6 -52.5C5.2 -52.2 4.4 -51.8 3.6 -51.5C2.9 -51.1 2.2 -50.4 1.4 -50.2C0.6 -50 -0.4 -49.9 -1.2 -50.1C-2 -50.3 -2.7 -50.9 -3.5 -51.3C-4.3 -51.7 -5 -52.1 -5.8 -52.5C-6.6 -52.8 -7.4 -53.2 -8.2 -53.5C-9 -53.7 -9.9 -53.8 -10.8 -53.9C-11.7 -54 -12.7 -54.1 -13.6 -54C-14.4 -53.9 -15.3 -53.7 -16.1 -53.4C-16.9 -53.1 -17.7 -52.7 -18.4 -52.2C-19.1 -51.6 -19.7 -50.9 -20.3 -50.2C-20.9 -49.5 -21.5 -48.8 -21.9 -48.1C-22.3 -47.3 -22.7 -46.5 -22.9 -45.7C-23.1 -44.8 -23.2 -43.9 -23.2 -43C-23.2 -42.1 -23.1 -41.2 -23 -40.3C-22.8 -39.4 -22.7 -38.6 -22.4 -37.8C-22.2 -36.9 -21.8 -36.2 -21.4 -35.4C-21.1 -34.6 -20.7 -33.8 -20.3 -33.1C-19.8 -32.3 -19.4 -31.6 -18.9 -30.8C-18.4 -30.1 -17.8 -29.4 -17.3 -28.7C-16.7 -28 -16 -27.4 -15.4 -26.7C-14.8 -26 -14.3 -25.3 -13.6 -24.7C-13 -24 -12.3 -23.3 -11.7 -22.7C-11.1 -22 -10.6 -21.3 -10.1 -20.5C-9.6 -19.8 -9.1 -19.1 -8.7 -18.3C-8.3 -17.6 -8 -16.8 -7.6 -16C-7.2 -15.2 -6.8 -14.5 -6.5 -13.7C-6.1 -12.9 -5.7 -12.1 -5.5 -11.3C-5.2 -10.5 -5.3 -9.5 -5.1 -8.7C-4.9 -7.9 -4.5 -7.2 -4 -6.4C-3.6 -5.7 -3 -5 -2.5 -4.3C-2 -3.6 -1.5 -2.5 -0.9 -2.1C-0.4 -1.8 0.2 -1.6 0.8 -1.9Z';
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TZ = 'Europe/Berlin';
+const fmt = d => new Date(d).toLocaleString('de-DE', { timeZone: TZ, day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+const dayKey = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: TZ });
+const pad = n => String(n).padStart(2, '0');
+const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+const num = n => Number(n).toLocaleString('de-DE');
+const langD = (k, o) => new Date(k + 'T12:00:00Z').toLocaleDateString('de-DE', Object.assign({ timeZone: 'UTC' }, o));
+const I = {
+ users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 20a6.5 6.5 0 0 0-2.5-5.1"/></svg>',
+ spark: '<svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/></svg>',
+ bag: '<svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>',
+ mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>',
+ qr: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><path d="M14 14h2v2M20 14v6h-4M14 18v2"/></svg>',
+ sum: '<svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg>',
+ star: '<svg viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.7 1.1 5.4L12 16l-4.9 2.7 1.1-5.4-4-3.7 5.4-.6z"/></svg>',
+ avg: '<svg viewBox="0 0 24 24"><path d="M4 17l5-5 4 4 7-8"/></svg>'
+};
 $('mark').innerHTML = [0,1,2,3,4].map(i => `<path d="${LEAF}" transform="rotate(${i*72})"/>`).join('');
-const fmt = d => new Date(d).toLocaleString('de-DE', { timeZone: 'Europe/Berlin', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-const dayKey = d => new Date(d).toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
-let D = null, tab = 'cs';
 
-function render() {
-  const stand = new Date(D.stand), seit = stand - 864e5;
-  const cs = D.comingSoon, vb = D.vorbestellung;
-  const aktiv = cs.filter(c => !c.abgemeldet);
-  const neu = x => new Date(x.datum) >= seit;
-  $('stand').textContent = 'Stand ' + fmt(D.stand) + ' Uhr';
-  $('note').hidden = !D.beispiel;
-  const k = [
-    [aktiv.length, 'Coming soon angemeldet'],
-    [cs.filter(neu).length + vb.filter(neu).length, 'neu in den letzten 24 Std.', 'gold'],
-    [vb.length, 'Vorbestellungen'],
-    [aktiv.filter(c => c.marketing).length + vb.filter(c => c.marketing && !c.abgemeldet).length, 'dürfen Werbung bekommen'],
-    [cs.filter(c => c.quelle === 'qr').length + vb.filter(c => c.quelle === 'qr').length, 'über den QR-Code'],
-  ];
-  $('kpis').innerHTML = k.map(([n, t, c]) => `<div class="kpi ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('');
+let D = null, tab = 'cs', range = 14, calM = null, selDay = null, CSV = '';
 
-  // 14 Tage
-  const tage = [];
-  for (let i = 13; i >= 0; i--) tage.push(dayKey(stand - i * 864e5));
-  const zaehl = (arr, t) => arr.filter(x => dayKey(x.datum) === t).length;
-  const werte = tage.map(t => [zaehl(cs, t), zaehl(vb, t)]);
-  const max = Math.max(1, ...werte.map(([a, b]) => a + b));
-  $('chart').innerHTML = werte.map(([a, b], i) => {
-    const h = (a + b) / max * 100;
-    return `<div class="day ${i === 13 ? 'today' : ''}" title="${tage[i]}: ${a} Coming soon, ${b} Vorbestellung">
-      ${a + b ? `<em style="bottom:calc(${h}% + 4px)">${a + b}</em>` : ''}
-      ${b ? `<i class="v" style="height:${b / max * 100}%"></i>` : ''}${a ? `<i style="height:${a / max * 100}%"></i>` : ''}</div>`;
-  }).join('');
-  $('days').innerHTML = tage.map(t => `<span>${t.slice(8)}.${t.slice(5, 7)}</span>`).join('');
-  $('chartTitle').textContent = `${werte.reduce((s, [a, b]) => s + a + b, 0)} Anmeldungen in 14 Tagen`;
+/* ---------- Einblenden + Zählen ---------- */
+function countUp(el) {
+ const to = +el.dataset.n;
+ if (RM || !isFinite(to)) { el.textContent = num(to); return; }
+ const from = +(el.dataset.from || 0), t0 = performance.now(), dur = 1200;
+ const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - (1 - p) ** 4;
+  el.textContent = num(Math.round(from + (to - from) * e)); if (p < 1) requestAnimationFrame(step); };
+ requestAnimationFrame(step);
+}
+const seen = new IntersectionObserver(es => es.forEach(e => {
+ if (!e.isIntersecting) return;
+ e.target.classList.add('in'); e.target.querySelectorAll('[data-n]').forEach(countUp); seen.unobserve(e.target);
+}), { threshold: .12 });
+function wire() {
+ document.querySelectorAll('.card').forEach(c => {
+  if (c.classList.contains('in')) c.querySelectorAll('[data-n]').forEach(countUp); else seen.observe(c);
+ });
+}
+/* Balken nochmals aus 0 wachsen lassen */
+function replay(el) {
+ const c = el.closest('.card'); if (!c || RM) return;
+ c.classList.remove('in'); void c.offsetWidth; requestAnimationFrame(() => c.classList.add('in'));
+}
+document.addEventListener('pointermove', e => {
+ const c = e.target.closest && e.target.closest('.card'); if (!c) return;
+ const r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+});
 
-  // Farbe x Größe
-  const farben = ['Black', 'Navy', 'Burgundy', 'Grey'], groessen = ['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL'];
-  // Eine Vorbestellung kann mehrere Teile enthalten ("Set | Hoodie", "Black | Navy", "M | L")
-  const norm = (c) => ({ 'Midnight Navy': 'Navy', 'Heather Grey': 'Grey' })[c] || c;
-  const teile = vb.flatMap(x => { const f = String(x.farbe || '').split(' | '), g = String(x.groesse || '').split(' | ');
-    return f.map((c, i) => ({ farbe: norm(c.trim()), groesse: (g[i] || g[0] || '').trim() })); });
-  const n = (f, g) => teile.filter(x => x.farbe === f && x.groesse === g).length;
-  const mmax = Math.max(1, ...farben.flatMap(f => groessen.map(g => n(f, g))));
-  $('mx').innerHTML = `<thead><tr><th>Farbe</th>${groessen.map(g => `<th class="n">${g}</th>`).join('')}<th class="n">Summe</th></tr></thead><tbody>` +
-    farben.map(f => `<tr><td>${f}</td>${groessen.map(g => { const v = n(f, g); return `<td class="n" style="--o:${v ? .15 + .55 * v / mmax : 0}"><span>${v || '·'}</span></td>`; }).join('')}<td class="n">${teile.filter(x => x.farbe === f).length}</td></tr>`).join('') + '</tbody>';
-  liste();
-  abstimmung();
+/* ---------- Tooltip ---------- */
+const tip = $('tip');
+function showTip(el) {
+ tip.innerHTML = el.dataset.tip; tip.classList.add('on');
+ const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+ tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + 'px';
+ tip.style.top = Math.max(8, r.top - h - 10) + 'px';
+}
+document.addEventListener('pointerover', e => { const t = e.target.closest && e.target.closest('[data-tip]'); t ? showTip(t) : tip.classList.remove('on'); });
+document.addEventListener('focusin', e => { const t = e.target.closest('[data-tip]'); t ? showTip(t) : tip.classList.remove('on'); });
+addEventListener('scroll', () => tip.classList.remove('on'), { passive: true });
+
+function toast(t) { const el = $('toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => el.classList.remove('on'), 2600); }
+
+/* ---------- Daten ---------- */
+const norm = c => ({ 'Midnight Navy': 'Navy', 'Heather Grey': 'Grey' })[c] || c;
+const FARB = { Black: '#111', Navy: '#1d2a4d', Burgundy: '#6d1f2e', Grey: '#8d8d92', Chocolate: '#5b3a29', Olive: '#5e6232', Stone: '#b9ad97', Forest: '#24452f', White: '#f1f1f1' };
+function tage(n) { const s = new Date(D.stand), out = []; for (let i = n - 1; i >= 0; i--) out.push(dayKey(s - i * 864e5)); return out; }
+function sparkPath(vals, color) {
+ const max = Math.max(1, ...vals), w = 100, h = 28;
+ const d = vals.map((v, i) => (i ? 'L' : 'M') + (i / (vals.length - 1) * w).toFixed(1) + ' ' + (h - 2 - v / max * (h - 4)).toFixed(1)).join('');
+ return `<svg class="spark" viewBox="0 0 100 28" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" pathLength="1" stroke="${color}" vector-effect="non-scaling-stroke"/></svg>`;
+}
+
+function render(first) {
+ const stand = new Date(D.stand), seit = stand - 864e5;
+ const cs = D.comingSoon || [], vb = D.vorbestellung || [];
+ const aktiv = cs.filter(c => !c.abgemeldet);
+ const neu = x => new Date(x.datum) >= seit;
+ $('note').hidden = !D.beispiel;
+ relStand();
+
+ const t14 = tage(14), z = (arr, t) => arr.filter(x => dayKey(x.datum) === t).length;
+ const csS = t14.map(t => z(cs, t)), vbS = t14.map(t => z(vb, t));
+ const werbung = aktiv.filter(c => c.marketing).length + vb.filter(c => c.marketing && !c.abgemeldet).length;
+ const qr = cs.filter(c => c.quelle === 'qr').length + vb.filter(c => c.quelle === 'qr').length;
+ const K = [
+  [aktiv.length, 'Coming soon', I.users, sparkPath(csS, 'var(--blue)'), 'aktiv angemeldet'],
+  [cs.filter(neu).length + vb.filter(neu).length, 'Neu in 24 Std.', I.spark, sparkPath(t14.map((t, i) => csS[i] + vbS[i]), 'var(--gold)'), 'beide Listen zusammen', 'gold'],
+  [vb.length, 'Vorbestellungen', I.bag, sparkPath(vbS, 'var(--gold)'), 'mit Teil, Farbe und Größe'],
+  [werbung, 'Werbung erlaubt', I.mail, '', pct(werbung, aktiv.length + vb.length) + ' % der Kontakte'],
+  [qr, 'Über den QR-Code', I.qr, '', qr ? pct(qr, cs.length + vb.length) + ' % aller Anmeldungen' : 'noch keine'],
+ ];
+ const old = [...$('kpis').querySelectorAll('[data-n]')].map(b => b.dataset.n);
+ $('kpis').innerHTML = K.map(([n, t, ic, sp, k2, c], i) =>
+  `<div class="card kpi ${c || ''}" style="--d:${i}"><div class="k">${ic}<span>${t}</span></div><b data-n="${n}" data-from="${old[i] || 0}">${first ? 0 : num(n)}</b>${sp}<div class="k2">${esc(k2)}</div></div>`).join('');
+
+ aktivitaet();
+ // Überblick
+ const ab = cs.filter(c => c.abgemeldet).length, total = aktiv.length + vb.length + ab;
+ const parts = [[aktiv.length, 'Coming soon aktiv', 'var(--blue)', 'warten auf den Launch'], [vb.length, 'Vorbestellungen', 'var(--gold)', 'haben schon ein Piece gewählt'], [ab, 'Abgemeldet', 'var(--red)', 'bekommen keine Mails mehr']];
+ let acc = 0;
+ const gap = parts.filter(p => p[0]).length > 1 ? 2.2 : 0;
+ $('donut').innerHTML = `<svg viewBox="0 0 120 120" aria-hidden="true"><circle class="bg" cx="60" cy="60" r="48" pathLength="100"/>` +
+  parts.map(([n, , c], i) => { const s = total ? n / total * 100 : 0; const el = s ? `<circle class="sg" cx="60" cy="60" r="48" pathLength="100" stroke="${c}" style="--s:${Math.max(.5, s - gap).toFixed(2)};--i:${i};stroke-dashoffset:${(-acc).toFixed(2)}"/>` : ''; acc += s; return el; }).join('') +
+  `</svg><div class="mid" role="img" aria-label="${total} Kontakte insgesamt"><b data-n="${total}">${first ? 0 : total}</b><span>Kontakte</span></div>`;
+ $('ovl').innerHTML = parts.map(([n, t, c, s]) => `<li style="--c:${c}"><span>${t}<small>${s}</small></span><b>${n} <span style="color:var(--ink3);font-weight:400">· ${pct(n, total)} %</span></b></li>`).join('');
+
+ // Quoten
+ const csMails = new Set(cs.map(c => String(c.email).toLowerCase()));
+ const conv = vb.filter(v => csMails.has(String(v.email).toLowerCase())).length;
+ const Q = [
+  ['Werbe-Einwilligung', werbung, aktiv.length + vb.length, 'var(--green)', 'dürfen Newsletter bekommen'],
+  ['Von Coming soon zur Vorbestellung', conv, aktiv.length, 'var(--gold)', 'gleiche E-Mail in beiden Listen'],
+  ['Vorbestellung mit Konto', vb.filter(v => v.konto).length, vb.length, 'var(--teal)', 'wollen ein Kundenkonto'],
+  ['Abmeldungen', ab, cs.length, 'var(--red)', 'von allen Coming-soon-Kontakten'],
+ ];
+ $('qs').innerHTML = Q.map(([t, a, b, c, s], i) => `<div class="q"><svg class="ring" viewBox="0 0 44 44" aria-hidden="true"><circle class="bg" cx="22" cy="22" r="17"/><circle class="p" cx="22" cy="22" r="17" pathLength="100" stroke="${c}" style="--p:${pct(a, b)};--i:${i}"/></svg>` +
+  `<div><b>${t}</b><span>${a} von ${b} · ${s}</span></div><span class="pill" style="--c:${c}">${pct(a, b)} %</span></div>`).join('');
+
+ if (!calM) { const s = dayKey(D.stand); calM = [+s.slice(0, 4), +s.slice(5, 7) - 1]; }
+ kalender();
+ matrix(vb);
+ abstimmung();
+ liste();
+ wire();
+}
+
+function aktivitaet() {
+ const cs = D.comingSoon || [], vb = D.vorbestellung || [];
+ const t = tage(range), z = (arr, k) => arr.filter(x => dayKey(x.datum) === k).length;
+ const w = t.map(k => [z(cs, k), z(vb, k)]), sum = w.reduce((s, [a, b]) => s + a + b, 0);
+ const max = Math.max(1, ...w.map(([a, b]) => a + b));
+ const lab = k => range === 30 ? k.slice(8) : langD(k, { weekday: 'short' }).replace('.', '');
+ $('bars').innerHTML = w.map(([a, b], i) => {
+  const tot = a + b, d = langD(t[i], { weekday: 'long', day: 'numeric', month: 'long' });
+  return `<div class="col ${i === t.length - 1 ? 'today' : ''}" tabindex="0" style="--i:${i}" aria-label="${d}: ${a} Coming soon, ${b} Vorbestellung"
+   data-tip="<b>${tot} ${tot === 1 ? 'Anmeldung' : 'Anmeldungen'}</b>${esc(d)}<br><span style='color:var(--blue)'>●</span> ${a} Coming soon<br><span style='color:var(--gold)'>●</span> ${b} Vorbestellung">
+   <div class="track"></div><div class="fill" style="--h:calc(${(tot / max).toFixed(3)} * (100% - 22px))">${b ? `<i class="vb" style="height:${b / tot * 100}%"></i>` : ''}${a ? `<i class="cs" style="height:${a / tot * 100}%"></i>` : ''}</div><em>${lab(t[i])}</em></div>`;
+ }).join('');
+ $('actT').textContent = `${sum} ${sum === 1 ? 'Anmeldung' : 'Anmeldungen'} in ${range} Tagen`;
+ const best = w.reduce((m, [a, b], i) => a + b > m[0] ? [a + b, i] : m, [0, -1]);
+ const bestT = best[1] >= 0 ? langD(t[best[1]], { day: 'numeric', month: 'short' }) : '–';
+ const heute = w[w.length - 1][0] + w[w.length - 1][1];
+ $('side').innerHTML = [[I.sum, sum, 'im Zeitraum'], [I.star, best[0], 'bester Tag · ' + bestT], [I.avg, (sum / range).toLocaleString('de-DE', { maximumFractionDigits: 1 }), 'Ø pro Tag'], [I.spark, heute, 'heute']]
+  .map(([ic, n, s]) => `<div class="mini">${ic}<div><b>${n}</b><span>${esc(s)}</span></div></div>`).join('');
+}
+document.querySelectorAll('[data-r]').forEach(b => b.addEventListener('click', () => {
+ range = +b.dataset.r; document.querySelectorAll('[data-r]').forEach(x => x.setAttribute('aria-pressed', x === b));
+ aktivitaet(); replay($('bars'));
+}));
+
+/* ---------- Kalender ---------- */
+function kalender() {
+ const [y, m] = calM, cs = D.comingSoon || [], vb = D.vorbestellung || [];
+ const days = new Date(Date.UTC(y, m + 1, 0)).getUTCDate(), off = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+ const cnt = {}, cntV = {};
+ cs.forEach(x => { const k = dayKey(x.datum); cnt[k] = (cnt[k] || 0) + 1; });
+ vb.forEach(x => { const k = dayKey(x.datum); cnt[k] = (cnt[k] || 0) + 1; cntV[k] = (cntV[k] || 0) + 1; });
+ const max = Math.max(1, ...Object.values(cnt)), heute = dayKey(D.stand);
+ $('calT').textContent = new Date(Date.UTC(y, m, 15)).toLocaleDateString('de-DE', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+ let h = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'].map(d => `<div class="wd">${d}</div>`).join('') + '<div class="x"></div>'.repeat(off);
+ for (let d = 1; d <= days; d++) {
+  const k = `${y}-${pad(m + 1)}-${pad(d)}`, n = cnt[k] || 0;
+  h += `<button type="button" data-k="${k}" class="${n ? 'has' : ''} ${cntV[k] ? 'hasv' : ''} ${k === heute ? 'today' : ''}" style="--a:${n ? (.22 + .6 * n / max).toFixed(2) : 0}" aria-pressed="${k === selDay}" aria-label="${d}. – ${n} Anmeldungen">${d}${n ? `<sup>${n}</sup>` : ''}</button>`;
+ }
+ $('cal').innerHTML = h;
+ tagListe();
+}
+function tagListe() {
+ const el = $('dayl');
+ if (!selDay) { el.innerHTML = 'Blaue Tage haben Anmeldungen, ein goldener Strich heißt Vorbestellung.'; return; }
+ const cs = (D.comingSoon || []).filter(x => dayKey(x.datum) === selDay), vb = (D.vorbestellung || []).filter(x => dayKey(x.datum) === selDay);
+ const all = [...vb.map(x => [x, 'Vorbestellung', 'var(--gold)']), ...cs.map(x => [x, 'Coming soon', 'var(--blue)'])];
+ el.innerHTML = `<b>${esc(langD(selDay, { weekday: 'long', day: 'numeric', month: 'long' }))}</b> · ${all.length} ${all.length === 1 ? 'Anmeldung' : 'Anmeldungen'}` + (all.length ? '<ul>' + all.map(([x, t, c]) =>
+  `<li><span>${x.vorname ? esc(x.vorname) + ' · ' : ''}${esc(x.email)}${x.teil ? ' · ' + esc(x.teil) : ''}</span><span class="tag" style="--c:${c}">${t}</span></li>`).join('') + '</ul>' : '');
+}
+$('cal').addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (!b) return; selDay = selDay === b.dataset.k ? null : b.dataset.k; kalender(); });
+$('calP').addEventListener('click', () => { calM = calM[1] ? [calM[0], calM[1] - 1] : [calM[0] - 1, 11]; kalender(); });
+$('calN').addEventListener('click', () => { calM = calM[1] < 11 ? [calM[0], calM[1] + 1] : [calM[0] + 1, 0]; kalender(); });
+
+/* ---------- Vorbestellungen ---------- */
+function matrix(vb) {
+ const teile = vb.flatMap(x => { const f = String(x.farbe || '').split(' | '), g = String(x.groesse || '').split(' | '), p = String(x.teil || '').split(' | ');
+  return f.map((c, i) => ({ farbe: norm(c.trim()), groesse: (g[i] || g[0] || '').trim(), teil: (p[i] || p[0] || '').trim() })); }).filter(x => x.farbe || x.teil);
+ const farben = [...new Set(['Black', 'Navy', 'Burgundy', 'Grey', ...teile.map(x => x.farbe).filter(Boolean)])];
+ const groessen = [...new Set(['XS', 'S', 'M', 'L', 'XL', '2XL', '3XL', ...teile.map(x => x.groesse).filter(Boolean)])];
+ const n = (f, g) => teile.filter(x => x.farbe === f && x.groesse === g).length;
+ const mmax = Math.max(1, ...farben.flatMap(f => groessen.map(g => n(f, g))));
+ let i = 0;
+ $('mxT').textContent = `${teile.length} ${teile.length === 1 ? 'Teil' : 'Teile'} nach Farbe und Größe`;
+ $('mx').innerHTML = `<thead><tr><th></th>${groessen.map(g => `<th style="text-align:center">${esc(g)}</th>`).join('')}<th class="n">Summe</th></tr></thead><tbody>` +
+  farben.map(f => `<tr><td><span class="dot" style="--c:${FARB[f] || '#777'}"></span>${esc(f)}</td>${groessen.map(g => { const v = n(f, g);
+   return `<td><div class="cell ${v ? 'on' : ''}" style="--o:${v ? (.25 + .6 * v / mmax).toFixed(2) : 0};--i:${i++}" ${v ? `data-tip="<b>${v}× ${esc(f)}</b>Größe ${esc(g)}"` : ''}><span>${v || '·'}</span></div></td>`; }).join('')}<td class="sum">${teile.filter(x => x.farbe === f).length}</td></tr>`).join('') + '</tbody>';
+ const pc = {}; teile.forEach(x => { if (x.teil) pc[x.teil] = (pc[x.teil] || 0) + 1; });
+ const ps = Object.entries(pc).sort((a, b) => b[1] - a[1]), pm = Math.max(1, ...ps.map(p => p[1]));
+ $('teile').innerHTML = ps.length ? ps.map(([t, v], j) => `<div class="row ${j === 0 ? 'top1' : ''}"><div class="lab"><span>${esc(t)}</span><span>${v} · ${pct(v, teile.length)} %</span></div><div class="tr"><i style="--w:${v / pm * 100}%;--i:${j}"></i></div></div>`).join('')
+  : '<p class="sub">Noch keine Vorbestellungen.</p>';
 }
 
 /* ---------- Community Vote: nur Zahlen, keine E-Mail-Adressen ---------- */
 function berlin(str) {
-  const m = String(str || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
-  if (!m) return null;
-  const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
-  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t));
-  const g = k => +p.find(x => x.type === k).value;
-  return new Date(t - (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - t));
+ const m = String(str || '').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
+ if (!m) return null;
+ const t = Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+ const p = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour12: false, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' }).formatToParts(new Date(t));
+ const g = k => +p.find(x => x.type === k).value;
+ return new Date(t - (Date.UTC(g('year'), g('month') - 1, g('day'), g('hour') % 24, g('minute')) - t));
 }
-let CSV = '';
 function abstimmung() {
-  const A = D.abstimmung;
-  if (!A || !A.umfrage) return;
-  $('voteBand').hidden = false;
-  const U = A.umfrage, start = berlin(U.start), ende = berlin(U.ende);
-  const alle = A.stimmen || [];
-  const diese = alle.filter(v => v.umfrage === U.id);
-  const gueltig = diese.filter(v => (!ende || new Date(v.datum) < ende) && (!start || new Date(v.datum) >= start));
-  const optionen = [...new Set([...(U.optionen || []), ...gueltig.map(v => v.stimme)])];
-  const zaehl = Object.fromEntries(optionen.map(o => [o, gueltig.filter(v => v.stimme === o).length]));
-  const sum = gueltig.length, max = Math.max(1, ...Object.values(zaehl));
-  const sortiert = optionen.slice().sort((a, b) => zaehl[b] - zaehl[a]);
-  const top = sum ? sortiert[0] : '';
-  const zuEnde = ende && new Date(D.stand) >= ende;
-  $('vSub').textContent = `${U.frage || U.id} · Umfrage „${U.id}“ · ${start ? 'ab ' + fmt(start) : 'ohne Start'} · ${ende ? (zuEnde ? 'beendet ' : 'endet ') + fmt(ende) : 'ohne Ende'}`;
-  $('vKpis').innerHTML = [
-    [sum, 'gültige Stimmen'],
-    [top ? esc(top) : '–', zuEnde ? 'Gewinner' : 'liegt vorne', 'gold'],
-    [diese.length - gueltig.length, 'außerhalb des Zeitraums'],
-    [gueltig.filter(v => v.marketing).length, 'wollen auch Drop-Mails'],
-  ].map(([n, t, c]) => `<div class="kpi ${c || ''}"><b>${n}</b><span>${t}</span></div>`).join('');
-  $('vTable').innerHTML = `<thead><tr><th>Option</th><th class="n">Stimmen</th><th class="n">Anteil</th><th style="width:40%"></th></tr></thead><tbody>` +
-    sortiert.map(o => `<tr class="${o === top && sum ? 'win' : ''}"><td>${esc(o)}</td><td class="n">${zaehl[o]}</td><td class="n">${sum ? Math.round(zaehl[o] / sum * 100) : 0} %</td><td><div class="vbar"><span style="width:${zaehl[o] / max * 100}%"></span></div></td></tr>`).join('') + '</tbody>';
-  $('vCopy').textContent = optionen.map(o => `${o}: ${zaehl[o]}`).join(', ');
-  // pro Tag
-  const stand = new Date(D.stand), tage = [];
-  for (let i = 13; i >= 0; i--) tage.push(dayKey(stand - i * 864e5));
-  const proTag = tage.map(t => diese.filter(v => dayKey(v.datum) === t).length), m2 = Math.max(1, ...proTag);
-  $('vChart').innerHTML = proTag.map(n => `<div style="height:${n / m2 * 100}%">${n ? `<em>${n}</em>` : ''}</div>`).join('');
-  $('vDays').innerHTML = tage.map(t => `<span>${t.slice(8)}.</span>`).join('');
-  // frühere Umfragen
-  const frueher = [...new Set(alle.map(v => v.umfrage))].filter(u => u && u !== U.id);
-  $('vPast').innerHTML = frueher.length ? `<h2 style="margin-top:26px">Frühere Umfragen</h2><p class="sub">Stimmen, die noch in Brevo stehen (wer später neu abstimmt, zählt dort nicht mehr mit).</p>` +
-    frueher.map(u => { const vs = alle.filter(v => v.umfrage === u); const c = {}; vs.forEach(v => { c[v.stimme] = (c[v.stimme] || 0) + 1; });
-      return `<p style="margin:8px 0"><b>${esc(u)}</b> · ${vs.length} Stimmen · ${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(k)} ${n}`).join(', ')}</p>`; }).join('') : '';
-  // CSV (ohne persönliche Daten)
-  const q = v => `"${String(v).replace(/"/g, '""')}"`;
-  CSV = ['Umfrage;Option;Stimmen;Prozent;Start;Ende', ...sortiert.map(o => [U.id, o, zaehl[o], sum ? Math.round(zaehl[o] / sum * 1000) / 10 : 0, U.start || '', U.ende || ''].map(q).join(';'))].join('\n');
+ const A = D.abstimmung;
+ if (!A || !A.umfrage) return;
+ $('vote').hidden = false;
+ const U = A.umfrage, start = berlin(U.start), ende = berlin(U.ende);
+ const alle = A.stimmen || [], diese = alle.filter(v => v.umfrage === U.id);
+ const gueltig = diese.filter(v => (!ende || new Date(v.datum) < ende) && (!start || new Date(v.datum) >= start));
+ const optionen = [...new Set([...(U.optionen || []), ...gueltig.map(v => v.stimme)])];
+ const zaehl = Object.fromEntries(optionen.map(o => [o, gueltig.filter(v => v.stimme === o).length]));
+ const sum = gueltig.length, max = Math.max(1, ...Object.values(zaehl));
+ const sortiert = optionen.slice().sort((a, b) => zaehl[b] - zaehl[a]);
+ const top = sum ? sortiert[0] : '';
+ const zuEnde = ende && new Date(D.stand) >= ende;
+ $('vSub').textContent = `${U.frage || U.id} · Umfrage „${U.id}“ · ${start ? 'ab ' + fmt(start) : 'ohne Start'} · ${ende ? (zuEnde ? 'beendet ' : 'endet ') + fmt(ende) : 'ohne Ende'}`;
+ $('vKpis').innerHTML = [[sum, 'gültige Stimmen'], [top || '–', zuEnde ? 'Gewinner' : 'liegt vorne', 'g'], [diese.length - gueltig.length, 'außerhalb des Zeitraums'], [gueltig.filter(v => v.marketing).length, 'wollen auch Drop-Mails']]
+  .map(([n, t, c]) => `<div class="${c || ''}"><b>${esc(n)}</b><span>${t}</span></div>`).join('');
+ $('vBars').innerHTML = sortiert.map((o, i) => `<div class="row ${o === top && sum ? 'top1' : ''}"><div class="lab"><span><span class="dot" style="--c:${FARB[o] || '#777'}"></span>${esc(o)}</span><span>${zaehl[o]} · ${pct(zaehl[o], sum)} %</span></div><div class="tr"><i style="--w:${zaehl[o] / max * 100}%;--i:${i}"></i></div></div>`).join('');
+ $('vCopy').textContent = optionen.map(o => `${o}: ${zaehl[o]}`).join(', ');
+ const t = tage(14), proTag = t.map(k => diese.filter(v => dayKey(v.datum) === k).length), m2 = Math.max(1, ...proTag);
+ $('vChart').innerHTML = proTag.map((n, i) => `<i class="${n ? 'on' : ''}" style="--h:${n / m2 * 100}%;--i:${i}" data-tip="<b>${n} ${n === 1 ? 'Stimme' : 'Stimmen'}</b>${esc(langD(t[i], { day: 'numeric', month: 'long' }))}"></i>`).join('');
+ const frueher = [...new Set(alle.map(v => v.umfrage))].filter(u => u && u !== U.id);
+ $('vPast').innerHTML = frueher.length ? `<h2 style="font-size:16px;margin-top:22px">Frühere Umfragen</h2><p class="sub">Stimmen, die noch in Brevo stehen.</p>` +
+  frueher.map(u => { const vs = alle.filter(v => v.umfrage === u), c = {}; vs.forEach(v => { c[v.stimme] = (c[v.stimme] || 0) + 1; });
+   return `<p style="margin:8px 0;font-size:14px"><b>${esc(u)}</b> · ${vs.length} ${vs.length === 1 ? 'Stimme' : 'Stimmen'} · ${Object.entries(c).sort((a, b) => b[1] - a[1]).map(([k, n]) => `${esc(k)} ${n}`).join(', ')}</p>`; }).join('') : '';
+ const q = v => `"${String(v).replace(/"/g, '""')}"`;
+ CSV = ['Umfrage;Option;Stimmen;Prozent;Start;Ende', ...sortiert.map(o => [U.id, o, zaehl[o], sum ? Math.round(zaehl[o] / sum * 1000) / 10 : 0, U.start || '', U.ende || ''].map(q).join(';'))].join('\n');
 }
-$('vCsv').addEventListener('click', () => {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob(['\ufeff' + CSV], { type: 'text/csv;charset=utf-8' }));
-  a.download = `fivr-community-vote-${(D.abstimmung.umfrage.id || 'umfrage')}.csv`;
-  document.body.appendChild(a); a.click(); a.remove();
-});
+async function kopier(text, was) {
+ try { await navigator.clipboard.writeText(text); toast(was + ' kopiert'); }
+ catch { toast('Kopieren nicht erlaubt – Text markieren und Strg+C drücken'); }
+}
+$('vCsv').addEventListener('click', () => kopier(CSV, 'CSV'));
+$('vCopy').addEventListener('click', () => kopier($('vCopy').textContent, 'Text'));
 
+/* ---------- Liste ---------- */
 function liste() {
-  const q = $('q').value.trim().toLowerCase();
-  const seit = new Date(D.stand) - 864e5;
-  const treffer = x => !q || Object.values(x).join(' ').toLowerCase().includes(q);
-  const neuTag = x => new Date(x.datum) >= seit ? '<span class="new">neu</span>' : '';
-  const jn = v => v ? '<span class="yes">ja</span>' : '<span class="no">nein</span>';
-  const quelle = x => x.quelle === 'qr' ? '<span class="yes">QR-Code</span>' : x.quelle ? esc(x.quelle) : '<span class="no">direkt</span>';
-  let head, rows;
-  if (tab === 'cs') {
-    head = ['E-Mail', 'Angemeldet', 'Werbung', 'Quelle', 'Status'];
-    rows = D.comingSoon.filter(treffer).map(x => [esc(x.email) + neuTag(x), fmt(x.datum), jn(x.marketing), quelle(x), x.abgemeldet ? '<span class="off">abgemeldet</span>' : 'aktiv']);
-  } else {
-    head = ['Vorname', 'E-Mail', 'Teil', 'Farbe', 'Größe', 'Werbung', 'Konto', 'Quelle', 'Datum'];
-    rows = D.vorbestellung.filter(treffer).map(x => [esc(x.vorname) + neuTag(x), esc(x.email), esc(x.teil), esc(x.farbe), esc(x.groesse), jn(x.marketing), jn(x.konto), quelle(x), fmt(x.datum)]);
-  }
-  $('list').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
-    (rows.length ? rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}" class="${head[i] === 'E-Mail' ? 'mail' : ''}">${c}</td>`).join('')}</tr>`).join('')
-      : `<tr><td class="empty" colspan="${head.length}">${q ? 'Nichts gefunden.' : 'Noch keine Anmeldungen.'}</td></tr>`) + '</tbody>';
+ const q = $('q').value.trim().toLowerCase(), seit = new Date(D.stand) - 864e5;
+ const treffer = x => !q || Object.values(x).join(' ').toLowerCase().includes(q);
+ const neuTag = x => new Date(x.datum) >= seit ? '<span class="new">neu</span>' : '';
+ const jn = v => v ? '<span class="yes">ja</span>' : '<span class="no">nein</span>';
+ const quelle = x => x.quelle === 'qr' ? '<span class="yes">QR-Code</span>' : x.quelle ? esc(x.quelle) : '<span class="no">direkt</span>';
+ let head, rows, all;
+ if (tab === 'cs') {
+  all = D.comingSoon || [];
+  head = ['E-Mail', 'Angemeldet', 'Werbung', 'Quelle', 'Status'];
+  rows = all.filter(treffer).map(x => [esc(x.email) + neuTag(x), fmt(x.datum), jn(x.marketing), quelle(x), x.abgemeldet ? '<span class="off">abgemeldet</span>' : 'aktiv']);
+ } else {
+  all = D.vorbestellung || [];
+  head = ['Vorname', 'E-Mail', 'Teil', 'Farbe', 'Größe', 'Werbung', 'Konto', 'Quelle', 'Datum'];
+  rows = all.filter(treffer).map(x => [esc(x.vorname) + neuTag(x), esc(x.email), esc(x.teil), esc(x.farbe), esc(x.groesse), jn(x.marketing), jn(x.konto), quelle(x), fmt(x.datum)]);
+ }
+ $('cnt').textContent = q ? `${rows.length} von ${all.length} Einträgen` : `${all.length} Einträge, neueste zuerst`;
+ $('list').innerHTML = `<thead><tr>${head.map(h => `<th>${h}</th>`).join('')}</tr></thead><tbody>` +
+  (rows.length ? rows.map(r => `<tr>${r.map((c, i) => `<td data-l="${head[i]}" class="${head[i] === 'E-Mail' ? 'mail' : ''}">${c}</td>`).join('')}</tr>`).join('')
+   : `<tr><td class="empty" colspan="${head.length}">${q ? 'Nichts gefunden.' : 'Noch keine Anmeldungen.'}</td></tr>`) + '</tbody>';
 }
-
 const setTab = t => { tab = t; $('t-cs').setAttribute('aria-pressed', t === 'cs'); $('t-vb').setAttribute('aria-pressed', t === 'vb'); liste(); };
 $('t-cs').addEventListener('click', () => setTab('cs'));
 $('t-vb').addEventListener('click', () => setTab('vb'));
 $('q').addEventListener('input', () => D && liste());
 
-fetch('data.json', { cache: 'no-store' }).then(r => r.json()).then(d => { D = d; render(); })
-  .catch(() => { $('stand').textContent = 'Die Daten konnten nicht geladen werden.'; });
+/* ---------- Ornament: aktiver Bereich ---------- */
+const links = [...document.querySelectorAll('.orn a')];
+const spy = new IntersectionObserver(es => es.forEach(e => {
+ if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', a.dataset.s === e.target.id));
+}), { rootMargin: '-40% 0px -55% 0px' });
+links.forEach(a => { const s = $(a.dataset.s); if (s) spy.observe(s); });
+
+/* ---------- Laden + Live ---------- */
+function relStand() {
+ if (!D) return;
+ const min = Math.round((Date.now() - new Date(D.stand)) / 6e4);
+ $('stand').textContent = 'FIVR. Clothing · Stand ' + fmt(D.stand) + ' Uhr';
+ $('liveT').textContent = min < 1 ? 'Gerade aktualisiert' : min < 60 ? `vor ${min} Min.` : min < 1440 ? `vor ${Math.round(min / 60)} Std.` : `vor ${Math.round(min / 1440)} Tagen`;
+}
+async function laden(manuell) {
+ const b = $('reload');
+ if (manuell) { b.classList.remove('spin'); void b.offsetWidth; b.classList.add('spin'); }
+ try {
+  const d = await fetch('data.json', { cache: 'no-store' }).then(r => r.json());
+  const first = !D, neu = D && d.stand !== D.stand;
+  if (first || neu) { D = d; render(first); }
+  if (neu) toast('Neue Daten geladen'); else if (manuell) toast('Schon auf dem neuesten Stand');
+ } catch {
+  if (!D) $('stand').textContent = 'Die Daten konnten nicht geladen werden.'; else if (manuell) toast('Keine Verbindung');
+ }
+}
+$('reload').addEventListener('click', () => laden(true));
+setInterval(() => laden(false), 5 * 6e4);
+setInterval(relStand, 3e4);
+laden(false);
+/* Absicherung: falls der Browser das Einblenden nicht meldet, alles zeigen */
+setTimeout(() => { if (!document.querySelector('.card.in')) document.querySelectorAll('.card').forEach(c => { c.classList.add('in'); c.querySelectorAll('[data-n]').forEach(countUp); }); }, 3000);
 }
 </script>
+</body>
+</html>
