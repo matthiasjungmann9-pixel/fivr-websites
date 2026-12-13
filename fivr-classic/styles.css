@@ -745,8 +745,8 @@ dialog.closing::backdrop{opacity:0;transition:opacity .35s}
 @media (min-width:900px){.look-grid{columns:3;column-gap:18px}.look-grid .lg-item{grid-column:auto;grid-row:auto}}
 
 /* ===== Logo oben: in Blender gebaut, dreht sich (animierte WebP, img/logo-3d.webp) ===== */
-.brand-3d-img{display:block;height:36px;width:auto}
-@media (min-width:960px){.brand-3d-img{height:40px}}
+.brand-3d-img{display:block;height:28px;width:auto}
+@media (min-width:960px){.brand-3d-img{height:32px}}
 
 /* ===== The Pieces: freigestellte Teile schweben auf Schwarz ===== */
 .piece-media.is-cut{background:none!important;aspect-ratio:4/5;overflow:visible}

@@ -3,6 +3,7 @@ from mathutils import Vector
 argv = sys.argv[sys.argv.index('--')+1:]
 svg, font, outdir, frames, res_x, res_y = argv[0], argv[1], argv[2], int(argv[3]), int(argv[4]), int(argv[5])
 preview = len(argv) > 6 and argv[6] == 'preview'
+mode = argv[7] if len(argv) > 7 else 'full'
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene
@@ -48,9 +49,9 @@ word.location = (0.5 + 0.42 - min(wx), -(max(wy)+min(wy))/2, 0)
 # ---------- Material: warmes Off-White, seidig ----------
 mat = bpy.data.materials.new('FIVR'); mat.use_nodes = True
 bs = mat.node_tree.nodes['Principled BSDF']
-bs.inputs['Base Color'].default_value = (0.83, 0.82, 0.78, 1)
-bs.inputs['Roughness'].default_value = 0.38
-bs.inputs['Metallic'].default_value = 0.15
+bs.inputs['Base Color'].default_value = (0.42, 0.415, 0.40, 1)
+bs.inputs['Roughness'].default_value = 0.5
+bs.inputs['Metallic'].default_value = 0.35
 for o in (clover, word): o.data.materials.append(mat)
 
 # ---------- Gruppe zentrieren, Drehachse = Mitte ----------
@@ -65,21 +66,29 @@ piv = bpy.data.objects.new('Pivot', None); sc.collection.objects.link(piv)
 for o in (clover, word):
     o.parent = piv; o.location.x -= cx; o.location.y -= cy
 print('size', width, height)
+if mode == 'coin':
+    # Rückseite: dieselbe Logo-Kopie, um 180° gedreht und direkt dahinter -> von beiden Seiten lesbar
+    for o in (clover, word):
+        o.location.z += 0.072
+        cp = o.copy(); cp.data = o.data; sc.collection.objects.link(cp); cp.parent = None
+        cp.location = (-o.location.x, o.location.y, -o.location.z); cp.rotation_euler = (0, math.pi, 0); cp.parent = piv
 
 # Drehung von -90° bis +90° um die senkrechte Achse (immer lesbar, nahtlose Schleife)
 sc.frame_start = 1; sc.frame_end = frames
 for f in range(1, frames+1):
     t = (f-1)/frames
-    piv.rotation_euler = (0, math.radians(-90 + 180*t), 0)
-    piv.keyframe_insert('rotation_euler', frame=f)
-for fc in piv.animation_data.action.fcurves if hasattr(piv.animation_data.action,'fcurves') else []:
+    tgt = clover if mode == 'clover' else piv
+    tgt.rotation_euler = (0, math.radians(360*t), 0)
+    tgt.keyframe_insert('rotation_euler', frame=f)
+for fc in []:
     for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
 
 # ---------- Kamera (orthografisch, frontal) ----------
-camd = bpy.data.cameras.new('cam'); camd.type = 'ORTHO'; camd.ortho_scale = width*1.10
-res_y = int(round(res_x * (height*1.25) / (width*1.10)))
+camd = bpy.data.cameras.new('cam'); camd.type = 'PERSP'; camd.lens = 85
+ortho_w = width*1.12
+res_y = int(round(res_x * (height*1.3) / (width*1.12)))
 cam = bpy.data.objects.new('Cam', camd); sc.collection.objects.link(cam); sc.camera = cam
-cam.location = (0, 0, 10); cam.rotation_euler = (0, 0, 0)
+cam.location = (0, 0, ortho_w*85/36); cam.rotation_euler = (0, 0, 0)
 
 # ---------- Licht ----------
 def light(name, typ, loc, rot, energy, size=1.0):
