@@ -383,6 +383,20 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
   const tsState = { color: 'black', size: null };
   const ts = buildConfigurator($('#ts-config'), 'set', { state: tsState });
 
+  /* Bilder der anderen Farben und Ansichten im Hintergrund vorladen, damit Farbwechsel und Wischen sofort klappen */
+  (function preload() {
+    const done = new Set(), q = [];
+    Object.entries(VIEWS).forEach(([, vs]) => vs.forEach((v) => COLORS.forEach((c) => { const s = srcOf(v, c); if (s && !done.has(s)) { done.add(s); q.push(s); } })));
+    const next = () => {
+      const s = q.shift(); if (!s) return;
+      const im = new Image(); im.decoding = 'async'; im.sizes = '(min-width: 960px) 52vw, 100vw';
+      im.srcset = `${s}-800.webp 800w, ${s}-1600.webp 1600w`;
+      const go = () => (window.requestIdleCallback ? requestIdleCallback(next, { timeout: 1500 }) : setTimeout(next, 120));
+      im.onload = go; im.onerror = go;
+    };
+    addEventListener('load', () => setTimeout(() => { for (let i = 0; i < 3; i++) next(); }, 800));
+  })();
+
   /* ===== Startseite: Einzelteile ===== */
   const PIECES = [['hoodie', B.schwebendFarbe || 'burgundy'], ['pants', B.schwebendFarbe || 'burgundy']];   // beide in derselben Farbe; Beanie nur gratis zum Set
   $('#piece-row').innerHTML = PIECES.map(([t, c], i) => `
