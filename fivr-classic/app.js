@@ -324,15 +324,12 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
         const tok = (s._tok || 0) + 1; s._tok = tok;
         if (img.getAttribute('src') === `${base}-800.webp`) { img.classList.remove('fade'); return; }
         const pre = new Image(); pre.sizes = SZ; pre.srcset = srcset(base); pre.src = `${base}-800.webp`;
+        // Sofort tauschen, sobald das Bild da ist (kein Aus- und Einblenden mehr, das machte Dark/Light träge).
         const apply = () => {
           if (s._tok !== tok) return;
-          img.classList.add('fade');
-          setTimeout(() => {
-            if (s._tok !== tok) return;
-            setImg(img, base, SZ); img.alt = alt;
-            requestAnimationFrame(() => img.classList.remove('fade'));
-          }, RM ? 0 : 220);
+          setImg(img, base, SZ); img.alt = alt; img.classList.remove('fade');
         };
+        if (pre.complete && pre.naturalWidth) { apply(); return; }
         (pre.decode ? pre.decode() : Promise.reject()).then(apply, () => { if (pre.complete) apply(); else { pre.onload = apply; pre.onerror = apply; } });
         setTimeout(() => { if (s._tok === tok) img.classList.remove('fade'); }, 2500);   // Sicherheitsnetz: nie unsichtbar hängen bleiben
       });
@@ -385,8 +382,12 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
 
   /* Bilder der anderen Farben und Ansichten im Hintergrund vorladen, damit Farbwechsel und Wischen sofort klappen */
   (function preload() {
+    // Zuerst die helle Studio-Version der aktuellen Farbe (damit Dark/Light sofort wechselt), dann alles andere.
     const done = new Set(), q = [];
-    Object.entries(VIEWS).forEach(([, vs]) => vs.forEach((v) => COLORS.forEach((c) => { const s = srcOf(v, c); if (s && !done.has(s)) { done.add(s); q.push(s); } })));
+    const add = (s) => { if (s && !done.has(s)) { done.add(s); q.push(s); } };
+    const hell = (v, c) => B.hell && B.hell[v] && B.hell[v][c];
+    VIEWS.set.forEach((v) => add(hell(v, tsState.color)));
+    COLORS.forEach((c) => Object.values(VIEWS).forEach((vs) => vs.forEach((v) => { add(B[v][c]); add(hell(v, c)); })));
     const next = () => {
       const s = q.shift(); if (!s) return;
       const im = new Image(); im.decoding = 'async'; im.sizes = '(min-width: 960px) 52vw, 100vw';

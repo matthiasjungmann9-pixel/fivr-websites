@@ -333,7 +333,8 @@ th{color:var(--muted);font-weight:400;font-size:10px;letter-spacing:.12em;text-t
 .legal{min-height:200px;color:#cfcecb}
 .lightbox{width:100vw;height:100%;max-height:none;margin:0;background:#050505}
 .lightbox[open]{display:grid;place-items:center;animation:fadeIn .4s}
-.lightbox img{max-width:100vw;max-height:100%;object-fit:contain}
+.lightbox{overflow:hidden}
+.lightbox img{width:auto;height:auto;max-width:100vw;max-height:100vh;max-height:100dvh;object-fit:contain}
 .lightbox .close{position:fixed;top:12px;right:12px;z-index:2;background:rgba(9,9,9,.6)}
 
 
