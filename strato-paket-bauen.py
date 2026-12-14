@@ -1,3 +1,4 @@
+import glob
 """
 FIVR. — Website bauen (für GitHub Pages und für Strato)
 =======================================================
@@ -64,6 +65,9 @@ def build_main(out):
     """Coming soon ins Hauptverzeichnis, Vorbestellung nach /vorbestellung/ (relative Links: klappt überall)."""
     # Seit dem Drop (12.12.2026) liegt die Vorbestellung direkt auf der Startadresse – kein Coming soon mehr davor.
     copy_site(os.path.join(ROOT, VORBESTELLUNG), out, {})
+    # Google-Search-Console-Bestätigung (Datei muss direkt unter / liegen)
+    for g in glob.glob(os.path.join(ROOT, 'werkzeuge', 'google', 'google*.html')):
+        shutil.copy(g, out)
     copy_site(os.path.join(ROOT, VORBESTELLUNG), os.path.join(out, 'vorbestellung'), {
         'app.js': [("const TEASER_URL = '../fivr-teaser/';", "const TEASER_URL = '../';")] if VORBESTELLUNG == 'fivr-prelaunch' else [],
     })
