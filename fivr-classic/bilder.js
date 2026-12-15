@@ -67,10 +67,11 @@ window.FIVR_BILDER = {
     { bild: 'img/m-b13', text: 'Burgundy · Garage' },
   ],
 
-  // „Made different“ (Story-Seite): drei Detailfotos
+  // „Made different“ (Story-Seite): vier Detailfotos (Burgundy)
   details: {
-    kleeblatt: 'img/detail-clover',
-    zipper:    'img/detail-zip',
-    ruecken:   'img/detail-back',
+    kleeblatt: 'img/detail-b-clover',
+    saum:      'img/detail-b-hem',
+    logo:      'img/detail-b-logo',
+    hose:      'img/detail-b-pants',
   },
 };

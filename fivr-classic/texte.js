@@ -87,7 +87,7 @@ window.FIVR_TEXTE = {
     f3: '2-way', f3t: 'Metal zipper, opens from both ends',
     f4: 'Wide', f4t: 'Wide-leg pants with clean drape',
     f5: '5', f5t: 'Leaf clover — the fifth in gold',
-    d1: 'Clover · screen print, embroidered outline', d2: '2-way zipper', d3: 'Seductive Success, on the back'
+    d1: 'The clover · embroidered outline', d2: 'Seductive Success, on the hem', d3: 'FIVR. embroidered', d4: 'Wide-leg pants · clover on the leg'
   },
   reserve: {
     titel: 'Your reservation',

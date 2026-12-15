@@ -49,7 +49,7 @@ const SITES = {
       modelFrau: ['Model Frau je Farbe', 'Vorletztes Galeriebild, Hochformat 2:3.'],
       modelMann: ['Model Mann je Farbe', 'Letztes Galeriebild, Hochformat 2:3.'],
       lookbook: ['Lookbook', 'Eigene Seite + Vorschau auf der Startseite. Text beginnt mit der Farbe (Black, Navy, Burgundy, Grey), dann erscheint das Bild auch auf der Produktseite.'],
-      details: ['Made different (Story-Seite)', 'Drei Detailfotos: Kleeblatt, Reißverschluss, Rücken.'],
+      details: ['Made different (Story-Seite)', 'Vier Detailfotos: Kleeblatt, Saum, Logo, Hose.'],
     },
   },
   'fivr-shop': {

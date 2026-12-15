@@ -421,11 +421,12 @@ function estimateBody(h, w) { const bmi = w / ((h / 100) ** 2), d = h - 175; ret
 
   /* ===== Story + Made different ===== */
   const DETAIL_ALT = {
-    kleeblatt: 'Close-up of the screen-printed five leaf clover with embroidered outline on the back of the black hoodie',
-    zipper: 'Folded black zip hoodie with metal 2-way zipper on concrete steps',
-    ruecken: 'Back of the Heather Grey hoodie with black clover and the words Seductive Success',
+    kleeblatt: 'Close-up of the black five leaf clover with embroidered outline on the burgundy hoodie',
+    saum: 'Seductive Success embroidered in black above the ribbed hem of the burgundy hoodie',
+    logo: 'FIVR. embroidered in black on the chest of the burgundy zip hoodie',
+    hose: 'Burgundy wide-leg pants with drawstring, FIVR. embroidery and black clover on the leg',
   };
-  const capKeys = ['d1', 'd2', 'd3'];
+  const capKeys = ['d1', 'd2', 'd3', 'd4'];
   $('#details').innerHTML = Object.entries(B.details).map(([k, src], i) => `
     <figure><div class="d-media mask" style="--d:${i * 0.1}s"><img ${imgAttrs(src, '(min-width: 900px) 33vw, 100vw')} alt="${esc(DETAIL_ALT[k] || '')}" loading="lazy" decoding="async"></div>
     <figcaption class="mono">${esc(T.made[capKeys[i]] || '')}</figcaption></figure>`).join('');
